@@ -491,3 +491,5 @@ video.demo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; ma
 .ansgrid .anscard p { font-size: 0.98rem; }
 .anscard.ref { background: var(--soft); }
 
+.vidh { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; margin-top: 40px; }
+.vidh + .lede { margin-top: 8px; }
