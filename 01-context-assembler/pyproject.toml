@@ -1,0 +1,31 @@
+[project]
+name = "context-assembler"
+version = "0.1.0"
+description = "Middleware that budgets tokens across system prompts, retrieved docs and tool schemas."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2",
+    "numpy",
+    "tiktoken",
+    "fastapi",
+    "uvicorn[standard]",
+    "openai>=1.40",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis", "httpx", "ruff", "beautifulsoup4", "lxml"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/context_assembler", "src/movies"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 110

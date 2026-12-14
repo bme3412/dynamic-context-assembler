@@ -1,0 +1,19 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.ipynb_checkpoints/
+data/
+
+# Built by scripts/build_prototype.py. Embeds full third-party page text, so it is not committed.
+01-context-assembler/Cutaway-v2.html
+
+# The first mockup embeds third-party poster images, so it stays local.
+01-context-assembler/Cutaway.html
