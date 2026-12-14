@@ -17,3 +17,7 @@ data/
 
 # The first mockup embeds third-party poster images, so it stays local.
 01-context-assembler/Cutaway.html
+
+# The tokenizer vocabulary is shipped with the Vercel deploy, not committed.
+tiktoken_cache/
+.vercel

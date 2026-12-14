@@ -1,5 +1,6 @@
 "use client";
 
+import CatIcon from "../CatIcon";
 import type { ReactNode } from "react";
 import type { Explainer } from "@/lib/api";
 import { fmt } from "@/lib/text";
@@ -108,7 +109,7 @@ export function Anatomy({ d }: { d: Explainer["anatomy"] }) {
       <div className="anat">
         {parts.map(([cat, n]) => (
           <div key={cat} style={{ flex: `${Math.max(n, 520)} 0 0` }}>
-            <i className={"c-" + cat} />
+            <CatIcon cat={cat} />
             <b>{fmt(n)}</b>
             <span>{cat === "doc" ? "Room left for pages" : SEG_LABEL[cat]}</span>
           </div>

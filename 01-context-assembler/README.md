@@ -45,6 +45,32 @@ Without a key the app still runs: sample questions show the dataset's reference 
 
 The API reads `data/derived/prototype.json`. That file is built from downloaded data and is gitignored, so build it first on a fresh clone (see "Data" below).
 
+## Demo 2: recorded agent runs
+
+Demo 2 replays real agent runs, so it works without a model key. `src/movies/agent.py` runs each curated
+question, plus one long task that asks all nine, under three rules for what each request carries. To record
+them again (needs `OPENAI_API_KEY`, and reads about 3 million tokens on `gpt-4.1-mini`):
+
+```
+uv run python scripts/record_agent_runs.py
+```
+
+This writes `data/derived/agent_runs.json`, served at `/api/agent`. Answers are graded by a pattern and were
+then checked by hand; re-recording resets them to the pattern's grade, so read the answers again afterwards.
+
+## Deploying
+
+The live site is two Vercel projects, both deployed from a local checkout with the Vercel CLI:
+
+```bash
+vercel deploy --prod                    # the API, from this folder
+(cd apps/web && vercel deploy --prod)   # the front end, with API_ORIGIN set to the API's URL
+```
+
+- The API project uploads `data/derived/prototype.json` and `tiktoken_cache/` with the deploy. Both are gitignored, so a build from GitHub would not have them; `.vercelignore` controls what is uploaded.
+- The front end proxies `/api` to the backend (`apps/web/next.config.ts`), so the browser only talks to one domain.
+- No `OPENAI_API_KEY` is set on the public deployment, so it shows reference answers instead of calling a model.
+
 ## Layout
 
 ```

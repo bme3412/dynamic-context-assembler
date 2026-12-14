@@ -1,5 +1,6 @@
 "use client";
 
+import CatIcon from "./CatIcon";
 import type { Assembled, Entry, Meta, ModelAnswer } from "@/lib/api";
 import { fmt } from "@/lib/text";
 
@@ -16,14 +17,7 @@ interface Props {
   stale: boolean;
   onRun: () => void;
   onRead: (di: number, pi: number) => void;
-  onEvidence: () => void;
 }
-
-const CHECK = {
-  docs: "The selected pages contain what the reference answer needs.",
-  tool: "The selected pages do not state it. A lookup tool in the request can supply it.",
-  none: "This context does not contain what the reference answer needs.",
-};
 
 function sources(entries: Entry[]) {
   const seen = new Set<string>();
@@ -57,11 +51,10 @@ function summarize(result: unknown): string[] {
 }
 
 /** Step 4: what the model said from this request, how it got there, and where it came from. */
-export default function Answer({ data, llm, answer, stale, onRun, onRead, onEvidence }: Props) {
+export default function Answer({ data, llm, answer, stale, onRun, onRead }: Props) {
   if (data.failed) return <p className="notice">No request was built, so there is nothing to answer from. Make the window larger.</p>;
 
   const q = data.question;
-  const ev = data.evaluation;
   const result = answer.result;
   const steps = result?.steps ?? [];
   const calls = steps.flatMap((s) => s.calls);
@@ -80,7 +73,9 @@ export default function Answer({ data, llm, answer, stale, onRun, onRead, onEvid
           </div>
         )}
         <p className="notice">
-          No model is connected{q.reference ? "" : ", so a typed question cannot be answered yet"}. Add <span className="mono">OPENAI_API_KEY</span> to <span className="mono">.env</span> and restart the API.
+          Model answers are switched off here
+          {q.reference ? ", so this is the reference answer from the dataset" : ", so a typed question cannot be answered"}. Everything else on the page is live. To get model answers, run the app
+          yourself with an OpenAI key.
         </p>
       </>
     );
@@ -127,7 +122,6 @@ export default function Answer({ data, llm, answer, stale, onRun, onRead, onEvid
         <button className="btn" onClick={onRun}>
           Send this request to {llm.model}
         </button>
-        <p className="note">The model sees only what is in the window above.</p>
       </>
     );
   }
@@ -196,7 +190,7 @@ export default function Answer({ data, llm, answer, stale, onRun, onRead, onEvid
             {calls.map((c, i) => (
               <div key={"c" + i} className="src lookup">
                 <span className="badge">
-                  <i className="c-tool" />
+                  <CatIcon cat="tool" />
                   Lookup in the Oscar records
                 </span>
                 <b className="mono">{c.tool}</b>
@@ -212,7 +206,7 @@ export default function Answer({ data, llm, answer, stale, onRun, onRead, onEvid
             {pages.slice(0, 6).map((e) => (
               <div key={e.id} className="src">
                 <span className="badge">
-                  <i className="c-doc" />
+                  <CatIcon cat="doc" />
                   Web page · {e.meta.site}
                 </span>
                 <b>{e.meta.title}</b>
@@ -225,24 +219,6 @@ export default function Answer({ data, llm, answer, stale, onRun, onRead, onEvid
           {pages.length > 6 && <p className="caption">And {pages.length - 6} more pages in the window.</p>}
           {!calls.length && !pages.length && <p className="note">No pages or lookups were in the request.</p>}
         </>
-      )}
-
-      {ev && ev.verdict !== "fail" && (
-        <div className={"evbox " + ev.verdict}>
-          <i className={"dot " + ev.verdict} />
-          <span>
-            <b>Evidence check.</b> {CHECK[ev.verdict]}
-            {ev.risks.length > 0 && ` It also holds text pointing at “${ev.risks[0].answer}”.`}{" "}
-            <button className="link" onClick={onEvidence}>
-              See the full check
-            </button>
-            {llm.available && q.reference && (
-              <span className="refans">
-                Reference answer: <b>{q.reference}</b>
-              </span>
-            )}
-          </span>
-        </div>
       )}
     </>
   );

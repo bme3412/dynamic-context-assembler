@@ -1,5 +1,6 @@
 "use client";
 
+import CatIcon from "./CatIcon";
 import { useState } from "react";
 import type { Assembled, Entry, Meta, Settings } from "@/lib/api";
 import { excerpt, fmt, highlight, LEFT_OUT_REASONS, specsFor } from "@/lib/text";
@@ -221,7 +222,7 @@ function ItemRow({ e, data, settings, room, current, sequential, toggle, onRead 
       <span className="fmark">{e.keep ? "✓ In" : "✕ Out"}</span>
       <div className="fbody">
         <div className="fname">
-          <i className={"c-" + e.cat} />
+          <CatIcon cat={e.cat} />
           {title}
         </div>
         <div className="fcontent">{content}</div>

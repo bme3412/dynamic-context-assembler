@@ -3,12 +3,18 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Assembled, type Meta, type QuestionRef, type Settings } from "@/lib/api";
+import AgentDemo from "./AgentDemo";
 import Answer, { type AnswerState } from "./Answer";
 import AskBox from "./AskBox";
 import ContextWindow from "./ContextWindow";
 import DataView from "./DataView";
 import Decisions from "./Decisions";
 import Reader from "./Reader";
+
+const DEMOS = [
+  { n: 1, title: "one request, small window", text: "The window is 4,096 tokens and the search returns more page text than fits. See what gets in, what is left out, and why." },
+  { n: 2, title: "an agent, large window", text: "The window is 128,000 tokens and everything fits. See what it costs an agent to send everything on every step, against only what each step needs." },
+] as const;
 
 const keyOf = (q: QuestionRef, s: Settings) => JSON.stringify([q, s]);
 
@@ -28,6 +34,7 @@ export default function App() {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [down, setDown] = useState(false);
   const [view, setView] = useState<"assembler" | "data">("assembler");
+  const [demo, setDemo] = useState<0 | 1 | 2>(0);
   const [question, setQuestion] = useState<QuestionRef>({ index: 0 });
   const [settings, setSettings] = useState<Settings | null>(null);
   const [data, setData] = useState<Assembled | null>(null);
@@ -53,6 +60,10 @@ export default function App() {
         if (unit === "page" || unit === "passage") patch.unit = unit;
         const tools = p.get("tools");
         if (tools === "all" || tools === "routed" || tools === "none") patch.tools = tools;
+        // Nothing is shown until a demo is chosen, unless the link names one or a situation in demo 1.
+        const named = p.get("demo");
+        if (named === "1" || named === "2") setDemo(named === "1" ? 1 : 2);
+        else if (["q", "budget", "strategy", "unit", "tools"].some((k) => p.has(k))) setDemo(1);
         setMeta(m);
         setSettings({ ...m.defaults, ...patch });
         if (p.has("q") && Number.isInteger(q) && q >= 0 && q < m.questions.length) setQuestion({ index: q });
@@ -108,7 +119,10 @@ export default function App() {
   const toggle = (list: "off" | "pin", id: string) => {
     const other = list === "off" ? "pin" : "off";
     const has = settings[list].includes(id);
-    change({ [list]: has ? settings[list].filter((x) => x !== id) : [...settings[list], id], [other]: settings[other].filter((x) => x !== id) });
+    change({
+      [list]: has ? settings[list].filter((x) => x !== id) : [...settings[list], id],
+      [other]: settings[other].filter((x) => x !== id),
+    });
   };
   const jump = (id: string) => {
     setOpen(id);
@@ -118,6 +132,15 @@ export default function App() {
       row?.classList.add("flash");
       setTimeout(() => row?.classList.remove("flash"), 1500);
     });
+  };
+  const pick = (n: 1 | 2) => {
+    const next = demo === n ? 0 : n;
+    setDemo(next);
+    const p = new URLSearchParams(window.location.search);
+    if (next) p.set("demo", String(next));
+    else p.delete("demo");
+    const qs = p.toString();
+    window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
   };
   const current = "text" in question ? question.text : meta.questions[question.index].q;
   const index = data?.question.index ?? null;
@@ -155,6 +178,9 @@ export default function App() {
         <div className="spread">
           <h1 className="title">Dynamic Context Assembler</h1>
           <span className="toplinks">
+            <Link className="link" href="/start-here">
+              Start here
+            </Link>
             <Link className="link" href="/how-it-works">
               How it works
             </Link>
@@ -164,74 +190,79 @@ export default function App() {
           </span>
         </div>
         <p className="lede">
-          A language model can only read a fixed amount of text per request, called its context window. The assembler is the piece that decides what goes into that window when there is more to say than room to
-          say it.
+          A language model reads a fixed amount of text per request, called its context window. The assembler is the code that decides what each request carries: which instructions, tools and documents go in, and
+          what stays out.
         </p>
         <p className="lede">
-          Ask a question about the Oscars. A search brings back five web pages, anywhere from 2,500 to 39,000 tokens of text, and the window here starts at 4,096. The assembler sets aside room for the
-          answer, adds the instructions and the lookup tools the model may call, then fits in the pages that match the question best. Change the window size or the rules on the left, and the right shows exactly
-          what the model gets to read, what is left out, and why.
+          Both demos use the same data: questions about the Oscars from a public benchmark, the web pages a search returned for them, and a table of every winner and nominee. Pick one to open it.
         </p>
+        <nav className="demos" aria-label="Demos">
+          {DEMOS.map((x) => (
+            <button key={x.n} className={demo === x.n ? "on" : ""} aria-pressed={demo === x.n} onClick={() => pick(x.n)}>
+              <b>
+                Demo {x.n}: {x.title}
+              </b>
+              <span>{x.text}</span>
+            </button>
+          ))}
+        </nav>
       </header>
 
-      <div className="split">
-        <aside className="controls" aria-label="Settings">
-          <Step n={1} title="Question">
-            <AskBox meta={meta} current={current} onAsk={choose} />
-            <p className="caption">Select it to pick a sample question or type your own.</p>
-          </Step>
-          {data && (
-            <Step n={2} title="Settings">
-              <ContextWindow part="controls" {...windowProps} />
+      {demo === 2 && <AgentDemo />}
+
+      {demo === 1 && (
+        <div className="split">
+          <aside className="controls" aria-label="Settings">
+            <Step n={1} title="Question">
+              <AskBox meta={meta} current={current} onAsk={choose} />
+              <p className="caption">Select it to pick a sample question or type your own.</p>
             </Step>
-          )}
-        </aside>
-
-        <div className="results" aria-live="polite">
-          {error && <p className="notice err">{error}</p>}
-          {data && (
-            <>
-              <Step n={3} title="What fits in the window">
-                <ContextWindow part="results" {...windowProps} />
+            {data && (
+              <Step n={2} title="Settings">
+                <ContextWindow part="controls" {...windowProps} />
               </Step>
+            )}
+          </aside>
 
-              <Step n={4} title="Answer">
-                <Answer
-                  data={data}
-                  llm={meta.llm}
-                  answer={answer}
-                  stale={stale}
-                  onRun={send}
-                  onRead={(di, pi) => setReading({ di, pi })}
-                  onEvidence={() => {
-                    setEvidenceOpen(true);
-                    requestAnimationFrame(() => document.getElementById("evidence")?.scrollIntoView({ block: "start", behavior: "smooth" }));
-                  }}
-                />
-              </Step>
+          <div className="results" aria-live="polite">
+            {error && <p className="notice err">{error}</p>}
+            {data && (
+              <>
+                <Step n={3} title="What fits in the window">
+                  <ContextWindow part="results" {...windowProps} />
+                </Step>
 
-              <Step n={5} title="How the request was built">
-                <p className="note" style={{ marginTop: 0 }}>
-                  The assembler fills the window in this order. Every item is shown with what it contains, what it costs, and whether it went in. The line under each box is the room left after it.
-                </p>
-                <Decisions meta={meta} data={data} settings={settings} open={open} toggle={toggle} onRead={(di, pi) => setReading({ di, pi })} />
-              </Step>
+                <Step n={4} title="Answer">
+                  <Answer data={data} llm={meta.llm} answer={answer} stale={stale} onRun={send} onRead={(di, pi) => setReading({ di, pi })} />
+                </Step>
 
-              <Step n={6} title="More detail">
-                <ContextWindow part="more" {...windowProps} />
-              </Step>
+                <Step n={5} title="How the request was built">
+                  <p className="note" style={{ marginTop: 0 }}>
+                    The assembler fills the window in this order. Every item is shown with what it contains, what it costs, and whether it went in. The line under each box is the room left after it.
+                  </p>
+                  <Decisions meta={meta} data={data} settings={settings} open={open} toggle={toggle} onRead={(di, pi) => setReading({ di, pi })} />
+                </Step>
 
-              <Reader data={data} target={reading} unit={settings.unit} onClose={() => setReading(null)} />
-            </>
-          )}
+                <Step n={6} title="More detail">
+                  <ContextWindow part="more" {...windowProps} />
+                </Step>
+
+                <Reader data={data} target={reading} unit={settings.unit} onClose={() => setReading(null)} />
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      )}
 
       <footer className="foot">
         <span>
           <button className="link" onClick={() => (setView("data"), window.scrollTo(0, 0))}>
             View the data
           </button>
+          {" · "}
+          <Link className="link" href="/start-here">
+            Start here
+          </Link>
           {" · "}
           <Link className="link" href="/how-it-works">
             How it works
@@ -242,7 +273,8 @@ export default function App() {
           </Link>
         </span>
         <span>
-          Questions and pages from CRAG (CC BY-NC 4.0). Tokens counted with o200k_base.{meta.llm.available ? ` Model: ${meta.llm.model}.` : " No model connected."}
+          Questions and pages from CRAG (CC BY-NC 4.0). Tokens counted with o200k_base.
+          {meta.llm.available ? ` Model: ${meta.llm.model}.` : " No model connected."}
         </span>
       </footer>
     </div>

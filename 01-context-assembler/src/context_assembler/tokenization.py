@@ -2,8 +2,16 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from itertools import pairwise
+from pathlib import Path
+
+# Use a bundled copy of the tokenizer vocabulary when one ships with the project,
+# so a serverless host does not have to download it on a cold start.
+_BUNDLED = Path(__file__).resolve().parents[2] / "tiktoken_cache"
+if _BUNDLED.is_dir():
+    os.environ.setdefault("TIKTOKEN_CACHE_DIR", str(_BUNDLED))
 
 import tiktoken
 

@@ -1,0 +1,18 @@
+# Upload only what the API needs to run.
+.venv
+apps/web
+tests
+scripts
+prototype
+look
+*.html
+build-plan.md
+__pycache__
+.pytest_cache
+.ruff_cache
+.env
+.env.*
+# Raw downloads stay local; only the prepared dataset is uploaded.
+data/crag
+data/oscars
+data/derived/docs.json

@@ -7,7 +7,11 @@ Run from the project folder:
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+# On a host that runs this file without installing the project, make src/ importable.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
@@ -16,7 +20,7 @@ from pydantic import BaseModel, Field
 
 from context_assembler.strategies import STRATEGIES
 from movies import llm, tables
-from movies.data import store
+from movies.data import DATASET, store
 from movies.explainer import explainer
 from movies.pipeline import (
     BUDGETS,
@@ -138,6 +142,15 @@ def answer(body: Ask) -> dict:
 
 
 _explainer: dict = {}
+
+
+@app.get("/api/agent")
+def agent_runs() -> dict:
+    """Recorded agent runs for Demo 2, written by scripts/record_agent_runs.py."""
+    path = DATASET.parent / "agent_runs.json"
+    if not path.exists():
+        raise HTTPException(404, "No agent runs have been recorded. Run scripts/record_agent_runs.py.")
+    return json.loads(path.read_text())
 
 
 @app.get("/api/explainer")

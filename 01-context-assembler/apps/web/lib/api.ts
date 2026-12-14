@@ -1,4 +1,5 @@
-export const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Requests go to /api on this site; next.config.ts proxies them to the Python API.
+export const API = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 export type StrategyId = "order" | "bm25" | "density" | "knap";
 
@@ -203,6 +204,54 @@ export interface Explainer {
   outcome: { sweep: Sweep; results: number; duplicates: number; empty: number; misleading: { question: string; reference: string; answer: string; excerpt: string; title: string; re: string } };
 }
 
+export interface AgentItem {
+  cat: "prompt" | "tool" | "doc" | "turn" | "result";
+  label: string;
+  n: number;
+  state: "kept" | "new" | "cleared";
+  was?: number;
+}
+
+export interface AgentStep {
+  step: number;
+  items: AgentItem[];
+  estimated: number;
+  input_tokens: number;
+  cached_tokens: number;
+  output_tokens: number;
+  ms: number;
+  calls: { tool: string; args: Record<string, unknown>; tokens: number; summary: string }[];
+}
+
+export interface AgentRun {
+  question: number;
+  policy: string;
+  model: string;
+  steps: AgentStep[];
+  input_tokens: number;
+  cached_tokens: number;
+  output_tokens: number;
+  peak: number;
+  ms: number;
+  answer?: string;
+  error?: string;
+  matches?: boolean;
+  right?: number[];
+  of?: number;
+  note?: string;
+}
+
+export interface AgentRuns {
+  recorded: string;
+  graded: string;
+  budget: number;
+  reserve: number;
+  policies: { id: string; name: string; blurb: string }[];
+  corpus: { pages: number; tokens: number };
+  questions: { index: number; q: string; kind: string; reference: string; found: { pages: number; tokens: number } }[];
+  runs: AgentRun[];
+}
+
 async function call<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   const response = await fetch(API + path, {
     method: body === undefined ? "GET" : "POST",
@@ -233,6 +282,7 @@ export const api = {
     return docCache.get(key)!;
   },
   explainer: () => call<Explainer>("/api/explainer"),
+  agent: () => call<AgentRuns>("/api/agent"),
   tables: () => call<TableInfo[]>("/api/tables"),
   table: (name: string, question: number | null) =>
     call<Table>("/api/tables/" + name + (question === null ? "" : "?question=" + question)),

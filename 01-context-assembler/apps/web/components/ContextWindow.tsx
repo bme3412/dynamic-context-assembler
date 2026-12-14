@@ -1,5 +1,6 @@
 "use client";
 
+import CatIcon from "./CatIcon";
 import { useEffect, useRef, useState } from "react";
 import { api, type Assembled, type Entry, type Meta, type QuestionRef, type Settings, type Sweep } from "@/lib/api";
 import { fmt, highlight, SHORT_REASONS, specsFor } from "@/lib/text";
@@ -184,28 +185,28 @@ export default function ContextWindow({ meta, data, question, settings, change, 
               </tr>
               <tr>
                 <td>
-                  <i className="c-reply" />
+                  <CatIcon cat="reply" />
                   Kept empty for the model&apos;s answer
                 </td>
                 <td className="r">− {fmt(settings.reserve)}</td>
               </tr>
               <tr>
                 <td>
-                  <i className="c-prompt" />
+                  <CatIcon cat="prompt" />
                   Instructions and your question
                 </td>
                 <td className="r">− {fmt(fixed)}</td>
               </tr>
               <tr>
                 <td>
-                  <i className="c-tool" />
+                  <CatIcon cat="tool" />
                   Tool definitions <span className="muted">({data.entries.filter((e) => e.cat === "tool" && e.keep).length} lookup tools the model may call)</span>
                 </td>
                 <td className="r">− {fmt(data.counts.tool)}</td>
               </tr>
               <tr className="total">
                 <td>
-                  <i className="c-doc" />
+                  <CatIcon cat="doc" />
                   Room left for {unit}
                 </td>
                 <td className="r">{fmt(room)}</td>
