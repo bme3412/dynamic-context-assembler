@@ -6,12 +6,13 @@ Each folder is self-contained: its own README, dependencies and tests, no import
 | # | Project | Shows | Status |
 |---|---------|-------|--------|
 | 01 | [Dynamic Context Assembler](01-context-assembler/) | Budgeting the context window instead of stuffing it | scaffolded |
-| 02 | [Hybrid Reranking Search Stack](02-hybrid-rerank-search/) | Retrieval that finds things in production | scaffolded |
+| 02 | [Hybrid Reranking Search Stack](02-hybrid-rerank-search/) | Retrieval that finds things in production | built, with front end: hybrid nDCG@10 0.720 on SciFact |
 | 08 | [Raw MCP Server & Client](08-raw-mcp-server/) | Tooling at the protocol level, not the wrapper level | scaffolded |
 
 ## Shared infrastructure
 
-Projects 02 and 08 use Postgres with pgvector:
+Projects 02 and 08 use Postgres with pgvector, either in Docker or built into a local Postgres
+(see [02's README](02-hybrid-rerank-search/README.md#postgres-with-pgvector)):
 
 ```bash
 docker compose up -d        # Postgres 16 + pgvector on localhost:5433

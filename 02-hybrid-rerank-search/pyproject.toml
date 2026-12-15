@@ -4,15 +4,24 @@ version = "0.1.0"
 description = "Hybrid retrieval: BM25 + pgvector dense search + cross-encoder reranking."
 requires-python = ">=3.11"
 dependencies = [
-    "psycopg[binary]>=3",
-    "pgvector",
-    "rank-bm25",
-    "sentence-transformers",
-    "pydantic>=2",
+    "psycopg[binary]>=3.1",
+    "pgvector>=0.3",
+    "rank-bm25>=0.2.2",
+    "snowballstemmer>=2.2",
+    "sentence-transformers>=3.0",
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+    "huggingface-hub>=0.23",
+    "pyarrow>=15",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = ["pytest", "ruff", "httpx"]
+
+[project.scripts]
+hybrid-search = "hybrid_search.cli:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -23,3 +32,8 @@ packages = ["src/hybrid_search"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["integration: needs Postgres with pgvector and an ingested corpus"]
+
+[tool.ruff]
+line-length = 110
