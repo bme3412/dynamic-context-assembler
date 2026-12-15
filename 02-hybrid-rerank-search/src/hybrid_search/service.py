@@ -24,9 +24,58 @@ MODES = {
     "pg_fts": {"label": "Postgres FTS", "retrievers": ["pg_fts"]},
 }
 DEPTHS = [0, 10, 25, 50]
-# The claim the page opens on: dense ranks its abstract #1, BM25 #16, fusion #2, and the
-# reranker pushes it out of the top 10, so every stage's behaviour shows in one search.
-DEFAULT_QUERY = {"scifact": "1279"}
+# How the page talks about each dataset, and the sample query it opens on.
+DATASETS = {
+    "fiqa": {
+        "label": "FiQA",
+        "corpus": "answers from investing and personal-finance forums",
+        "doc": "answer",
+        "docs": "answers",
+        "query": "question",
+        "queries": "questions",
+        "about": "FiQA-2018, a public benchmark of real questions from StackExchange and Reddit about investing and"
+                 " personal finance. Each question is labelled with the answers that address it.",
+        "credit": "Questions and answers from FiQA-2018 (Maia et al., 2018) via BEIR.",
+        # BM25 finds none of its answers, dense some, fusion more than either, and the reranker
+        # puts one at #1: every stage adds something.
+        "default": "10122",
+    },
+    "scifact": {
+        "label": "SciFact",
+        "corpus": "scientific abstracts",
+        "doc": "abstract",
+        "docs": "abstracts",
+        "query": "claim",
+        "queries": "claims",
+        "about": "SciFact, a public benchmark of scientific claims. Each claim is labelled with the abstracts that"
+                 " support or contradict it.",
+        "credit": "Claims and abstracts from SciFact (Wadden et al., 2020) via BEIR.",
+        # Dense ranks its abstract #1, BM25 #16, fusion #2, and the reranker drops it to #18.
+        "default": "1279",
+    },
+}
+HEADING_CHARS = 90
+
+
+def tidy(text: str) -> str:
+    """For display only: FiQA stores some answers CSV-escaped, wrapped in quotes with "" inside."""
+    t = text.strip()
+    if len(t) > 1 and t[0] == '"' and t[-1] == '"' and '""' in t:
+        t = t[1:-1]
+    return t.replace('""', '"')
+
+
+def heading(title: str, text: str) -> tuple[str, str]:
+    """A display title and the text that follows it. Documents without a title (all of FiQA) use
+    their opening words, cut at a word boundary, and the snippet carries on from there."""
+    if title:
+        return title, text
+    flat = " ".join(text.split())
+    if len(flat) <= HEADING_CHARS:
+        return flat, ""
+    cut = flat.rfind(" ", 0, HEADING_CHARS)
+    cut = cut if cut > 40 else HEADING_CHARS
+    return flat[:cut] + "…", "…" + flat[cut:].lstrip()
 STAGE_LABELS = {
     "bm25": "BM25",
     "pg_fts": "Postgres FTS",
@@ -60,18 +109,22 @@ class SearchService:
         q = next(iter(self.ds.queries.values()))
         self.search({"text": q}, "hybrid", 10)
 
+    def info(self) -> dict:
+        return DATASETS.get(self.ds.name, {**DATASETS["fiqa"], "label": self.ds.name, "about": self.ds.name,
+                                           "credit": f"{self.ds.name} via BEIR.", "default": None})
+
     def meta(self) -> dict:
         s = self.settings
+        info = self.info()
         queries = sorted(self.ds.queries.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else kv[0])
         return {
-            "dataset": self.ds.name,
+            "dataset": {k: v for k, v in info.items() if k != "default"} | {"id": self.ds.name},
             "documents": len(self.c.docs),
             "queries": [{"id": qid, "text": t, "relevant": len(self.ds.qrels[qid])} for qid, t in queries],
             "modes": [{"id": k, "label": v["label"]} for k, v in MODES.items()],
             "depths": DEPTHS,
             "defaults": {"mode": "hybrid", "depth": s.rerank_depth,
-                         "query": DEFAULT_QUERY.get(self.ds.name) if DEFAULT_QUERY.get(self.ds.name) in self.ds.queries
-                         else queries[0][0]},
+                         "query": info["default"] if info["default"] in self.ds.queries else queries[0][0]},
             "models": {"embed": s.embed_model, "rerank": s.rerank_model},
             "candidates": s.candidates,
             "rrfK": s.rrf_k,
@@ -137,10 +190,13 @@ class SearchService:
         if relevant:
             shown.update(d for d in relevant if d in c.docs)
         stems = set(tokenize(text))
-        docs = {
-            d: {"title": c.docs[d].title, "text": c.docs[d].text, "match": matched_words(c.docs[d].passage, stems)}
-            for d in sorted(shown)
-        }
+        docs = {}
+        for d in sorted(shown):
+            doc = c.docs[d]
+            text = tidy(doc.text)
+            title, snip = heading(doc.title, text)
+            docs[d] = {"title": title, "snip": snip, "text": text, "titled": bool(doc.title),
+                       "match": matched_words(doc.passage, stems)}
 
         return {
             "query": {"id": qid, "text": text, "relevant": sorted(relevant) if relevant else None,
@@ -155,5 +211,5 @@ class SearchService:
         }
 
     def benchmark(self) -> dict | None:
-        path = self.settings.results_dir / "ablation.json"
+        path = self.settings.results_stem.with_suffix(".json")
         return json.loads(path.read_text()) if path.exists() else None

@@ -20,13 +20,13 @@ def connect(settings: Settings = SETTINGS) -> psycopg.Connection:
 
 
 def create_schema(conn: psycopg.Connection, settings: Settings = SETTINGS, reset: bool = False) -> None:
-    s = settings.schema
+    t = settings.table
     if reset:
-        conn.execute(f"DROP TABLE IF EXISTS {s}.passages")
-    conn.execute(f"CREATE SCHEMA IF NOT EXISTS {s}")
+        conn.execute(f"DROP TABLE IF EXISTS {t}")
+    conn.execute(f"CREATE SCHEMA IF NOT EXISTS {settings.schema}")
     conn.execute(
         f"""
-        CREATE TABLE IF NOT EXISTS {s}.passages (
+        CREATE TABLE IF NOT EXISTS {t} (
             doc_id    text PRIMARY KEY,
             title     text NOT NULL,
             body      text NOT NULL,
@@ -42,14 +42,14 @@ def create_schema(conn: psycopg.Connection, settings: Settings = SETTINGS, reset
 
 
 def create_indexes(conn: psycopg.Connection, settings: Settings = SETTINGS) -> None:
-    s = settings.schema
-    conn.execute(f"CREATE INDEX IF NOT EXISTS passages_tsv_gin ON {s}.passages USING gin (tsv)")
+    t, d = settings.table, settings.dataset
+    conn.execute(f"CREATE INDEX IF NOT EXISTS {d}_tsv_gin ON {t} USING gin (tsv)")
     # Embeddings are L2-normalized, so cosine distance ranks the same as inner product.
     conn.execute(
-        f"""CREATE INDEX IF NOT EXISTS passages_embedding_hnsw ON {s}.passages
+        f"""CREATE INDEX IF NOT EXISTS {d}_embedding_hnsw ON {t}
             USING hnsw (embedding vector_cosine_ops) WITH (m = 16, ef_construction = 64)"""
     )
-    conn.execute(f"ANALYZE {s}.passages")
+    conn.execute(f"ANALYZE {t}")
 
 
 def insert(
@@ -60,7 +60,7 @@ def insert(
 ) -> int:
     rows = [(d.doc_id, d.title, d.text, emb) for d, emb in zip(docs, embeddings, strict=True)]
     with conn.cursor() as cur, cur.copy(
-        f"COPY {settings.schema}.passages (doc_id, title, body, embedding) FROM STDIN WITH (FORMAT BINARY)"
+        f"COPY {settings.table} (doc_id, title, body, embedding) FROM STDIN WITH (FORMAT BINARY)"
     ) as copy:
         copy.set_types(["text", "text", "text", "vector"])
         for row in rows:
@@ -70,11 +70,11 @@ def insert(
 
 def count(conn: psycopg.Connection, settings: Settings = SETTINGS) -> int:
     try:
-        return conn.execute(f"SELECT count(*) FROM {settings.schema}.passages").fetchone()[0]
+        return conn.execute(f"SELECT count(*) FROM {settings.table}").fetchone()[0]
     except psycopg.errors.UndefinedTable:
         return 0
 
 
 def load_documents(conn: psycopg.Connection, settings: Settings = SETTINGS) -> list[Document]:
-    rows = conn.execute(f"SELECT doc_id, title, body FROM {settings.schema}.passages ORDER BY doc_id")
+    rows = conn.execute(f"SELECT doc_id, title, body FROM {settings.table} ORDER BY doc_id")
     return [Document(*r) for r in rows]

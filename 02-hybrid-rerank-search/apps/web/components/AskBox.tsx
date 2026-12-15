@@ -12,7 +12,7 @@ interface Props {
   onAsk: (query: QueryRef) => void;
 }
 
-/** Shows the current query. Focus it to pick a sample claim or type a new query. */
+/** Shows the current query. Focus it to pick a sample or type a new query. */
 export default function AskBox({ meta, current, onAsk }: Props) {
   const [draft, setDraft] = useState<string | null>(null);
   const [selected, setSelected] = useState(0);
@@ -75,7 +75,7 @@ export default function AskBox({ meta, current, onAsk }: Props) {
             e.currentTarget.blur();
           }
         }}
-        placeholder="Type a query, or pick a sample claim"
+        placeholder={`Type a query, or pick a sample ${meta.dataset.query}`}
       />
       {open && (
         <div className="suggest" id="suggest" role="listbox">
@@ -84,7 +84,7 @@ export default function AskBox({ meta, current, onAsk }: Props) {
               Search: “{own}”
             </button>
           )}
-          {samples.length > 0 && <div className="lab">Sample claims with relevance labels</div>}
+          {samples.length > 0 && <div className="lab">Sample {meta.dataset.queries} with relevance labels</div>}
           {samples.map((q, k) => {
             const position = k + (own ? 1 : 0);
             return (

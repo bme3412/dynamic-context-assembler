@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api, type Meta, type Mode, type QueryRef, type SearchResult } from "@/lib/api";
-import { fmt } from "@/lib/text";
+import { api, type Benchmark, type Meta, type Mode, type QueryRef, type SearchResult } from "@/lib/api";
+import { f3, fmt, ms } from "@/lib/text";
 import AskBox from "./AskBox";
 import Reader from "./Reader";
 import Results from "./Results";
 import StageColumns from "./StageColumns";
 import Timing from "./Timing";
 
-const MODE_HELP: Record<Mode, string> = {
-  bm25: "Matches the words of the query, weighted by how rare each word is across all abstracts.",
-  dense: "Embeds the query as a vector and finds the nearest abstracts in pgvector, so it matches meaning rather than words.",
+const modeHelp = (docs: string): Record<Mode, string> => ({
+  bm25: `Matches the words of the query, weighted by how rare each word is across all ${docs}.`,
+  dense: `Embeds the query as a vector and finds the nearest ${docs} in pgvector, so it matches meaning rather than words.`,
   hybrid: "Runs BM25 and dense search, then merges the two ranked lists with reciprocal rank fusion.",
   pg_fts: "Postgres's built-in full-text search, ranked by ts_rank_cd. It is not BM25: every word counts the same however common it is.",
-};
+});
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
@@ -66,6 +66,7 @@ export default function App() {
   const [doneKey, setDoneKey] = useState(""); // the search the shown result or error belongs to
   const [error, setError] = useState("");
   const [reading, setReading] = useState<string | null>(null);
+  const [bench, setBench] = useState<Benchmark | null>(null);
 
   useEffect(() => {
     api.meta().then(
@@ -83,6 +84,7 @@ export default function App() {
       },
       () => setDown(true),
     );
+    api.benchmark().then(setBench, () => {}); // only feeds the "which setting scores best" note
   }, []);
 
   // Search again whenever the query or a setting changes, and keep the URL in step.
@@ -125,6 +127,8 @@ export default function App() {
   const loading = doneKey !== JSON.stringify([query, mode, depth]);
   const current = "text" in query ? query.text : (meta.queries.find((q) => q.id === query.id)?.text ?? "");
   const sample = "id" in query ? meta.queries.find((q) => q.id === query.id) : undefined;
+  const ds = meta.dataset;
+  const best = bench ? [...bench.ablation, ...bench.rerank_depth_sweep].reduce((a, r) => (r.ndcg10 > a.ndcg10 ? r : a)) : null;
 
   return (
     <div className="page wide">
@@ -138,11 +142,11 @@ export default function App() {
           </span>
         </div>
         <p className="lede">
-          A search over {fmt(meta.documents)} scientific abstracts, built in stages. Lexical search (BM25) matches the words you typed. Dense search matches meaning. Fusion merges the two lists, and a cross-encoder rereads the
+          A search over {fmt(meta.documents)} {ds.corpus}, built in stages. Lexical search (BM25) matches the words you typed. Dense search matches meaning. Fusion merges the two lists, and a cross-encoder rereads the
           shortlist and reorders it. Every stage&apos;s list and its cost are shown.
         </p>
         <p className="lede">
-          The sample queries are the {meta.queries.length} test claims from SciFact, a public benchmark. Each one is labelled with the abstracts that support or contradict it, so you can see which stage found the right ones.
+          The {meta.queries.length} sample {ds.queries} come from {ds.about} The labels show which stage found the right ones.
         </p>
       </header>
 
@@ -152,7 +156,7 @@ export default function App() {
             <AskBox meta={meta} current={current} onAsk={(q) => (setQuery(q), setReading(null))} />
             <p className="caption">
               {sample
-                ? `Sample claim ${sample.id}: ${sample.relevant} labelled ${sample.relevant === 1 ? "abstract" : "abstracts"}. Select the box to pick another or type your own.`
+                ? `Sample ${ds.query} ${sample.id}: ${sample.relevant} labelled ${sample.relevant === 1 ? ds.doc : ds.docs}. Select the box to pick another or type your own.`
                 : "Your own query. It has no labels, so results are shown without a score."}
             </p>
           </Step>
@@ -168,7 +172,7 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-                <p className="help">{MODE_HELP[mode]}</p>
+                <p className="help">{modeHelp(ds.docs)[mode]}</p>
               </div>
               <div className="field">
                 <span className="lab">Cross-encoder rerank</span>
@@ -186,16 +190,18 @@ export default function App() {
                 </p>
               </div>
               <Pipeline mode={mode} depth={depth} />
-              <details className="why">
-                <summary>Which setting scores best?</summary>
-                <p>
-                  Over all 300 claims, Hybrid with the reranker off scores highest (nDCG@10 0.720). This reranker was trained on web search questions, and on scientific claims it lowers the score. See the{" "}
-                  <Link className="link" href="/benchmark">
-                    benchmark
-                  </Link>
-                  .
-                </p>
-              </details>
+              {best && bench && (
+                <details className="why">
+                  <summary>Which setting scores best?</summary>
+                  <p>
+                    Over {(bench.queries_total ?? bench.queries) > bench.queries ? `${bench.queries} of the ${bench.queries_total}` : `all ${bench.queries}`} {ds.queries}, {best.config} scores highest: nDCG@10 {f3(best.ndcg10)} at {ms(best.p50_ms)} per query. See the{" "}
+                    <Link className="link" href="/benchmark">
+                      benchmark
+                    </Link>
+                    .
+                  </p>
+                </details>
+              )}
             </div>
           </Step>
         </aside>
@@ -210,15 +216,15 @@ export default function App() {
           {result && (
             <div style={{ opacity: loading ? 0.5 : 1, transition: "opacity 0.2s" }}>
               <Step n={3} title="Top 10 results">
-                <Results r={result} onRead={setReading} />
+                <Results r={result} ds={ds} onRead={setReading} />
               </Step>
               <Step n={4} title="What each stage found">
-                <StageColumns r={result} rrfK={meta.rrfK} onRead={setReading} />
+                <StageColumns r={result} ds={ds} rrfK={meta.rrfK} onRead={setReading} />
               </Step>
               <Step n={5} title="Where the time goes">
                 <Timing r={result} />
               </Step>
-              <Reader r={result} id={reading} onClose={() => setReading(null)} />
+              <Reader r={result} ds={ds} id={reading} onClose={() => setReading(null)} />
             </div>
           )}
         </div>
@@ -231,7 +237,7 @@ export default function App() {
           </Link>
         </span>
         <span>
-          Claims and abstracts from SciFact (Wadden et al., 2020) via BEIR. Embeddings {meta.models.embed}, reranker {meta.models.rerank}, on {meta.device.toUpperCase()}.
+          {ds.credit} Embeddings {meta.models.embed}, reranker {meta.models.rerank}, on {meta.device.toUpperCase()}.
         </span>
       </footer>
     </div>

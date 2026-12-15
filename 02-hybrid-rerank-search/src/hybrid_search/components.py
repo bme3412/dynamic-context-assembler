@@ -24,7 +24,7 @@ class Components:
     def open(cls, settings: Settings = SETTINGS) -> Components:
         conn = connect(settings)
         if count(conn, settings) == 0:
-            raise SystemExit("No passages in the database. Run `hybrid-search ingest` first.")
+            raise SystemExit(f"No {settings.dataset} passages in the database. Run `hybrid-search ingest --dataset {settings.dataset}` first.")
         return cls(conn, settings)
 
     @cached_property

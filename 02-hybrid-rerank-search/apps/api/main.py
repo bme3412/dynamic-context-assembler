@@ -31,7 +31,7 @@ async def lifespan(_: FastAPI):
     # Load both models and the BM25 index once, and run one search so the first visitor
     # does not pay for model load and cold caches.
     global service
-    service = SearchService(Components.open(), load("scifact", SETTINGS.data_dir))
+    service = SearchService(Components.open(), load(SETTINGS.dataset, SETTINGS.data_dir))
     service.warm_up()
     yield
 

@@ -46,7 +46,7 @@ class DenseRetriever:
     def search_vector(self, vec: np.ndarray, k: int) -> list[Hit]:
         sql = f"""
             SELECT doc_id, 1 - (embedding <=> %(v)s) AS similarity
-            FROM {self.settings.schema}.passages
+            FROM {self.settings.table}
             ORDER BY embedding <=> %(v)s
             LIMIT %(k)s
         """

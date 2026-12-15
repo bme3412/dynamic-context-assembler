@@ -68,5 +68,23 @@ def test_bad_input_raises(svc, args):
         svc.search(*args)
 
 
+def test_heading_uses_title_or_opening_words():
+    from hybrid_search.service import heading
+
+    assert heading("A title", "Body.") == ("A title", "Body.")
+    assert heading("", "Short answer.") == ("Short answer.", "")
+    long = "word " * 40
+    title, rest = heading("", long)
+    assert title.endswith("…") and rest.startswith("…") and len(title) <= 91
+    assert title[:-1].split() + rest[1:].split() == long.split()
+
+
+def test_tidy_unescapes_csv_quotes():
+    from hybrid_search.service import tidy
+
+    assert tidy('"It is the one true ""free lunch"" of investing."') == 'It is the one true "free lunch" of investing.'
+    assert tidy('Plain "quoted" text') == 'Plain "quoted" text'
+
+
 def test_matched_words_uses_stems():
     assert matched_words("The binding of Proteins", {"protein", "bind"}) == ["binding", "proteins"]

@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { SearchResult } from "@/lib/api";
+import type { Dataset, SearchResult } from "@/lib/api";
 import { highlight } from "@/lib/text";
 import { SHORT, rankTable } from "./Results";
 
 interface Props {
   r: SearchResult;
+  ds: Dataset;
   id: string | null;
   onClose: () => void;
 }
 
-/** One abstract in full, with the query's matching words marked and its rank in every stage. */
-export default function Reader({ r, id, onClose }: Props) {
+/** One document in full, with the query's matching words marked and its rank in every stage. */
+export default function Reader({ r, ds, id, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const doc = id ? r.docs[id] : undefined;
 
@@ -32,14 +33,14 @@ export default function Reader({ r, id, onClose }: Props) {
         <>
           <div className="dhead">
             <div className="spread">
-              <h2>{doc.title}</h2>
+              <h2>{doc.titled ? doc.title : `${ds.doc[0].toUpperCase() + ds.doc.slice(1)} ${id}`}</h2>
               <button aria-label="Close" className="x" onClick={onClose}>
                 ✕
               </button>
             </div>
             <div className="small muted" style={{ marginTop: 6 }}>
-              <span className="mono">doc {id}</span>
-              {rel && <span className="relbadge">✓ Labelled relevant to this claim</span>}
+              <span className="mono">{ds.label} doc {id}</span>
+              {rel && <span className="relbadge">✓ Labelled relevant to this {ds.query}</span>}
             </div>
             <div className="prov">
               {r.stages.map((s) => {
@@ -54,11 +55,11 @@ export default function Reader({ r, id, onClose }: Props) {
             </div>
           </div>
           <div className="dbody">
-            <p>{highlight(doc.text, doc.match)}</p>
+            <p style={{ whiteSpace: "pre-wrap" }}>{highlight(doc.text, doc.match)}</p>
             <p className="caption">
               {doc.match.length
                 ? `Words that share a stem with the query: ${doc.match.join(", ")}.`
-                : "No word in this abstract shares a stem with the query, so BM25 cannot find it. Only the dense search can."}
+                : `No word in this ${ds.doc} shares a stem with the query, so BM25 cannot find it. Only the dense search can.`}
             </p>
           </div>
         </>

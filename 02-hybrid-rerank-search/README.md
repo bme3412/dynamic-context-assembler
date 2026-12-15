@@ -12,8 +12,8 @@ query ──────┤                                          ├─► R
             └─► bge-small → pgvector HNSW     top 100 ─┘     top 100       reads top 50
 ```
 
-- **Lexical** catches exact terms, gene names, drug names and rare words.
-- **Dense** catches paraphrase: "heart attack" finds "myocardial infarction".
+- **Lexical** catches exact terms, ticker symbols, form numbers and rare words.
+- **Dense** catches paraphrase: "pay down my mortgage early" finds "make extra principal payments".
 - **Reciprocal rank fusion** merges the two lists by rank, so BM25's unbounded scores and cosine similarities never have to be put on one scale.
 - **The cross-encoder** reads the query and each candidate together and reorders the shortlist. It is the most accurate stage and the most expensive, which is why it only sees what the first two found.
 
@@ -21,44 +21,52 @@ Every search returns a trace with each stage's ranked list and its wall-clock ti
 
 ## Results
 
-SciFact test set: 300 claims over 5,183 abstracts. Full tables, including mean time per stage, are in [`results/ablation.md`](results/ablation.md).
+Measured on two public BEIR datasets with relevance labels, chosen because they behave differently:
 
-| Configuration | nDCG@10 | Recall@10 | Recall@100 | p50 ms |
-|---|---:|---:|---:|---:|
-| BM25 | 0.676 | 0.799 | 0.926 | 6 |
-| Postgres FTS (`ts_rank_cd`) | 0.410 | 0.532 | 0.762 | 46 |
-| Dense (bge-small, pgvector HNSW) | 0.706 | 0.830 | 0.943 | 33 |
-| **Hybrid RRF: BM25 + dense** | **0.720** | **0.861** | **0.963** | 50 |
-| Hybrid RRF: Postgres FTS + dense | 0.588 | 0.722 | 0.945 | 79 |
-| BM25 → rerank top 50 | 0.682 | 0.801 | 0.926 | 2,495 |
-| Dense → rerank top 50 | 0.693 | 0.815 | 0.943 | 2,409 |
-| Hybrid → rerank top 50 | 0.691 | 0.824 | 0.963 | 2,590 |
-| Hybrid → rerank top 10 | 0.713 | 0.861 | 0.963 | 592 |
+- **FiQA** (the default): 57,638 answers from investing and personal-finance forums on StackExchange and Reddit, with real user questions. The first 200 of the 648 test questions, because the cross-encoder runs take hours on a laptop CPU.
+- **SciFact:** 5,183 scientific abstracts, all 300 test claims.
+
+Full tables, including mean time per stage, are in [`results/ablation_fiqa.md`](results/ablation_fiqa.md) and [`results/ablation_scifact.md`](results/ablation_scifact.md).
+
+| Configuration | FiQA nDCG@10 | SciFact nDCG@10 | FiQA p50 ms |
+|---|---:|---:|---:|
+| BM25 | 0.232 | 0.676 | 61 |
+| Postgres FTS (`ts_rank_cd`) | 0.019 | 0.410 | 289 |
+| Dense (bge-small, pgvector HNSW) | **0.369** | 0.706 | 66 |
+| Hybrid RRF: BM25 + dense | 0.331 | **0.720** | 83 |
+| Hybrid RRF: Postgres FTS + dense | 0.188 | 0.588 | 253 |
+| BM25 → rerank top 50 | 0.315 | 0.682 | 2,431 |
+| Dense → rerank top 50 | 0.355 | 0.693 | 2,463 |
+| Hybrid → rerank top 50 | 0.344 | 0.691 | 2,624 |
+| Hybrid → rerank top 10 | 0.346 | 0.713 | 645 |
 
 What the numbers say:
 
-1. **Hybrid wins.** BM25 + dense through RRF beats either retriever alone on every metric, at 50 ms. The two retrievers mostly agree: of 339 relevant (query, abstract) pairs, both find 90% in their top 100, BM25 alone finds 10 more pairs, dense alone 16 more. Fusion collects both kinds of extra.
-2. **The reranker made the best pipeline worse.** On top of hybrid it lowers nDCG@10 from 0.720 to 0.691 and costs 50× the latency. This MiniLM model was trained on MS MARCO web questions ("how many people live in berlin"), and SciFact queries are scientific claims ("vitamin D deficiency increases fracture risk"). On top of BM25 alone it helps a little (+0.006), in line with BEIR's published BM25 + cross-encoder result. The less the reranker is allowed to reorder, the less it costs: top 10 is the least bad. A reranker has to be evaluated on your own domain before it ships, and a cross-encoder fine-tuned on scientific or biomedical claims is the next experiment.
-3. **Postgres full-text search is not BM25.** `ts_rank_cd` scores 0.41 against BM25's 0.68 on the same tokens. It has no inverse document frequency, so "increase" counts as much as "osteoporosis". Fused with dense, it *drags dense down* (0.706 → 0.588): RRF trusts both lists equally, so a weak list costs you. For lexical search inside Postgres, use a real BM25 extension (`pg_search`, `pg_textsearch`) or keep BM25 outside the database.
-4. **HNSW costs nothing in quality here.** Recall@100 against exact search is 1.000 with `ef_search=200`. At 5k rows the index is not the bottleneck; at millions, `ef_search` becomes a recall/latency dial worth sweeping.
-5. **The scores are sane.** BM25 at 0.676 and bge-small at 0.706 match published SciFact baselines (0.665 and ≈0.71), which is evidence the harness measures correctly.
+1. **The best pipeline depends on the data.** On SciFact, BM25 and dense are close (0.676 and 0.706) and fusing them wins (0.720). On FiQA, dense is far ahead (0.369 against 0.232): forum questions rarely use the same words as the answers to them. Fusing in the weaker BM25 list *lowers* dense from 0.369 to 0.331, because RRF trusts both lists equally. Hybrid is not free. Weighted RRF, or routing by query type, is the next experiment.
+2. **The reranker never beat the best configuration without it, on either dataset, at 30–50× the latency.** Its effect depends on what it reranks. On FiQA it lifts BM25 by 0.083, a 36% gain that matches BEIR's published BM25 + cross-encoder result, adds 0.013 on hybrid, and costs 0.014 on dense. On SciFact it lowers hybrid from 0.720 to 0.691. This MiniLM model was trained on MS MARCO web questions. A small general-purpose reranker over a strong dense retriever adds little. Measure it on your own data before paying for it.
+3. **Reranking deeper does not help.** On both datasets the top 10 scores as well as the top 50 or better, for a fifth of the cost: the cross-encoder costs about 50 ms per candidate on this CPU.
+4. **Postgres full-text search is not BM25.** `ts_rank_cd` has no inverse document frequency, so "money" counts as much as "amortization". It scores 0.019 against BM25's 0.232 on FiQA, and 0.410 against 0.676 on SciFact, and drags dense down when fused with it. For lexical search inside Postgres, use a real BM25 extension (`pg_search`, `pg_textsearch`) or keep BM25 outside the database.
+5. **HNSW starts to cost something at scale.** With `ef_search=200` it returns 100% of the true 100 nearest neighbours on SciFact's 5,183 rows and 96.8% on FiQA's 57,638. At millions of rows, `ef_search` becomes a recall/latency dial worth sweeping.
+6. **The harness agrees with published numbers.** BM25 0.676 and bge-small 0.706 on SciFact against 0.665 and 0.713 published; on FiQA, BM25 0.232 and bge-small 0.369 on the 200-question subset, against 0.236 and 0.403 on the full set. An interrupted run over all 648 FiQA questions, stopped once the reranking began, measured BM25 0.246 and dense 0.399, close to the published values.
 
-Latency was measured on an 8-core M1 CPU while Chrome was using about as much CPU as the eval, so absolute numbers run high; the ratios between stages are the useful part. The cross-encoder costs about 50 ms per passage on this CPU; a GPU or an ONNX/quantised build would cut it by 10× or more.
+Latency was measured on an 8-core M1 CPU with 8 GB of memory, shared with other apps, so absolute times run high; compare them with each other. A GPU or an ONNX/quantised cross-encoder would cut reranking time by 10× or more.
 
 ## Front end
 
 A Next.js page in the same style as project 01, over a small FastAPI app:
 
-1. **Query:** pick one of the 300 labelled SciFact claims or type your own.
+1. **Query:** pick one of the labelled sample questions (648 for FiQA, 300 claims for SciFact) or type your own.
 2. **Pipeline:** BM25, dense, hybrid or Postgres FTS, and the cross-encoder off or reading the top 10, 25 or 50.
-3. **Top 10 results:** each with its rank in every earlier stage (BM25 #16 · Dense #1 · RRF #2 · ↓ after rerank), the query words BM25 matched highlighted, and the score against the labels. Labelled abstracts that missed the top 10 are listed with where each stage ranked them.
+3. **Top 10 results:** each with its rank in every earlier stage (BM25 – · Dense #13 · RRF #40 · ↑ 39 after rerank), the query words BM25 matched highlighted, and the score against the labels. Labelled documents that missed the top 10 are listed with where each stage ranked them.
 4. **What each stage found:** every stage's top 10 side by side; hover a title to find it in the other lists.
 5. **Where the time goes:** one bar split by stage.
 
-`/benchmark` draws the ablation from `results/ablation.json`. The page opens on claim 1279, where dense ranks the right abstract #1, BM25 #16, fusion #2, and the reranker drops it to #18. Every finding in the results shows up in one search.
+`/benchmark` draws the ablation from `results/ablation_<dataset>.json`, and its findings are computed from those numbers, so they hold for whichever dataset is loaded. All wording on both pages ("questions"/"answers" or "claims"/"abstracts") comes from the dataset description in `service.py`. FiQA answers have no titles, so each is headed by its opening words.
+
+On FiQA the page opens on "Why diversify stocks/investments?": BM25 finds none of its labelled answers, dense finds some, fusion does better than either (nDCG@10 0.246), and the reranker puts a labelled answer at #1 (0.503). On SciFact it opens on claim 1279, where dense ranks the right abstract #1, BM25 #16 and fusion #2, and the reranker drops it to #18.
 
 ```bash
-uv run uvicorn apps.api.main:app --port 8002     # loads both models and warms up, ~20 s
+HYBRID_SEARCH_DATASET=fiqa uv run uvicorn apps.api.main:app --port 8002   # or scifact; loads models and warms up
 (cd apps/web && npm install && npm run dev)       # http://localhost:3002
 ```
 
@@ -70,14 +78,17 @@ Needs Postgres with pgvector and Python 3.11+ with [uv](https://docs.astral.sh/u
 cp .env.example .env              # DATABASE_URL
 uv sync --extra dev
 
-uv run hybrid-search ingest       # download SciFact, embed 5,183 abstracts, load Postgres (~5 min on CPU)
-uv run hybrid-search search "Vitamin D deficiency increases the risk of fractures"
+uv run hybrid-search ingest --dataset fiqa       # 57,638 answers: ~40 min to embed on an M1 CPU
+uv run hybrid-search ingest --dataset scifact    # 5,183 abstracts: ~5 min
+uv run hybrid-search search "Should I pay off my mortgage or invest?"
 uv run hybrid-search search "..." --mode bm25 --no-rerank     # modes: bm25, pg_fts, dense, hybrid
-uv run hybrid-search eval         # full ablation → results/ablation.md (~30 min on an M1 CPU)
-uv run hybrid-search eval --limit 20                          # quick check
+uv run hybrid-search eval --dataset fiqa --limit 200          # → results/ablation_fiqa.md (~40 min)
+uv run hybrid-search eval --dataset scifact                   # all 300 claims (~60 min)
 
 uv run pytest                     # unit tests; integration tests run too once the corpus is ingested
 ```
+
+Each dataset gets its own table (`hybrid_search.passages_<dataset>`) and results file. `--dataset` or `HYBRID_SEARCH_DATASET` (default `fiqa`) picks one.
 
 `search` prints where each final hit ranked in every earlier stage:
 
@@ -107,7 +118,7 @@ createdb hybrid_search
 | HNSW (`m=16, ef_construction=64`), `ef_search=200` | `ef_search` below the requested `LIMIT` silently returns fewer rows. The eval measures HNSW recall against exact search. |
 | RRF with k=60, 100 candidates per retriever | Rank-based, no score normalisation, no tuning. k=60 is the value from Cormack et al. (2009). |
 | `cross-encoder/ms-marco-MiniLM-L-6-v2` over the top 50 | The depth sweep in the results shows the quality and latency at 10, 25 and 50. |
-| One passage per abstract (title + body) | SciFact abstracts fit in the 512-token window of both models, and the labels are per abstract. A corpus of long documents would need chunking and max-over-chunks scoring. |
+| One passage per document (title + body) | The labels are per document. Most fit the 512-token window of both models; the longest FiQA answers (up to ~900 tokens) are truncated. A corpus of long documents would need chunking and max-over-chunks scoring. |
 
 ## Layout
 
@@ -127,7 +138,7 @@ src/hybrid_search/
   db.py           schema, COPY ingest, GIN + HNSW indexes
   data.py         BEIR datasets from the Hugging Face mirror
   cli.py          ingest | search | eval
-results/          ablation.md and ablation.json from the last full eval
+results/          ablation_<dataset>.md and .json from the last eval of each dataset
 ```
 
 ## Gotchas
@@ -137,5 +148,7 @@ results/          ablation.md and ablation.json from the last full eval
 **Torch's MPS backend** crashes on macOS 14.4 (torch 2.15 calls a Metal API that macOS 15 added), so both models run on the CPU by default. Set `HYBRID_SEARCH_DEVICE=mps` or `cuda` elsewhere.
 
 **38 of SciFact's 5,183 abstracts are cut off mid-sentence** ("For a 170-n...") in the BEIR release itself, not by this code.
+
+**Some FiQA answers are stored CSV-escaped** (wrapped in quotes, with `""` inside). The page unescapes them for display; the index uses the text as published.
 
 **The BEIR download host** (`public.ukp.informatik.tu-darmstadt.de`) refused TLS connections, so `data.py` reads the same files from the `BeIR/*` Hugging Face datasets.

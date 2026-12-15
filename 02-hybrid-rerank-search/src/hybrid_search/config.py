@@ -18,6 +18,8 @@ class Settings:
         default_factory=lambda: os.environ.get("DATABASE_URL", "postgresql://localhost:5432/hybrid_search")
     )
     schema: str = "hybrid_search"
+    # Which BEIR dataset to search. Each gets its own table and its own results file.
+    dataset: str = field(default_factory=lambda: os.environ.get("HYBRID_SEARCH_DATASET", "fiqa"))
     data_dir: Path = PROJECT_ROOT / "data"
     results_dir: Path = PROJECT_ROOT / "results"
 
@@ -41,6 +43,14 @@ class Settings:
 
     # HNSW search breadth. Must be >= candidates or pgvector silently returns fewer rows.
     hnsw_ef_search: int = 200
+
+    @property
+    def table(self) -> str:
+        return f"{self.schema}.passages_{self.dataset}"
+
+    @property
+    def results_stem(self) -> Path:
+        return self.results_dir / f"ablation_{self.dataset}"
 
 
 SETTINGS = Settings()

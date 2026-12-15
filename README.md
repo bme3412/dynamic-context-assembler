@@ -6,7 +6,7 @@ Each folder is self-contained: its own README, dependencies and tests, no import
 | # | Project | Shows | Status |
 |---|---------|-------|--------|
 | 01 | [Dynamic Context Assembler](01-context-assembler/) | Budgeting the context window instead of stuffing it | scaffolded |
-| 02 | [Hybrid Reranking Search Stack](02-hybrid-rerank-search/) | Retrieval that finds things in production | built, with front end: hybrid nDCG@10 0.720 on SciFact |
+| 02 | [Hybrid Reranking Search Stack](02-hybrid-rerank-search/) | Retrieval that finds things in production | built, with front end: evaluated on FiQA (finance) and SciFact |
 | 08 | [Raw MCP Server & Client](08-raw-mcp-server/) | Tooling at the protocol level, not the wrapper level | scaffolded |
 
 ## Shared infrastructure

@@ -24,7 +24,8 @@ def components():
     return Components(conn, SETTINGS)
 
 
-QUERY = "Vitamin D deficiency is associated with increased risk of fractures"
+# Common enough words that every retriever returns a full list on any of the datasets.
+QUERY = "increased risk over time is associated with higher cost"
 
 
 def test_every_retriever_returns_candidates(components):

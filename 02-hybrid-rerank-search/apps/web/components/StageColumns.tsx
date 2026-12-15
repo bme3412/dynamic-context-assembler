@@ -1,17 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import type { SearchResult } from "@/lib/api";
+import type { Dataset, SearchResult } from "@/lib/api";
 import { f3, ms } from "@/lib/text";
 
 interface Props {
   r: SearchResult;
+  ds: Dataset;
   rrfK: number;
   onRead: (id: string) => void;
 }
 
 /** Every stage's top 10 side by side. Hovering a result lights it up in every list. */
-export default function StageColumns({ r, rrfK, onRead }: Props) {
+export default function StageColumns({ r, ds, rrfK, onRead }: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const rel = new Set(r.query.relevant ?? []);
 
@@ -43,10 +44,10 @@ export default function StageColumns({ r, rrfK, onRead }: Props) {
       <p className="caption">
         {r.stages.length === 1
           ? "One stage is on, so this is its top 10. Turn on Hybrid or the reranker to compare lists. "
-          : "Hover a title to find the same abstract in the other lists. "}
-        A green edge marks an abstract labelled relevant.
+          : `Hover a title to find the same ${ds.doc} in the other lists. `}
+        A green edge marks {/^[aeiou]/.test(ds.doc) ? "an" : "a"} {ds.doc} labelled relevant.
         {r.stages.some((s) => s.key === "fusion") &&
-          ` Fusion scores each abstract 1/(${rrfK} + rank) in each list it appears in, so one near the top of both lists beats one at the top of only one.`}
+          ` Fusion scores each ${ds.doc} 1/(${rrfK} + rank) in each list it appears in, so one near the top of both lists beats one at the top of only one.`}
       </p>
     </>
   );

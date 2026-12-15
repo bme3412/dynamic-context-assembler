@@ -26,7 +26,7 @@ export default function Timing({ r }: { r: SearchResult }) {
         ))}
       </div>
       <p className="caption" style={{ marginTop: 14 }}>
-        {r.cached ? "This search ran before, so these are the times from its first run. " : ""}
+        {r.cached ? "Results are cached, so these are the times from the first time this search ran. " : ""}
         BM25 scores in memory; dense embeds the query and asks pgvector&apos;s HNSW index; fusion is arithmetic on two lists. The cross-encoder runs a transformer once per candidate, on a CPU here, which is why it dominates whenever it is on.
       </p>
     </>

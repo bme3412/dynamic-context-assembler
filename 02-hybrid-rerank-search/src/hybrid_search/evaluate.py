@@ -165,7 +165,9 @@ def to_markdown(res: dict) -> str:
     lines = [
         f"# Ablation: {res['dataset']}",
         "",
-        (f"{res['queries']} test queries over {res['documents']:,} documents. "
+        ((f"The first {res['queries']} of {res['queries_total']} test queries"
+          if res.get("queries_total", res["queries"]) > res["queries"] else f"{res['queries']} test queries")
+         + f" over {res['documents']:,} documents. "
         f"Embedder `{s['embed_model']}`, reranker `{s['rerank_model']}`. "
         f"Each retriever returns {s['candidates_per_retriever']} candidates, RRF k={s['rrf_k']}, "
         f"the cross-encoder reads the top {s['rerank_depth']}. Measured on {res['machine']}."),
@@ -207,5 +209,5 @@ def to_markdown(res: dict) -> str:
 
 def write_results(res: dict, settings: Settings = SETTINGS) -> None:
     settings.results_dir.mkdir(parents=True, exist_ok=True)
-    (settings.results_dir / "ablation.json").write_text(json.dumps(res, indent=2))
-    (settings.results_dir / "ablation.md").write_text(to_markdown(res))
+    settings.results_stem.with_suffix(".json").write_text(json.dumps(res, indent=2))
+    settings.results_stem.with_suffix(".md").write_text(to_markdown(res))

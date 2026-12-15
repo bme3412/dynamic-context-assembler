@@ -5,8 +5,21 @@ export type Mode = "bm25" | "dense" | "hybrid" | "pg_fts";
 export type StageKey = "bm25" | "pg_fts" | "dense" | "fusion" | "rerank";
 export type QueryRef = { id: string } | { text: string };
 
+/** How the page talks about the dataset: "answer"/"answers", "question"/"questions", and so on. */
+export interface Dataset {
+  id: string;
+  label: string;
+  corpus: string;
+  doc: string;
+  docs: string;
+  query: string;
+  queries: string;
+  about: string;
+  credit: string;
+}
+
 export interface Meta {
-  dataset: string;
+  dataset: Dataset;
   documents: number;
   queries: { id: string; text: string; relevant: number }[];
   modes: { id: Mode; label: string }[];
@@ -33,9 +46,11 @@ export interface Stage {
 }
 
 export interface Doc {
-  title: string;
-  text: string;
-  match: string[]; // words in the abstract that share a stem with the query
+  title: string; // the document's title, or its opening words when it has none
+  snip: string; // the text that follows the title
+  text: string; // the full text
+  titled: boolean;
+  match: string[]; // words in the document that share a stem with the query
 }
 
 export interface SearchResult {
@@ -64,6 +79,7 @@ export interface BenchRow {
 export interface Benchmark {
   dataset: string;
   queries: number;
+  queries_total?: number; // the full test set, when the eval ran on a subset
   documents: number;
   settings: { embed_model: string; rerank_model: string; candidates_per_retriever: number; rerank_depth: number; rrf_k: number; hnsw_ef_search: number };
   machine: string;

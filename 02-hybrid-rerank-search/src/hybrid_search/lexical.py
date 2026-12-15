@@ -54,7 +54,7 @@ class PostgresFTSRetriever:
                 SELECT replace(plainto_tsquery('english', %(q)s)::text, '&', '|')::tsquery AS tsq
             )
             SELECT doc_id, ts_rank_cd(tsv, q.tsq) AS score
-            FROM {self.settings.schema}.passages, q
+            FROM {self.settings.table}, q
             WHERE q.tsq IS NOT NULL AND tsv @@ q.tsq
             ORDER BY score DESC, doc_id
             LIMIT %(k)s
