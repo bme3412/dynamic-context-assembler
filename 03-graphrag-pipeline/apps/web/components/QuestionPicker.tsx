@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MODES, type Meta } from "@/lib/api";
+import { MODES, STATIC, type Meta } from "@/lib/api";
 
 /** The 71 eval questions grouped by type, each with the three modes' F1 as small bars, and a box for a
  * question of your own. */
@@ -48,6 +48,9 @@ export default function QuestionPicker({ meta, current, onPick, onAsk, busy }: {
           );
         })}
       </div>
+      {STATIC ? (
+        <p className="help ownq">Asking your own question needs the API, so it runs locally; this demo shows the 71 measured questions.</p>
+      ) : (
       <form
         className="ownq"
         onSubmit={(e) => {
@@ -68,6 +71,7 @@ export default function QuestionPicker({ meta, current, onPick, onAsk, busy }: {
           </button>
         </div>
       </form>
+      )}
     </div>
   );
 }

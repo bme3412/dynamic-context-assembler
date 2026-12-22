@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api, MODES, type Comparison, type ModeRow, type QuestionResult } from "@/lib/api";
+import { api, MODES, STATIC, type Comparison, type ModeRow, type QuestionResult } from "@/lib/api";
 import { EXAMPLES } from "@/lib/examples";
 import { f2 } from "@/lib/text";
 import Chart from "./Chart";
@@ -124,8 +124,42 @@ export default function Home() {
   );
 }
 
-/** Ask a question of your own: all three methods answer it live. */
+/** Ask a question of your own: all three methods answer it live. The stored-answers demo has no API, so it
+ * explains how to run that part locally instead. */
 function TryIt({ onOpen }: { onOpen: (v: View) => void }) {
+  if (STATIC) return <TryItLocally />;
+  return <TryItLive onOpen={onOpen} />;
+}
+
+function TryItLocally() {
+  return (
+    <section id="try" className="storysec">
+      <div>
+        <h2 className="h2big">Try it yourself</h2>
+        <p className="muted">
+          This is the stored-answers demo: every page shows exactly what was measured, with no model running behind it. Answering a new question live needs the API, the graph in Postgres and an
+          OpenAI key, so that part runs locally.
+        </p>
+      </div>
+      <div className="tryres">
+        <p>
+          Meanwhile, every one of the{" "}
+          <Link className="link" href="/explore">
+            71 questions
+          </Link>{" "}
+          has each method’s answer, the passages and SQL behind it, and the chain of facts, all clickable down to the sentence in the filing.
+        </p>
+        <pre className="code">{`git clone https://github.com/bme3412/dynamic-context-assembler
+cd dynamic-context-assembler/03-graphrag-pipeline
+# build the graph (see the README), then:
+uv run uvicorn apps.api.main:app --port 8003
+(cd apps/web && npm install && npm run dev)   # http://localhost:3003`}</pre>
+      </div>
+    </section>
+  );
+}
+
+function TryItLive({ onOpen }: { onOpen: (v: View) => void }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

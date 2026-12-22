@@ -1,0 +1,6 @@
+# Upload the source and the stored-answers data (public/data, written by scripts/export_static.py).
+node_modules
+.next
+.env
+.env.*
+tsconfig.tsbuildinfo

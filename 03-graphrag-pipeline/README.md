@@ -10,6 +10,8 @@ text-to-SQL. Structured EDGAR filings (Form 3/4, Exhibit 21) serve as the answer
 
 The graph lives in Postgres rather than Neo4j; [`build-plan.md`](build-plan.md) explains why and lays out the phases.
 
+**Live demo (stored answers):** https://graphrag-sec-filings.vercel.app
+
 **Result.** The extracted graph holds the answers to multi-hop questions: an exact traversal of it scores 0.90 F1
 on 3-hop questions, where hybrid RAG scores 0.15. How the graph is queried decides most of the score, though.
 Text-to-SQL scores 0.76 at 3 hops and is the best mode overall (0.72 against RAG's 0.67). Handing the model the
@@ -51,6 +53,18 @@ uv run uvicorn apps.api.main:app --port 8003     # from the project folder; need
                                                  # Postgres with the graph loaded and OPENAI_API_KEY
 (cd apps/web && npm install && npm run dev)      # http://localhost:3003
 ```
+
+The public demo at https://graphrag-sec-filings.vercel.app is the same site built as static files: every API response it
+needs (the 71 questions, all 1,999 people and companies, and the 1,027 passages they link to) is exported to
+`apps/web/public/data`, and `NEXT_PUBLIC_STATIC=1` makes the front end read those files instead of calling the API. It
+runs no model and no database, so the *Try it yourself* box explains how to run live questions locally. To redeploy:
+
+```bash
+uv run python scripts/export_static.py                 # -> apps/web/public/data (git-ignored, ~8 MB)
+(cd apps/web && vercel deploy --prod)                 # Vercel project graphrag-sec-filings; NEXT_PUBLIC_STATIC=1 is set there
+```
+
+`apps/web/.vercelignore` makes the CLI upload `public/data` even though git ignores it.
 
 ## Status
 

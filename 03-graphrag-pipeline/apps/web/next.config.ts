@@ -18,8 +18,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // The browser only ever talks to this site; /api is forwarded to the backend.
+  // The browser only ever talks to this site; /api is forwarded to the backend. The stored-answers demo
+  // (NEXT_PUBLIC_STATIC=1) has no backend: it reads public/data instead.
   async rewrites() {
+    if (process.env.NEXT_PUBLIC_STATIC === "1") return [];
     return [{ source: "/api/:path*", destination: `${API_ORIGIN}/api/:path*` }];
   },
 };

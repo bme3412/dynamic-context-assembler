@@ -1,6 +1,22 @@
 // Requests go to /api on this site; next.config.ts proxies them to the Python API.
 export const API = process.env.NEXT_PUBLIC_API_URL ?? "";
 
+/** The stored-answers demo: built with NEXT_PUBLIC_STATIC=1, it reads the JSON that
+ * scripts/export_static.py wrote to public/data instead of calling the API, and can't answer new questions. */
+export const STATIC = process.env.NEXT_PUBLIC_STATIC === "1";
+
+/** File name of an entity in the static export: the first 16 hex digits of SHA-1 of its key (as in Python). */
+async function entityFile(key: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(key));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+
+async function fromStatic<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(path, { signal });
+  if (!response.ok) throw new Error(`This item isn’t in the stored demo (${response.status}).`);
+  return response.json();
+}
+
 export type ModeKey = "rag" | "graph" | "sql";
 
 export interface QuestionRef {
@@ -166,14 +182,23 @@ async function call<T>(path: string, body?: unknown, signal?: AbortSignal): Prom
   return response.json();
 }
 
-export const api = {
-  meta: () => call<Meta>("/api/meta"),
-  comparison: () => call<Comparison>("/api/comparison"),
-  question: (id: string, signal?: AbortSignal) => call<QuestionResult>(`/api/question/${id}`, undefined, signal),
-  ask: (text: string, signal?: AbortSignal) => call<QuestionResult>("/api/ask", { text }, signal),
-  entity: (key: string) => call<Entity>(`/api/entity?key=${encodeURIComponent(key)}`),
-  chunk: (id: string) => call<Chunk>(`/api/chunk/${id}`),
-};
+export const api = STATIC
+  ? {
+      meta: () => fromStatic<Meta>("/data/meta.json"),
+      comparison: () => fromStatic<Comparison>("/data/comparison.json"),
+      question: (id: string, signal?: AbortSignal) => fromStatic<QuestionResult>(`/data/question/${id}.json`, signal),
+      ask: (): Promise<QuestionResult> => Promise.reject(new Error("Live questions need the API, which this demo doesn’t run.")),
+      entity: async (key: string) => fromStatic<Entity>(`/data/entity/${await entityFile(key)}.json`),
+      chunk: (id: string) => fromStatic<Chunk>(`/data/chunk/${id}.json`),
+    }
+  : {
+      meta: () => call<Meta>("/api/meta"),
+      comparison: () => call<Comparison>("/api/comparison"),
+      question: (id: string, signal?: AbortSignal) => call<QuestionResult>(`/api/question/${id}`, undefined, signal),
+      ask: (text: string, signal?: AbortSignal) => call<QuestionResult>("/api/ask", { text }, signal),
+      entity: (key: string) => call<Entity>(`/api/entity?key=${encodeURIComponent(key)}`),
+      chunk: (id: string) => call<Chunk>(`/api/chunk/${id}`),
+    };
 
 export const MODES: { key: ModeKey; label: string; short: string; blurb: string }[] = [
   {

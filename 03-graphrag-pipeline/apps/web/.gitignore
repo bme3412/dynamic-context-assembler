@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# The stored-answers demo data, written by scripts/export_static.py and uploaded with the deploy.
+/public/data
