@@ -99,7 +99,7 @@ Each dataset gets its own table (`hybrid_search.passages_<dataset>`) and results
 
 ### Postgres with pgvector
 
-Either the shared container (`docker compose -f ../docker-compose.yml up -d`, port 5433), or build pgvector into a Homebrew Postgres:
+Either the shared container (`docker compose -f ../docker-compose.yml up -d`, port 5435), or build pgvector into a Homebrew Postgres:
 
 ```bash
 git clone --depth 1 --branch v0.8.1 https://github.com/pgvector/pgvector.git

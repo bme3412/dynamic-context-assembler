@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: applied_ai
     ports:
-      - "5433:5432"   # 5433 on the host so it doesn't clash with a local Postgres
+      - "5435:5432"   # 5435 on the host: 5432 is a local Postgres, 5433 is used by another project
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro

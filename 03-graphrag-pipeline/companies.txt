@@ -1,0 +1,34 @@
+# The corpus: US-listed semiconductor and chip-equipment/EDA companies that file 10-Ks.
+# Left out: foreign filers on 20-F (TSMC, ASML, ARM, GlobalFoundries), which file no proxy statement,
+# and Qorvo, which is no longer in EDGAR's tickers file after its merger with Skyworks.
+# One ticker per line; text after # is ignored.
+
+# Chip designers and manufacturers
+NVDA
+AMD
+INTC
+AVGO
+QCOM
+MU
+TXN
+ADI
+MRVL
+ON
+MCHP
+NXPI
+MPWR
+SWKS
+LSCC
+WOLF
+MTSI
+# Equipment, test and materials (suppliers to the above)
+AMAT
+LRCX
+KLAC
+TER
+ENTG
+AMKR
+COHR
+# Design software (suppliers to the above)
+SNPS
+CDNS

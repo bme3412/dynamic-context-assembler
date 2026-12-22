@@ -7,18 +7,19 @@ Each folder is self-contained: its own README, dependencies and tests, no import
 |---|---------|-------|--------|
 | 01 | [Dynamic Context Assembler](01-context-assembler/) | Budgeting the context window instead of stuffing it | scaffolded |
 | 02 | [Hybrid Reranking Search Stack](02-hybrid-rerank-search/) | Retrieval that finds things in production | built, with front end: evaluated on FiQA (finance) and SciFact |
+| 03 | [GraphRAG Knowledge Pipeline](03-graphrag-pipeline/) | Multi-hop reasoning across connected enterprise data (SEC filings → a graph in Postgres) | basic version done: text-to-SQL over the graph 0.72 F1 vs hybrid RAG 0.67; at 3 hops 0.76 vs 0.15; see [README](03-graphrag-pipeline/README.md) and [build plan](03-graphrag-pipeline/build-plan.md) |
 | 08 | [Raw MCP Server & Client](08-raw-mcp-server/) | Tooling at the protocol level, not the wrapper level | scaffolded |
 
 ## Shared infrastructure
 
-Projects 02 and 08 use Postgres with pgvector, either in Docker or built into a local Postgres
+Projects 02, 03 and 08 use Postgres with pgvector, either in Docker or built into a local Postgres
 (see [02's README](02-hybrid-rerank-search/README.md#postgres-with-pgvector)):
 
 ```bash
-docker compose up -d        # Postgres 16 + pgvector on localhost:5433
+docker compose up -d        # Postgres 16 + pgvector on localhost:5435
 ```
 
-Connection string: `postgresql://postgres:postgres@localhost:5433/applied_ai`
+Connection string: `postgresql://postgres:postgres@localhost:5435/applied_ai`
 
 ## Running a project
 
