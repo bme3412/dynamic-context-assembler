@@ -82,6 +82,17 @@ export interface ModeResult {
   n_rows?: number;
 }
 
+export interface ChainLink {
+  rel: string;
+  dir: "forward" | "back";
+  evidence: string;
+  chunk: string;
+  title: string | null;
+  jurisdiction: string | null;
+}
+
+export type Segment = { node: Node } | { link: ChainLink } | { gap: true };
+
 export interface QuestionResult {
   id: string | null;
   text: string;
@@ -92,6 +103,7 @@ export interface QuestionResult {
   seeds: Node[];
   modes: Record<ModeKey, ModeResult>;
   ceiling: { answers: (Answer & { key: string })[]; paths: Path[]; f1: number; missed: string[]; applies: boolean } | null;
+  chains: { answer: string; correct: boolean; segments: Segment[] }[];
   cached?: boolean;
 }
 
@@ -166,23 +178,25 @@ export const api = {
 export const MODES: { key: ModeKey; label: string; short: string; blurb: string }[] = [
   {
     key: "rag",
-    label: "Hybrid RAG",
-    short: "RAG",
-    blurb: "BM25 and dense search over 8,716 filing passages, fused; the model reads the top 10.",
+    label: "Search the filings",
+    short: "Text",
+    blurb: "Finds the 10 passages of the filings that best match the question (by words and by meaning); the model answers from them alone.",
   },
   {
     key: "graph",
-    label: "Graph search",
+    label: "Walk the graph",
     short: "Graph",
-    blurb: "Finds the companies the question names, walks the graph up to 3 hops, and gives the model the facts it found.",
+    blurb: "Starts at the companies the question names, collects every fact within 3 links, and gives the model those facts.",
   },
   {
     key: "sql",
-    label: "Text-to-SQL",
+    label: "Query the graph (SQL)",
     short: "SQL",
-    blurb: "The model writes one SQL query over the graph's entities and edges; Postgres runs it.",
+    blurb: "The model writes one database query over the graph’s people, companies and relations; Postgres runs it.",
   },
 ];
+
+export const PERFECT = "Perfect query";
 
 export const REL_LABEL: Record<string, string> = {
   DIRECTOR_OF: "director of",

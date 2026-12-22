@@ -24,7 +24,7 @@ export default function QuestionPicker({ meta, current, onPick, onAsk, busy }: {
           return (
             <div key={t.id} className="qgroup">
               <button className="qgh" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : t.id)}>
-                <span className="hops">{t.hops}-hop</span>
+                <span className="hops">{t.hops} link{t.hops === 1 ? "" : "s"}</span>
                 <span className="qgl">{t.label}</span>
                 <span className="muted small">{qs.length}</span>
               </button>

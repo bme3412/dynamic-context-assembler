@@ -17,6 +17,7 @@ from collections import defaultdict, deque
 from .answer import answer as rag_answer
 from .answer import answer_from_facts
 from .ceiling import answer_keys as ceiling_keys
+from .ceiling import explain
 from .config import PROJECT_ROOT, SETTINGS
 from .db import connect
 from .evaluate import score
@@ -38,11 +39,12 @@ TYPE_LABELS = {
     "competitor_shared_director": "Competitors' board links",
 }
 SOURCES = {
-    "board": "Form 3/4", "officer": "Form 3/4", "shared_director": "Form 3/4", "officer_on_board": "Form 3/4",
+    "board": "Form 3/4 insider filings", "officer": "Form 3/4 insider filings",
+    "shared_director": "Form 3/4 insider filings", "officer_on_board": "Form 3/4 insider filings",
     "subsidiary": "Exhibit 21", "director_elsewhere_subsidiary": "Form 3/4 + Exhibit 21",
     "competitor_director_elsewhere": "hand-labelled competitors + Form 3/4",
     "competitor_shared_director": "hand-labelled competitors + Form 3/4",
-    "lookup_consultant": "hand-labelled from the proxy", "lookup_solicitor": "hand-labelled from the proxy",
+    "lookup_consultant": "the company’s proxy, labelled by hand", "lookup_solicitor": "the company’s proxy, labelled by hand",
 }
 
 
@@ -128,8 +130,8 @@ class Service:
         groups = {"hop1": lambda q: q["hops"] == 1 and not q["type"].startswith("lookup"),
                   "lookups": lambda q: q["type"].startswith("lookup"), "hop2": lambda q: q["hops"] == 2,
                   "hop3": lambda q: q["hops"] == 3, "all": lambda q: True}
-        for mode, name, label in (("rag", "baseline_k10", "Hybrid RAG"), ("graph", "graph", "Graph search"),
-                                  ("sql", "sql", "Text-to-SQL")):
+        for mode, name, label in (("rag", "baseline_k10", "Search the filings"), ("graph", "graph", "Walk the graph"),
+                                  ("sql", "sql", "Query the graph (SQL)")):
             rs = runs(name)
             row = {"mode": mode, "label": label, "runs": len(rs)}
             for gname, pred in groups.items():
@@ -141,7 +143,7 @@ class Service:
             row["p50_ms"] = round(statistics.median(r["retrieval_ms"] + r["llm_ms"] for r in flat))
             row["by_type"] = {t: mean(mean(r["f1"] for r in run if r["type"] == t) for run in rs) for t in TYPE_ORDER}
             out["modes"].append(row)
-        crow = {"mode": "ceiling", "label": "Exact traversal", "runs": 1}
+        crow = {"mode": "ceiling", "label": "Perfect query", "runs": 1}
         for gname, pred in groups.items():
             crow[gname] = mean(ceil[q["id"]] for q in self.questions if pred(q))
         crow["by_type"] = {t: mean(ceil[q["id"]] for q in self.questions if q["type"] == t) for t in TYPE_ORDER}
@@ -179,6 +181,9 @@ class Service:
         keys = ceiling_keys(q, self.g)
         names = [self.g.name(k) for k in keys]
         s = score(q, names, self.people, self.companies)
+        out["chains"] = [{"answer": self.g.name(k), "correct": any(m[0] == self.g.name(k) for m in s.matched),
+                          "segments": self._chain(seeds[0], explain(q, self.g, k))}
+                         for k in keys] if seeds else []
         out["ceiling"] = {"answers": [{"name": n, "key": k, "correct": any(m[0] == n for m in s.matched)}
                                       for n, k in zip(names, keys, strict=True)],
                           "paths": self._paths(seeds, hood, names),
@@ -217,6 +222,27 @@ class Service:
                     if sur and s2 == sur and given and g2 and given[0][:3] == g2[0][:3]:
                         return k
         return None
+
+    def _chain(self, start: str, edges: list[dict]) -> list[dict]:
+        """A witness chain as one row read left to right from the company the question names:
+        nodes, and between them links that say which way the relation runs."""
+        if not edges:
+            return []
+        segs, cur = [{"node": self._node(start)}], start
+        for e in edges:
+            link = {"rel": e["relation"], "evidence": e["evidence"], "chunk": e["chunk_id"],
+                    "title": e.get("title"), "jurisdiction": e.get("jurisdiction")}
+            if e["tail_key"] == cur:
+                segs += [{"link": {**link, "dir": "back"}}, {"node": self._node(e["head_key"])}]
+                cur = e["head_key"]
+            elif e["head_key"] == cur:
+                segs += [{"link": {**link, "dir": "forward"}}, {"node": self._node(e["tail_key"])}]
+                cur = e["tail_key"]
+            else:  # not connected to the last node: start the row again from this edge
+                segs += [{"gap": True}, {"node": self._node(e["head_key"])}, {"link": {**link, "dir": "forward"}},
+                         {"node": self._node(e["tail_key"])}]
+                cur = e["tail_key"]
+        return segs
 
     def _step(self, e: dict) -> dict:
         return {"from": self._node(e["head_key"]), "rel": e["relation"], "to": self._node(e["tail_key"]),
@@ -320,7 +346,7 @@ class Service:
         hood = expand(self.g, seeds)
         facts, _ = render(self.g, hood)
         out = {"id": None, "text": text, "type": None, "label": "Your question", "hops": None, "gold": None,
-               "seeds": [self._node(s) for s in seeds], "modes": {}, "ceiling": None}
+               "seeds": [self._node(s) for s in seeds], "modes": {}, "ceiling": None, "chains": []}
 
         hits = self._rag_index().search(text, k=10)["hits"]
         ctx = [self.chunks[h.chunk_id] for h in hits]

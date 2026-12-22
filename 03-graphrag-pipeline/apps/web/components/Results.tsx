@@ -6,10 +6,10 @@ import { api, type Comparison, type ModeRow } from "@/lib/api";
 import { f2, fmt, ms } from "@/lib/text";
 
 const GROUPS: { key: keyof ModeRow; label: string }[] = [
-  { key: "hop1", label: "1-hop" },
+  { key: "hop1", label: "1 link" },
   { key: "lookups", label: "Lookups" },
-  { key: "hop2", label: "2-hop" },
-  { key: "hop3", label: "3-hop" },
+  { key: "hop2", label: "2 links" },
+  { key: "hop3", label: "3 links" },
   { key: "all", label: "All" },
 ];
 
@@ -42,7 +42,10 @@ export default function Results() {
           <h1 className="title">Results</h1>
           <span className="toplinks">
             <Link className="link" href="/">
-              Questions
+              Overview
+            </Link>
+            <Link className="link" href="/explore">
+              All 71 questions
             </Link>
           </span>
         </div>
@@ -54,7 +57,7 @@ export default function Results() {
 
       <div className="bench">
         <section className="step">
-          <h2 className="h2">By number of hops</h2>
+          <h2 className="h2">By number of links</h2>
           <div style={{ overflowX: "auto" }}>
             <table className="plain">
               <thead>
@@ -91,8 +94,8 @@ export default function Results() {
             </table>
           </div>
           <p className="note small">
-            <i>1-hop</i> leaves out the 10 lookups (a company&apos;s compensation consultant or proxy solicitor), shown on their own: the graph&apos;s schema has no relation for them. The exact traversal
-            is a hand-written query per question type, run on the graph with no model.
+            <i>1 link</i> leaves out the 10 lookups (a company&apos;s compensation consultant or proxy solicitor), shown on their own: the graph has no relation for them. The perfect query is a
+            hand-written query per question type, run on the graph with no model. Scores are F1: 0 to 1, counting both missed and wrong answers.
           </p>
         </section>
 
@@ -112,7 +115,7 @@ export default function Results() {
                 <div className="tlab">
                   <b>{t.label}</b>
                   <span className="muted small">
-                    {t.hops}-hop · {t.n} question{t.n === 1 ? "" : "s"}
+                    {t.hops} link{t.hops === 1 ? "" : "s"} · {t.n} question{t.n === 1 ? "" : "s"}
                   </span>
                 </div>
                 {c.modes.map((m) => (
@@ -133,23 +136,23 @@ export default function Results() {
           <h2 className="h2">What the numbers say</h2>
           <ol className="findings">
             <li>
-              <b>The graph holds the multi-hop answers.</b> An exact traversal scores {f2(ceil.hop2)} at 2 hops and {f2(ceil.hop3)} at 3, against hybrid RAG&apos;s {f2(rag.hop2)} and {f2(rag.hop3)}.
+              <b>The graph holds the multi-hop answers.</b> A perfect query scores {f2(ceil.hop2)} at 2 links and {f2(ceil.hop3)} at 3, against text search&apos;s {f2(rag.hop2)} and {f2(rag.hop3)}.
               Its own errors trace back to extraction: biographies credited to the wrong person at chunk boundaries, and former board seats read as current.
             </li>
             <li>
-              <b>How the graph is queried decides most of the score.</b> Text-to-SQL reaches {f2(sql.hop3)} at 3 hops because Postgres does the joins exactly. Graph search hands the model the same
+              <b>How the graph is queried decides most of the score.</b> SQL reaches {f2(sql.hop3)} at 3 links because Postgres does the joins exactly. Walking the graph hands the model the same
               facts and asks it to join them, and gets {f2(graph.hop3)}, even though the answers are in its facts.
             </li>
             <li>
-              <b>Text-to-SQL fails silently.</b> A missing pair of parentheses (<span className="mono">AND … OR …</span>) turns &ldquo;the CEO of Lam Research&rdquo; into every CEO in the corpus. The
+              <b>SQL fails silently.</b> A missing pair of parentheses (<span className="mono">AND … OR …</span>) turns &ldquo;the CEO of Lam Research&rdquo; into every CEO in the corpus. The
               query runs, so nothing retries it: officer questions score {f2(sql.by_type.officer)}.
             </li>
             <li>
-              <b>RAG and the graph are complementary.</b> Only RAG answers the lookups ({f2(rag.lookups)}), which no relation covers. Overall {best.label} scores best ({f2(best.all)}); routing 1-hop
-              questions to RAG and the rest to SQL would score {f2(c.routing)} with a router that knew the hop count: an upper bound, not a result.
+              <b>Text search and the graph are complementary.</b> Only text search answers the lookups ({f2(rag.lookups)}), which no relation covers. Overall {best.label} scores best ({f2(best.all)}); routing 1-link
+              questions to text search and the rest to SQL would score {f2(c.routing)} with a router that knew the number of links: an upper bound, not a result.
             </li>
             <li>
-              <b>Cost.</b> Text-to-SQL uses {sql.tokens ? fmt(sql.tokens) : "–"} tokens a question against RAG&apos;s {rag.tokens ? fmt(rag.tokens) : "–"}, at the same latency. The graph costs $4.55 of
+              <b>Cost.</b> SQL uses {sql.tokens ? fmt(sql.tokens) : "–"} tokens a question against text search&apos;s {rag.tokens ? fmt(rag.tokens) : "–"}, at the same latency. The graph costs $4.55 of
               extraction once.
             </li>
           </ol>
@@ -159,7 +162,7 @@ export default function Results() {
       <footer className="foot">
         <span>
           <Link className="link" href="/">
-            Back to the questions
+            Back to the overview
           </Link>
         </span>
         <span>Every number here is computed from results/*.jsonl.</span>

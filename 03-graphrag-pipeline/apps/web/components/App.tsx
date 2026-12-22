@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
-import { api, MODES, type Meta, type QuestionResult } from "@/lib/api";
+import { api, MODES, PERFECT, type Meta, type QuestionResult } from "@/lib/api";
 import { fmt } from "@/lib/text";
 import HowItAnswered, { type Tab } from "./HowItAnswered";
 import Inspector, { type View } from "./Inspector";
@@ -88,16 +88,19 @@ export default function App() {
     <div className="page wide">
       <header>
         <div className="spread">
-          <h1 className="title">GraphRAG over SEC filings</h1>
+          <h1 className="title">All 71 questions</h1>
           <span className="toplinks">
+            <Link className="link" href="/">
+              Overview
+            </Link>
             <Link className="link" href="/results">
-              Results
+              Full results
             </Link>
           </span>
         </div>
         <p className="lede">
-          The 10-Ks, proxy statements and subsidiary lists of 26 semiconductor companies, turned into a graph of {fmt(meta.stats.people)} people and {fmt(meta.stats.companies)} companies with{" "}
-          {fmt(meta.stats.edges)} relations, each traceable to the sentence it came from. Three ways to answer questions that need several hops: search the text, walk the graph, or query it with SQL.
+          Every question in the test, with each method&apos;s answer marked against the answer key and the reasoning behind it. The graph holds {fmt(meta.stats.people)} people,{" "}
+          {fmt(meta.stats.companies)} companies and {fmt(meta.stats.edges)} relations, each traceable to the sentence it came from.
         </p>
       </header>
 
@@ -105,7 +108,7 @@ export default function App() {
         <aside className="controls" aria-label="Questions">
           <Step n={1} title="Question">
             <p className="help" style={{ marginBottom: 10 }}>
-              71 questions with answers from structured filings (Form 3/4, Exhibit 21). Bars: F1 for{" "}
+              71 questions with answers from structured filings (Form 3/4, Exhibit 21). Bars: score (0 to 1) for{" "}
               {MODES.map((m, i) => (
                 <span key={m.key}>
                   <i className={"sw m-" + m.key} />
@@ -128,7 +131,7 @@ export default function App() {
           )}
           {result && (
             <div style={{ opacity: loading ? 0.5 : 1, transition: "opacity 0.2s" }}>
-              <Step n={2} title={live ? "Your question" : `${result.label}, ${result.hops} hop${result.hops === 1 ? "" : "s"}`}>
+              <Step n={2} title={live ? "Your question" : `${result.label}, ${result.hops} link${result.hops === 1 ? "" : "s"}`}>
                 <p className="qtext">{result.text}</p>
                 {result.seeds.length > 0 && (
                   <p className="small muted seeds">
@@ -158,7 +161,7 @@ export default function App() {
                     <ModeCard key={m.key} mode={m.key} label={m.label} r={result.modes[m.key]} active={tab === m.key} onShow={() => setTab(m.key)} />
                   ))}
                   {result.ceiling && (
-                    <ModeCard mode="ceiling" label="Exact traversal" r={result.ceiling} active={tab === "ceiling"} onShow={() => setTab("ceiling")} />
+                    <ModeCard mode="ceiling" label={PERFECT} r={result.ceiling} active={tab === "ceiling"} onShow={() => setTab("ceiling")} />
                   )}
                 </div>
                 <p className="note small">
@@ -169,7 +172,7 @@ export default function App() {
                   ))}
                   {result.ceiling && (
                     <span className="blurb">
-                      <b>Exact traversal:</b> a hand-written query for this question type, run on the graph with no model; the graph&apos;s ceiling.
+                      <b>{PERFECT}:</b> a hand-written query for this question type, run on the graph with no model; the most the graph can give.
                     </span>
                   )}
                 </p>
@@ -186,7 +189,7 @@ export default function App() {
                   {result.ceiling && (
                     <button aria-pressed={tab === "ceiling"} onClick={() => setTab("ceiling")}>
                       <i className="sw m-ceiling" />
-                      Exact traversal
+                      {PERFECT}
                     </button>
                   )}
                 </div>
@@ -201,8 +204,12 @@ export default function App() {
 
       <footer className="foot">
         <span>
+          <Link className="link" href="/">
+            Overview
+          </Link>
+          {" · "}
           <Link className="link" href="/results">
-            Results across all 71 questions
+            Full results
           </Link>
         </span>
         <span>

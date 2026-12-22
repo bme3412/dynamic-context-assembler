@@ -15,17 +15,33 @@ import re
 from collections import defaultdict
 
 from .graph import PERSON_RELS, Graph
-from .resolve import loose_key
+from .resolve import BRAND_ALIASES, loose_key
 from .text import fold
 
 
 def link(question: str, g: Graph) -> list[str]:
-    """Corpus companies named in the question, matched on their name without legal suffix."""
+    """Corpus companies named in the question, matched on their name without legal suffix.
+
+    If no full name matches, short names are tried: a brand alias ('onsemi', 'TI') or a name's first word when
+    no other corpus company shares it ('Micron', 'Lattice'). The eval questions all use full names, so this
+    fallback only changes questions typed in by hand."""
     q = " " + " ".join(re.findall(r"[a-z0-9]+", fold(question).lower().replace("&", " and "))) + " "
     hits = []
     for t, c in g.corpus.items():
         forms = {loose_key(c["name"]), t.lower()} if len(t) > 2 else {loose_key(c["name"])}
         if any(f and f" {f} " in q for f in forms):
+            hits.append(f"company:{c['cik']}")
+    if hits:
+        return hits
+    firsts = {}
+    for t, c in g.corpus.items():
+        firsts.setdefault(loose_key(c["name"]).split()[0], []).append(t)
+    for t, c in g.corpus.items():
+        short = {a for a, tk in BRAND_ALIASES.items() if tk == t}
+        first = loose_key(c["name"]).split()[0]
+        if len(first) >= 4 and len(firsts[first]) == 1:
+            short.add(first)
+        if any(f" {a} " in q for a in short):
             hits.append(f"company:{c['cik']}")
     return hits
 

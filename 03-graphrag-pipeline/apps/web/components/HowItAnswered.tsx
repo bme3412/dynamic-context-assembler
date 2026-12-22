@@ -21,7 +21,7 @@ export default function HowItAnswered({ r, tab, onOpen }: { r: QuestionResult; t
     return (
       <div>
         <p className="explain">
-          Hybrid search returned these 10 passages, and the model answered from them alone.{" "}
+          Text search found these 10 passages, and the model answered from them alone.{" "}
           {r.gold ? (
             <>
               Names of <mark className="ev">right answers</mark>, <mark className="bad">wrong answers</mark> and <mark className="q">missed answers</mark> are marked.
@@ -61,7 +61,7 @@ export default function HowItAnswered({ r, tab, onOpen }: { r: QuestionResult; t
         <p className="explain">
           {r.seeds.length ? (
             <>
-              The question names {r.seeds.map((s) => s.name).join(" and ")}. Graph search walked up to 3 hops from there and gave the model {m.n_facts} facts. For each answer, the
+              The question names {r.seeds.map((s) => s.name).join(" and ")}. Walking the graph collected every fact within 3 links of it and gave the model those {m.n_facts} facts. For each answer, the
               path through the graph that supports it; every relation opens the passage it was extracted from.
             </>
           ) : (
@@ -108,8 +108,8 @@ export default function HowItAnswered({ r, tab, onOpen }: { r: QuestionResult; t
     <div>
       <p className="explain">
         {c.applies
-          ? "A hand-written exact traversal for this question type, run on the same graph with no model: what a perfect query would return. Where it is wrong, the graph is wrong, and the fault is in extraction, not in querying."
-          : "The schema has no relation for this question (compensation consultants and proxy solicitors aren't extracted), so no traversal can answer it. Only RAG, which reads the text, can."}
+          ? "A hand-written query for this question type, run on the same graph with no model: the most the graph can give. Where it is wrong, the graph itself is wrong, and the fault is in how facts were extracted, not in how they were queried."
+          : "The graph has no relation for this question (compensation consultants and proxy solicitors weren't extracted), so no query over it can answer. Only text search, which reads the filings, can."}
       </p>
       <div className="paths">
         {correctOf(c.paths, c.answers).map(({ p, correct }) => (

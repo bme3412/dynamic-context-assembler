@@ -18,28 +18,33 @@ the schema has no relation for, so the two are complementary.
 
 ## Front end
 
-A Next.js page in the same style as projects 01 and 02, over a small FastAPI app:
+A Next.js site in the same style as projects 01 and 02, over a small FastAPI app. Three pages:
 
-1. **Question:** pick one of the 71 questions, grouped by type with each mode's F1 as small bars, or type
-   your own.
-2. **The answer key:** the answer from structured filings, the graph path it follows, and the company the
-   question was linked to.
-3. **Three ways to answer:** hybrid RAG, graph search and text-to-SQL side by side, plus the exact traversal.
-   Each answer is marked ✓ or ✗ against the key, with the missed answers, the F1, tokens and time.
-4. **How it got there:**
-   - the 10 passages RAG read, with right, wrong and missed names marked;
-   - for graph search and SQL, each answer's path through the graph (for example KLA → names as competitor →
-     Applied Materials ← director of ← Aart de Geus → director of → Synopsys);
-   - the SQL the model wrote.
+- **`/`, the overview.** It opens with the finding and one chart: how much of the answer each method finds, grouped by
+  how many facts in a row a question needs (one *link* is one fact joining two things). Below that, five example
+  questions, one for each part of the story:
+  1. one link, where everyone gets it;
+  2. three links, where only the graph gets it;
+  3. a fact the graph doesn't hold;
+  4. graph search missing a join that SQL completes;
+  5. SQL's silent bug.
 
-Every person and company opens its aliases and relations, and every relation opens the passage it was
-extracted from, with the quoted evidence marked and a link to the filing on sec.gov. `/results` draws the
-comparison across all questions and runs from `results/*.jsonl`.
+  Each example shows the right answer, the chain of facts behind it, read left to right (KLA → names as competitor →
+  Applied Materials ← director of ← Aart J. de Geus → director of → Synopsys), and a verdict per method in plain
+  terms ("0 of 2 right") with the reason. A perfect query over the graph appears as a reference line. A *Try it
+  yourself* box answers your own question with all three methods live.
+- **`/explore`: all 71 questions,** each with every method's answer graded, the passages, paths and SQL behind it.
+- **`/results`: the comparison** by number of links and by question type, from `results/*.jsonl`.
 
-The 71 questions are served from the stored results (the first of the three runs), so browsing costs nothing
-and shows exactly what was measured. A question you type is answered live by all three modes with the OpenAI API
-and has no answer key. The API builds the search index in the background when it starts, so live answers take
-10–30 seconds.
+The chains are the exact traversal's own witness (`src/graphrag/ceiling.py`, `explain`), so they come from the
+graph, not from the page. Every person and company opens its aliases and relations, and every link opens the
+sentence it was extracted from, with the quote marked and a link to the filing on sec.gov. The example captions and
+one-line reasons are written by hand (`apps/web/lib/examples.ts`). Every answer, chain and score beside them comes
+from the API.
+
+The 71 questions are served from the stored results (the first of the three runs), so browsing costs nothing. A
+question you type is answered live with the OpenAI API (10–30 seconds) and has no answer key. Typed questions may
+name a company by its short name ("Micron", "onsemi").
 
 ```bash
 uv run uvicorn apps.api.main:app --port 8003     # from the project folder; needs data/ and, for live questions,
