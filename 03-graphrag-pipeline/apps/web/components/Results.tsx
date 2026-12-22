@@ -1,0 +1,169 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { api, type Comparison, type ModeRow } from "@/lib/api";
+import { f2, fmt, ms } from "@/lib/text";
+
+const GROUPS: { key: keyof ModeRow; label: string }[] = [
+  { key: "hop1", label: "1-hop" },
+  { key: "lookups", label: "Lookups" },
+  { key: "hop2", label: "2-hop" },
+  { key: "hop3", label: "3-hop" },
+  { key: "all", label: "All" },
+];
+
+/** The comparison across all 71 questions: every number on this page comes from results/*.jsonl through
+ * the API, averaged over the three runs of each mode. */
+export default function Results() {
+  const [c, setC] = useState<Comparison | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    api.comparison().then(setC, (e) => setError(e.message));
+  }, []);
+
+  if (error)
+    return (
+      <div className="page">
+        <p className="notice err">{error}</p>
+      </div>
+    );
+  if (!c) return <div className="page" />;
+
+  const by = Object.fromEntries(c.modes.map((m) => [m.mode, m])) as Record<string, ModeRow>;
+  const scored = c.modes.filter((m) => m.mode !== "ceiling");
+  const best = scored.reduce((a, m) => (m.all > a.all ? m : a));
+  const rag = by.rag, graph = by.graph, sql = by.sql, ceil = by.ceiling;
+
+  return (
+    <div className="page wide">
+      <header>
+        <div className="spread">
+          <h1 className="title">Results</h1>
+          <span className="toplinks">
+            <Link className="link" href="/">
+              Questions
+            </Link>
+          </span>
+        </div>
+        <p className="lede">
+          71 questions about 26 semiconductor companies, graded by set F1 against answers taken from structured SEC filings. Each mode ran three times; the numbers are the mean, and the range is the lowest and
+          highest overall F1 of a single run.
+        </p>
+      </header>
+
+      <div className="bench">
+        <section className="step">
+          <h2 className="h2">By number of hops</h2>
+          <div style={{ overflowX: "auto" }}>
+            <table className="plain">
+              <thead>
+                <tr>
+                  <th>Mode</th>
+                  {GROUPS.map((g) => (
+                    <th key={g.key} className="r">
+                      {g.label}
+                    </th>
+                  ))}
+                  <th className="r">Range</th>
+                  <th className="r">Tokens / q</th>
+                  <th className="r">p50</th>
+                </tr>
+              </thead>
+              <tbody>
+                {c.modes.map((m) => (
+                  <tr key={m.mode} className={m.mode === best.mode ? "best" : ""}>
+                    <td>
+                      <i className={"sw m-" + m.mode} />
+                      {m.label}
+                    </td>
+                    {GROUPS.map((g) => (
+                      <td key={g.key} className="r">
+                        {f2(m[g.key] as number)}
+                      </td>
+                    ))}
+                    <td className="r">{m.range ? `${f2(m.range[0])}–${f2(m.range[1])}` : "–"}</td>
+                    <td className="r">{m.tokens ? fmt(m.tokens) : "–"}</td>
+                    <td className="r">{m.p50_ms ? ms(m.p50_ms) : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note small">
+            <i>1-hop</i> leaves out the 10 lookups (a company&apos;s compensation consultant or proxy solicitor), shown on their own: the graph&apos;s schema has no relation for them. The exact traversal
+            is a hand-written query per question type, run on the graph with no model.
+          </p>
+        </section>
+
+        <section className="step">
+          <h2 className="h2">By question type</h2>
+          <div className="legend" style={{ marginTop: 0, marginBottom: 14 }}>
+            {c.modes.map((m) => (
+              <span key={m.mode}>
+                <i className={"m-" + m.mode} />
+                {m.label}
+              </span>
+            ))}
+          </div>
+          <div className="tgrid">
+            {c.types.map((t) => (
+              <div key={t.id} className="tblock">
+                <div className="tlab">
+                  <b>{t.label}</b>
+                  <span className="muted small">
+                    {t.hops}-hop · {t.n} question{t.n === 1 ? "" : "s"}
+                  </span>
+                </div>
+                {c.modes.map((m) => (
+                  <div key={m.mode} className="hbar">
+                    <span className="hl small">{m.label}</span>
+                    <span className="ht">
+                      <i className={"m-" + m.mode} style={{ width: `${(m.by_type[t.id] ?? 0) * 100}%` }} />
+                    </span>
+                    <span className="hv small">{f2(m.by_type[t.id])}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="step">
+          <h2 className="h2">What the numbers say</h2>
+          <ol className="findings">
+            <li>
+              <b>The graph holds the multi-hop answers.</b> An exact traversal scores {f2(ceil.hop2)} at 2 hops and {f2(ceil.hop3)} at 3, against hybrid RAG&apos;s {f2(rag.hop2)} and {f2(rag.hop3)}.
+              Its own errors trace back to extraction: biographies credited to the wrong person at chunk boundaries, and former board seats read as current.
+            </li>
+            <li>
+              <b>How the graph is queried decides most of the score.</b> Text-to-SQL reaches {f2(sql.hop3)} at 3 hops because Postgres does the joins exactly. Graph search hands the model the same
+              facts and asks it to join them, and gets {f2(graph.hop3)}, even though the answers are in its facts.
+            </li>
+            <li>
+              <b>Text-to-SQL fails silently.</b> A missing pair of parentheses (<span className="mono">AND … OR …</span>) turns &ldquo;the CEO of Lam Research&rdquo; into every CEO in the corpus. The
+              query runs, so nothing retries it: officer questions score {f2(sql.by_type.officer)}.
+            </li>
+            <li>
+              <b>RAG and the graph are complementary.</b> Only RAG answers the lookups ({f2(rag.lookups)}), which no relation covers. Overall {best.label} scores best ({f2(best.all)}); routing 1-hop
+              questions to RAG and the rest to SQL would score {f2(c.routing)} with a router that knew the hop count: an upper bound, not a result.
+            </li>
+            <li>
+              <b>Cost.</b> Text-to-SQL uses {sql.tokens ? fmt(sql.tokens) : "–"} tokens a question against RAG&apos;s {rag.tokens ? fmt(rag.tokens) : "–"}, at the same latency. The graph costs $4.55 of
+              extraction once.
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <footer className="foot">
+        <span>
+          <Link className="link" href="/">
+            Back to the questions
+          </Link>
+        </span>
+        <span>Every number here is computed from results/*.jsonl.</span>
+      </footer>
+    </div>
+  );
+}

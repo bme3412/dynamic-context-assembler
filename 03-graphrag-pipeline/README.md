@@ -16,6 +16,37 @@ Text-to-SQL scores 0.76 at 3 hops and is the best mode overall (0.72 against RAG
 graph neighbourhood as facts scores 0.43, even though the answers are in its facts. RAG still wins the questions
 the schema has no relation for, so the two are complementary.
 
+## Front end
+
+A Next.js page in the same style as projects 01 and 02, over a small FastAPI app:
+
+1. **Question:** pick one of the 71 questions, grouped by type with each mode's F1 as small bars, or type
+   your own.
+2. **The answer key:** the answer from structured filings, the graph path it follows, and the company the
+   question was linked to.
+3. **Three ways to answer:** hybrid RAG, graph search and text-to-SQL side by side, plus the exact traversal.
+   Each answer is marked ✓ or ✗ against the key, with the missed answers, the F1, tokens and time.
+4. **How it got there:**
+   - the 10 passages RAG read, with right, wrong and missed names marked;
+   - for graph search and SQL, each answer's path through the graph (for example KLA → names as competitor →
+     Applied Materials ← director of ← Aart de Geus → director of → Synopsys);
+   - the SQL the model wrote.
+
+Every person and company opens its aliases and relations, and every relation opens the passage it was
+extracted from, with the quoted evidence marked and a link to the filing on sec.gov. `/results` draws the
+comparison across all questions and runs from `results/*.jsonl`.
+
+The 71 questions are served from the stored results (the first of the three runs), so browsing costs nothing
+and shows exactly what was measured. A question you type is answered live by all three modes with the OpenAI API
+and has no answer key. The API builds the search index in the background when it starts, so live answers take
+10–30 seconds.
+
+```bash
+uv run uvicorn apps.api.main:app --port 8003     # from the project folder; needs data/ and, for live questions,
+                                                 # Postgres with the graph loaded and OPENAI_API_KEY
+(cd apps/web && npm install && npm run dev)      # http://localhost:3003
+```
+
 ## Status
 
 | Phase | | |
@@ -343,7 +374,7 @@ varies). Mean F1, then the mean over runs. Full tables: [`results/comparison.md`
 | Hybrid RAG (baseline) | 0.93 | **1.00** | 0.79 | 0.15 | 0.67 | 0.66–0.68 | 4,688 | 3.7 s |
 | Local graph search | 0.88 | 0.00 | 0.66 | 0.43 | 0.55 | 0.53–0.57 | 5,496 | 3.4 s |
 | Text-to-SQL | 0.77 | 0.00 | **0.94** | **0.76** | **0.72** | 0.70–0.74 | 1,640 | 3.5 s |
-| *Ceiling: exact traversal, no model* | *0.95* | *0.00* | *0.95* | *0.90* | *0.80* | – | – | – |
+| *Ceiling: exact traversal, no model* | *0.96* | *0.00* | *0.95* | *0.90* | *0.80* | – | – | – |
 
 *1-hop* leaves out the 10 lookups (compensation consultant, proxy solicitor), which are shown on their own.
 

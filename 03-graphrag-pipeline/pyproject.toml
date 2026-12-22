@@ -17,10 +17,16 @@ dependencies = [
     "snowballstemmer>=2.2",
     "openai>=1.40",
     "pydantic>=2",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff"]
+dev = [
+    "httpx>=0.29.0",
+    "pytest",
+ "ruff",
+]
 
 [build-system]
 requires = ["hatchling"]
