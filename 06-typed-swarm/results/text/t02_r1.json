@@ -1,0 +1,275 @@
+{
+ "task": "t02",
+ "arm": "text",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.6043956043956045,
+ "score_items": [
+  {
+   "key": [
+    "suppliers",
+    null,
+    null
+   ],
+   "score": 0.9230769230769231,
+   "found": true
+  },
+  {
+   "key": [
+    "foundry_peers",
+    null,
+    null
+   ],
+   "score": 0.2857142857142857,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 78193,
+ "output_tokens": 1956,
+ "cost_usd": 0.0344,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 72287,
+   "output_tokens": 840,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "d41ced4edefe84b6"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 32.8,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2534,
+   "output_tokens": 822,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'AMD', 'foundry'),\n    ('GF', 'AMD', 'foundry'),\n    ('UMC', 'AMD', 'foundry'),\n    ('Samsung', 'AMD', 'foundry'),\n    ('SPIL', 'AMD', 'ATMP'),\n    ('KYEC', 'AMD', 'ATMP'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('UMC', 'LSCC', 'foundry'),\n    ('Samsung', 'LSCC', 'foundry')\n), dataset_companies AS (\n  SELECT id FROM companies WHERE in_dataset = 1\n)\n-- (1) Suppliers AMD depends on (all companies, not limited to dataset)\nSELECT 'suppliers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(DISTINCT supplier) AS count\nFROM facts\nWHERE customer = 'AMD'\nUNION ALL\n-- (2) Other dataset companies that buy from AMD's foundries\nSELECT 'foundry_peers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(DISTINCT customer) AS count\nFROM facts\nWHERE supplier IN ('TSMC', 'GF', 'UMC', 'Samsung')\n  AND customer IN (SELECT id FROM companies WHERE in_dataset = 1)\n  AND customer != 'AMD'\n;"
+     }
+    }
+   ],
+   "latency_s": 15.7,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 3372,
+   "output_tokens": 294,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 4.9,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- AMD depends on Taiwan Semiconductor Manufacturing Company Limited (TSMC), GLOBALFOUNDRIES Inc. (GF), United Microelectronics Corporation (UMC), and Samsung Electronics Co., Ltd. as foundry suppliers for wafer production and IC production, as well as assembly, test, mark and packaging partners Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) for ATMP services. (AMD 10-K Item 1, passage d41ced4edefe84b6: \"We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices... The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.\")\n- Other companies in the dataset that buy from AMD's foundries include Lattice Semiconductor Corporation (LSCC), which partners with TSMC, UMC, and Samsung for manufacturing its products on various process technologies. (LSCC 10-K Item 1, passage dbc57238c938fe0e: \"We partner with United Microelectronics Corporation (\\\"UMC\\\") and its subsidiary United Semiconductor Japan Corporation (\\\"USJC\\\") to manufacture our products... We partner with Samsung Semiconductor (\\\"Samsung\\\")... We partner with Taiwan Semiconductor Manufacturing Company (\\\"TSMC\\\")... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson...\")\n- No other dataset companies were found explicitly buying from AMD's foundries in the filings searched."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\n1) Count of suppliers AMD depends on (all companies named as suppliers to AMD):\nQuery:\nWITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'AMD', 'foundry'),\n    ('GF', 'AMD', 'foundry'),\n    ('UMC', 'AMD', 'foundry'),\n    ('Samsung', 'AMD', 'foundry'),\n    ('SPIL', 'AMD', 'ATMP'),\n    ('KYEC', 'AMD', 'ATMP'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('UMC', 'LSCC', 'foundry'),\n    ('Samsung', 'LSCC', 'foundry')\n), dataset_companies AS (\n  SELECT id FROM companies WHERE in_dataset = 1\n)\nSELECT 'suppliers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(DISTINCT supplier) AS count\nFROM facts\nWHERE customer = 'AMD'\n\nResult: 6 suppliers (TSMC, GF, UMC, Samsung, SPIL, KYEC)\n\n2) Count of other dataset companies that buy from AMD's foundries:\nQuery:\nWITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'AMD', 'foundry'),\n    ('GF', 'AMD', 'foundry'),\n    ('UMC', 'AMD', 'foundry'),\n    ('Samsung', 'AMD', 'foundry'),\n    ('SPIL', 'AMD', 'ATMP'),\n    ('KYEC', 'AMD', 'ATMP'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('UMC', 'LSCC', 'foundry'),\n    ('Samsung', 'LSCC', 'foundry')\n), dataset_companies AS (\n  SELECT id FROM companies WHERE in_dataset = 1\n)\nSELECT 'foundry_peers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(DISTINCT customer) AS count\nFROM facts\nWHERE supplier IN ('TSMC', 'GF', 'UMC', 'Samsung')\n  AND customer IN (SELECT id FROM companies WHERE in_dataset = 1)\n  AND customer != 'AMD'\n\nResult: 1 company (LSCC)\n\nSummary:\n- AMD depends on 6 suppliers (TSMC, GF, UMC, Samsung, SPIL, KYEC).\n- One other dataset company (LSCC) buys from AMD's foundries."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\n\nThe Researcher's facts about AMD's suppliers are well supported by the cited passage from AMD's 10-K, Item 1, which explicitly names TSMC, GLOBALFOUNDRIES (GF), UMC, Samsung, SPIL, and KYEC as suppliers for wafer production, IC production, and assembly/test/packaging services. This matches the list of 6 suppliers in the Coder's facts.\n\nThe Researcher also found that Lattice Semiconductor Corporation (LSCC) is a dataset company that buys from AMD's foundries (TSMC, UMC, Samsung), supported by LSCC's 10-K Item 1 passage. The Coder's computation confirms that only LSCC among the dataset companies is a customer of AMD's foundries, counting 1 company.\n\nThe Coder's computations correctly count 6 suppliers for AMD and 1 foundry peer company (LSCC) buying from AMD's foundries, consistent with the Researcher's facts.\n\nNo contradictions or unsupported claims were found. The findings are accurate and complete per the task instructions.\n\nBrief:\nFINDING | suppliers | - | - | TSMC, GF, UMC, Samsung, SPIL, KYEC | 6\nFINDING | foundry_peers | - | - | LSCC | 1"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | suppliers | - | - | TSMC, GF, UMC, Samsung, SPIL, KYEC | 6",
+   "companies": [
+    "TSMC",
+    "GlobalFoundries",
+    "UMC",
+    "Samsung Electronics",
+    "SPIL",
+    "KYEC"
+   ],
+   "count": 6,
+   "supported_by": [
+    "prose"
+   ]
+  },
+  {
+   "measure": "foundry_peers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | foundry_peers | - | - | LSCC | 1",
+   "companies": [
+    "LSCC"
+   ],
+   "count": 1,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

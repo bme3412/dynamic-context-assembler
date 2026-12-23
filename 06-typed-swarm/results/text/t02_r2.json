@@ -1,0 +1,336 @@
+{
+ "task": "t02",
+ "arm": "text",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "score": 0.5064935064935066,
+ "score_items": [
+  {
+   "key": [
+    "suppliers",
+    null,
+    null
+   ],
+   "score": 0.7272727272727273,
+   "found": true
+  },
+  {
+   "key": [
+    "foundry_peers",
+    null,
+    null
+   ],
+   "score": 0.2857142857142857,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 107750,
+ "output_tokens": 2042,
+ "cost_usd": 0.0464,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 69470,
+   "output_tokens": 771,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "d41ced4edefe84b6"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 37.2,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2368,
+   "output_tokens": 758,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'AMD', 'foundry'),\n    ('GF', 'AMD', 'foundry'),\n    ('UMC', 'AMD', 'foundry'),\n    ('Samsung', 'AMD', 'foundry'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('UMC', 'LSCC', 'foundry'),\n    ('Samsung', 'LSCC', 'foundry'),\n    ('Epson', 'LSCC', 'foundry')\n), dataset_companies AS (\n  SELECT id FROM companies WHERE in_dataset = 1\n)\n-- (1) AMD's suppliers of any kind\nSELECT 'suppliers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(DISTINCT supplier) AS count\nFROM facts\nWHERE customer = 'AMD'\nUNION ALL\n-- (2) Other dataset companies that buy from AMD's foundries\nSELECT 'foundry_peers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(DISTINCT customer) AS count\nFROM facts\nWHERE supplier IN ('TSMC', 'GF', 'UMC', 'Samsung')\n  AND customer != 'AMD'\n  AND customer IN (SELECT id FROM dataset_companies);"
+     }
+    }
+   ],
+   "latency_s": 11.7,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 35912,
+   "output_tokens": 513,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "GLOBALFOUNDRIES",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "GLOBALFOUNDRIES",
+      "company": "GF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "GLOBALFOUNDRIES",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 15.5,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- AMD depends on Taiwan Semiconductor Manufacturing Company Limited (TSMC), GLOBALFOUNDRIES Inc. (GF), United Microelectronics Corporation (UMC), and Samsung Electronics Co., Ltd. as wafer foundry suppliers, and also uses third-party manufacturers for board-level graphics product manufacturing and assembly, test, mark and packaging services. (AMD 10-K Item 1, passage d41ced4edefe84b6: \"We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices. We outsource board-level graphics product manufacturing to third-party manufacturers.\")\n- Lattice Semiconductor Corporation (LSCC), a dataset company, buys wafers from TSMC, UMC, Samsung, and Epson, and partners with these foundries for manufacturing its products. (LSCC 10-K Item 1, passage dbc57238c938fe0e: \"We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.\")\n- No other dataset companies were found explicitly stating they buy from AMD's foundries (TSMC, GF, UMC, Samsung) in the searched filings."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\n1) Count of AMD's suppliers of any kind, according to the filings:\nQuery:\nWITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'AMD', 'foundry'),\n    ('GF', 'AMD', 'foundry'),\n    ('UMC', 'AMD', 'foundry'),\n    ('Samsung', 'AMD', 'foundry'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('UMC', 'LSCC', 'foundry'),\n    ('Samsung', 'LSCC', 'foundry'),\n    ('Epson', 'LSCC', 'foundry')\n), dataset_companies AS (\n  SELECT id FROM companies WHERE in_dataset = 1\n)\nSELECT 'suppliers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(DISTINCT supplier) AS count\nFROM facts\nWHERE customer = 'AMD'\n\nResult: 4 (TSMC, GF, UMC, Samsung)\n\n2) Count of other dataset companies that buy from AMD's foundries:\nQuery:\nWITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'AMD', 'foundry'),\n    ('GF', 'AMD', 'foundry'),\n    ('UMC', 'AMD', 'foundry'),\n    ('Samsung', 'AMD', 'foundry'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('UMC', 'LSCC', 'foundry'),\n    ('Samsung', 'LSCC', 'foundry'),\n    ('Epson', 'LSCC', 'foundry')\n), dataset_companies AS (\n  SELECT id FROM companies WHERE in_dataset = 1\n)\nSELECT 'foundry_peers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(DISTINCT customer) AS count\nFROM facts\nWHERE supplier IN ('TSMC', 'GF', 'UMC', 'Samsung')\n  AND customer != 'AMD'\n  AND customer IN (SELECT id FROM dataset_companies);\n\nResult: 1 (LSCC only)\n\nSummary:\n- AMD depends on 4 suppliers (TSMC, GF, UMC, Samsung).\n- Only 1 other dataset company (LSCC) buys from AMD's foundries."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\nThe Researcher's facts about AMD's suppliers are well supported by the AMD 10-K Item 1 passage d41ced4edefe84b6, which explicitly names TSMC, GLOBALFOUNDRIES (GF), UMC, and Samsung as wafer foundry suppliers for AMD. The mention of third-party manufacturers for board-level graphics product manufacturing and assembly, test, mark and packaging services is also supported by the same passage.\n\nThe Researcher also found that Lattice Semiconductor Corporation (LSCC), a dataset company, buys wafers from TSMC, UMC, Samsung, and Epson, which is supported by the LSCC 10-K Item 1 passage dbc57238c938fe0e.\n\nThe Coder's computations correctly count AMD's suppliers as 4 (TSMC, GF, UMC, Samsung) and identify only 1 other dataset company (LSCC) that buys from AMD's foundries. This matches the Researcher's findings.\n\nNo other dataset companies were found explicitly stating they buy from AMD's foundries in the searched filings, which is consistent with the Researcher's search results.\n\nTherefore, both findings are accurate and supported by the filings and computations.\n\nBrief:\nFINDING | suppliers | - | - | TSMC, GLOBALFOUNDRIES, UMC, Samsung | -\nFINDING | foundry_peers | - | - | LSCC | 1"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | suppliers | - | - | TSMC, GLOBALFOUNDRIES, UMC, Samsung | -",
+   "companies": [
+    "TSMC",
+    "GlobalFoundries",
+    "UMC",
+    "Samsung Electronics"
+   ],
+   "count": null,
+   "supported_by": [
+    "prose"
+   ]
+  },
+  {
+   "measure": "foundry_peers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | foundry_peers | - | - | LSCC | 1",
+   "companies": [
+    "LSCC"
+   ],
+   "count": 1,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

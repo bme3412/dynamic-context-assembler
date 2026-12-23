@@ -1,0 +1,130 @@
+{
+ "task": "t13",
+ "arm": "text",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "score": 0.6666666666666666,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 0.6666666666666666,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 13763,
+ "output_tokens": 1287,
+ "cost_usd": 0.0076,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 10081,
+   "output_tokens": 581,
+   "calls": 5,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "d41ced4edefe84b6"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
+     }
+    }
+   ],
+   "latency_s": 12.1,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2309,
+   "output_tokens": 491,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer) AS (\n  VALUES\n    ('TSMC', 'AMD'),\n    ('GLOBALFOUNDRIES', 'AMD'),\n    ('UMC', 'AMD'),\n    ('Samsung', 'AMD'),\n    ('TSMC', 'AVGO'),\n    ('Advanced Semiconductor Engineering', 'AVGO'),\n    ('Foxconn', 'AVGO'),\n    ('Amkor', 'AVGO'),\n    ('Siliconware Precision Industries', 'AVGO')\n),\namd_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'AMD'\n),\navgo_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'AVGO'\n),\nshared_suppliers AS (\n  SELECT supplier FROM amd_suppliers\n  INTERSECT\n  SELECT supplier FROM avgo_suppliers\n)\nSELECT supplier AS shared_suppliers FROM shared_suppliers\nWHERE supplier NOT IN ('AMD', 'AVGO')\nORDER BY supplier\n;"
+     }
+    }
+   ],
+   "latency_s": 10.5,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 1373,
+   "output_tokens": 215,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.8,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- Taiwan Semiconductor Manufacturing Company Limited (TSMC) supplies wafers for AMD's HPC, FPGA and adaptive SoC products, and GLOBALFOUNDRIES Inc. (GF) supplies wafers for AMD's HPC products at the 12 nm and 14 nm technology nodes. Additionally, TSMC, United Microelectronics Corporation (UMC), and Samsung Electronics Co., Ltd. supply wafers for AMD's ICs in the form of programmable logic devices. (passage_id: d41ced4edefe84b6, company: AMD, form: 10-K) \"We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.\"\n- Broadcom outsources a majority of its manufacturing operations, utilizing third-party foundry and assembly and test capabilities. The majority of its front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (TSMC). For assembly and test operations, Broadcom uses third-party contract manufacturers including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc., and Siliconware Precision Industries Co., Ltd. (passage_id: 5749c5902bc424dc, company: AVGO, form: 10-K) \"The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\u201cTSMC\u201d). We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.\"\n\nFrom these facts, the suppliers both AMD and Broadcom buy from include TSMC. Other suppliers named for AMD are GLOBALFOUNDRIES, UMC, Samsung; for Broadcom are Advanced Semiconductor Engineering, Foxconn, Amkor, Siliconware Precision Industries. The overlap is TSMC only."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\nPurpose: Find suppliers of AMD and suppliers of Broadcom (AVGO), then find the intersection excluding AMD and AVGO themselves.\n\nQuery:\nWITH facts(supplier, customer) AS (\n  VALUES\n    ('TSMC', 'AMD'),\n    ('GLOBALFOUNDRIES', 'AMD'),\n    ('UMC', 'AMD'),\n    ('Samsung', 'AMD'),\n    ('TSMC', 'AVGO'),\n    ('Advanced Semiconductor Engineering', 'AVGO'),\n    ('Foxconn', 'AVGO'),\n    ('Amkor', 'AVGO'),\n    ('Siliconware Precision Industries', 'AVGO')\n),\namd_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'AMD'\n),\navgo_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'AVGO'\n),\nshared_suppliers AS (\n  SELECT supplier FROM amd_suppliers\n  INTERSECT\n  SELECT supplier FROM avgo_suppliers\n)\nSELECT supplier AS shared_suppliers FROM shared_suppliers\nWHERE supplier NOT IN ('AMD', 'AVGO')\nORDER BY supplier\n;\n\nResult: One shared supplier: TSMC\n\nAnswer: The only supplier that both AMD and Broadcom buy from, according to the filings, is Taiwan Semiconductor Manufacturing Company Limited (TSMC)."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\n\nThe Researcher's facts are well supported by the cited passages from the AMD and Broadcom 10-K filings. The suppliers named for AMD are Taiwan Semiconductor Manufacturing Company Limited (TSMC), GLOBALFOUNDRIES Inc. (GF), United Microelectronics Corporation (UMC), and Samsung Electronics Co., Ltd. For Broadcom, the suppliers named are TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc., and Siliconware Precision Industries Co., Ltd. The Researcher correctly excludes joint ventures and the companies themselves from the supplier lists.\n\nThe Coder's computation correctly models the problem by listing the suppliers for AMD and Broadcom, then finding the intersection excluding AMD and Broadcom themselves. The SQL-like query and the final result of one shared supplier, TSMC, is consistent with the Researcher's facts.\n\nNo errors or unsupported claims are found. The finding is clear and concise.\n\nBrief:\n\nFINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company Limited (TSMC) | 1"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "shared_suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company Limited (TSMC) | 1",
+   "companies": [
+    "TSMC"
+   ],
+   "count": 1,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

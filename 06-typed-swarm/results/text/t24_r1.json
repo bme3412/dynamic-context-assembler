@@ -1,0 +1,450 @@
+{
+ "task": "t24",
+ "arm": "text",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 1.0,
+ "score_items": [
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMAT",
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "Taiwan"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMAT",
+    "Taiwan"
+   ],
+   "score": 1.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 157451,
+ "output_tokens": 5018,
+ "cost_usd": 0.071,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 90592,
+   "output_tokens": 1454,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "KLAC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "80192d6286b5a26b"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ASML",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "f7ed84dbb5861988"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "CDNS",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5ac009d1eb9f6f5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7bab9d6d7b0f4619"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "LRCX",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "9dfc839c581fcc61"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 51.3,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 6128,
+   "output_tokens": 1205,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH competitors AS (\n  SELECT 'AMAT' AS company UNION ALL\n  SELECT 'ASML' UNION ALL\n  SELECT 'HITACHI' UNION ALL\n  SELECT 'LASERTEC' UNION ALL\n  SELECT 'ONTO'\n), \nsubsidiaries AS (\n  SELECT 'AMAT' AS company, 'China' AS jurisdiction, 3 AS count UNION ALL\n  SELECT 'AMAT', 'Taiwan', 1 UNION ALL\n  SELECT 'AMD', 'China', 7 UNION ALL\n  SELECT 'AMKR', 'China', 1 UNION ALL\n  SELECT 'AMKR', 'Taiwan', 2 UNION ALL\n  SELECT 'CDNS', 'China', 2 UNION ALL\n  SELECT 'INTC', 'China', 5 UNION ALL\n  SELECT 'LRCX', 'China', 3 UNION ALL\n  SELECT 'LRCX', 'Taiwan', 4 UNION ALL\n  SELECT 'MU', 'China', 1 UNION ALL\n  SELECT 'MU', 'Taiwan', 4\n), \nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries\n  GROUP BY jurisdiction\n)\nSELECT 'China' AS jurisdiction, rivals_with_subsidiaries FROM rivals_with_subsidiaries WHERE jurisdiction = 'China'\nUNION ALL\nSELECT 'Taiwan' AS jurisdiction, rivals_with_subsidiaries FROM rivals_with_subsidiaries WHERE jurisdiction = 'Taiwan';"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH subsidiaries AS (\n  SELECT 'AMAT' AS company, 'China' AS jurisdiction, 3 AS count UNION ALL\n  SELECT 'AMAT', 'Taiwan', 1 UNION ALL\n  SELECT 'AMD', 'China', 7 UNION ALL\n  SELECT 'AMKR', 'China', 1 UNION ALL\n  SELECT 'AMKR', 'Taiwan', 2 UNION ALL\n  SELECT 'CDNS', 'China', 2 UNION ALL\n  SELECT 'INTC', 'China', 5 UNION ALL\n  SELECT 'LRCX', 'China', 3 UNION ALL\n  SELECT 'LRCX', 'Taiwan', 4 UNION ALL\n  SELECT 'MU', 'China', 1 UNION ALL\n  SELECT 'MU', 'Taiwan', 4\n)\nSELECT jurisdiction, company, count AS subsidiary_count\nFROM subsidiaries\nORDER BY jurisdiction, company;"
+     }
+    }
+   ],
+   "latency_s": 65.7,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2384,
+   "output_tokens": 537,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 9.0,
+   "issues": []
+  },
+  {
+   "role": "researcher",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 44865,
+   "output_tokens": 722,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "KLAC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "ASML",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "CDNS",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "LRCX",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 19.0,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 5998,
+   "output_tokens": 627,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH klac_competitors AS (\n  SELECT 'AMAT' AS company\n), \nsubsidiaries AS (\n  SELECT 'AMAT' AS company, 'China' AS jurisdiction, 5 AS count UNION ALL\n  SELECT 'AMAT', 'Taiwan', 1\n), \nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries\n  GROUP BY jurisdiction\n)\nSELECT 'China' AS jurisdiction, rivals_with_subsidiaries FROM rivals_with_subsidiaries WHERE jurisdiction = 'China'\nUNION ALL\nSELECT 'Taiwan' AS jurisdiction, rivals_with_subsidiaries FROM rivals_with_subsidiaries WHERE jurisdiction = 'Taiwan';"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH klac_competitors AS (\n  SELECT 'AMAT' AS company\n), \nsubsidiaries AS (\n  SELECT 'AMAT' AS company, 'China' AS jurisdiction, 5 AS count UNION ALL\n  SELECT 'AMAT', 'Taiwan', 1\n)\nSELECT jurisdiction, company, count AS subsidiary_count\nFROM subsidiaries\nORDER BY jurisdiction, company;"
+     }
+    }
+   ],
+   "latency_s": 23.2,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 7484,
+   "output_tokens": 473,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "KLAC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 10.3,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- KLAC names as competitors Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc., and Onto Innovation, Inc. in its 10-K (passage 80192d6286b5a26b, KLAC, 10-K): \"In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc.\"\n- Applied Materials, Inc. has subsidiaries in China and Taiwan (passages 181f3c37b805c89e, 666eea42fd912890, ebd406c6eb93912a, 0b17d730abe63785, AMAT, EX-21), including Applied Materials (China) Holdings, Ltd. (China), Applied Materials China, Limited (Hong Kong), Applied Materials Taiwan, Ltd. (Taiwan).\n- AMD has 7 subsidiaries in China and none explicitly listed in Taiwan (passage b470727d7bf6d934, AMD, EX-21): \"Advanced Micro Devices (China) Co., Ltd. China; Advanced Micro Devices (Shanghai) Co., Ltd. China; Advanced Micro Devices Products (China) Co., Ltd. China; Chengdu Haiguang Microelectronics Technology Co., Ltd. China; Chengdu Haiguang Integrated Circuit Design Co., Ltd. China; Suzhou TF-AMD Semiconductor Co., Ltd. China.\"\n- Amkor Technology, Inc. has 2 subsidiaries in Taiwan and 1 in China (passage f7ed84dbb5861988, AMKR, EX-21): \"Amkor Advanced Technology Taiwan, Inc. Taiwan; Amkor Technology Taiwan Ltd. Taiwan; Amkor Assembly & Test (Shanghai) Co., Ltd. China.\"\n- Cadence Design Systems, Inc. has 2 subsidiaries in China and none in Taiwan (passage c5ac009d1eb9f6f5, CDNS, EX-21): \"Beijing Cadence Information Technology Co., Ltd. People's Republic of China; BETA CAE Systems China Ltd. People's Republic of China.\"\n- Intel Corporation has 5 subsidiaries in China and none explicitly in Taiwan (passage 7bab9d6d7b0f4619, INTC, EX-21): \"Intel Semiconductor (Dalian) Ltd. China; Intel China Ltd. China; Intel Products (Chengdu) Ltd. China; Intel China Finance I (HK) Limited China; Intel Asia Holding Limited Hong Kong.\"\n- Lam Research Corporation has 3 subsidiaries in China and 4 in Taiwan (passage 9dfc839c581fcc61, LRCX, EX-21): \"Lam Research Semiconductor (Shanghai) Co. Ltd. China; Lam Research (Shanghai) Co., Ltd. China; Lam Research Service Co., Ltd. China; Lam Research Co., Ltd. Taiwan; Lam Research Manufacturing, Ltd. Taiwan; Lam Research Taiwan Technology Co, Ltd. Taiwan.\"\n- Micron Technology, Inc. has 1 subsidiary in China and 4 in Taiwan (passage 055f890fb502e050, MU, EX-21): \"Micron Semiconductor (Xi\u2019an) Co., Ltd. China; Micron Memory Taiwan Co., Ltd. Taiwan; Micron Technology Taiwan, Inc. Taiwan; Micron Technology Taiwan Logistics Co., Ltd. Taiwan.\"\n\nSummary counts for competitors named by KLAC with subsidiaries in China or Taiwan:\n\nChina:\n- Applied Materials: multiple subsidiaries (at least 3 named)\n- AMD: 7 subsidiaries\n- Amkor: 1 subsidiary\n- Cadence: 2 subsidiaries\n- Intel: 5 subsidiaries\n- Lam Research: 3 subsidiaries\n- Micron: 1 subsidiary\n\nTaiwan:\n- Applied Materials: at least 1 subsidiary\n- Amkor: 2 subsidiaries\n- Lam Research: 4 subsidiaries\n- Micron: 4 subsidiaries\n\nNo subsidiaries in China or Taiwan were found for ASML, Hitachi High-Tech, Lasertec, or Onto Innovation in the dataset companies.\n\nHence:\n\nrivals_with_subsidiaries for China = 7 (Applied Materials, AMD, Amkor, Cadence, Intel, Lam Research, Micron)\nrivals_with_subsidiaries for Taiwan = 4 (Applied Materials, Amkor, Lam Research, Micron)\n\nsubsidiary_count for China:\n- Applied Materials: at least 3\n- AMD: 7\n- Amkor: 1\n- Cadence: 2\n- Intel: 5\n- Lam Research: 3\n- Micron: 1\n\nsubsidiary_count for Taiwan:\n- Applied Materials: 1\n- Amkor: 2\n- Lam Research: 4\n- Micron: 4"
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\n1. Count of KLAC-named competitors with subsidiaries in China and Taiwan:\nQuery:\nWITH competitors AS (\n  SELECT 'AMAT' AS company UNION ALL\n  SELECT 'ASML' UNION ALL\n  SELECT 'HITACHI' UNION ALL\n  SELECT 'LASERTEC' UNION ALL\n  SELECT 'ONTO'\n), \nsubsidiaries AS (\n  SELECT 'AMAT' AS company, 'China' AS jurisdiction, 3 AS count UNION ALL\n  SELECT 'AMAT', 'Taiwan', 1 UNION ALL\n  SELECT 'AMD', 'China', 7 UNION ALL\n  SELECT 'AMKR', 'China', 1 UNION ALL\n  SELECT 'AMKR', 'Taiwan', 2 UNION ALL\n  SELECT 'CDNS', 'China', 2 UNION ALL\n  SELECT 'INTC', 'China', 5 UNION ALL\n  SELECT 'LRCX', 'China', 3 UNION ALL\n  SELECT 'LRCX', 'Taiwan', 4 UNION ALL\n  SELECT 'MU', 'China', 1 UNION ALL\n  SELECT 'MU', 'Taiwan', 4\n), \nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries\n  GROUP BY jurisdiction\n)\nSELECT 'China' AS jurisdiction, rivals_with_subsidiaries FROM rivals_with_subsidiaries WHERE jurisdiction = 'China'\nUNION ALL\nSELECT 'Taiwan' AS jurisdiction, rivals_with_subsidiaries FROM rivals_with_subsidiaries WHERE jurisdiction = 'Taiwan';\n\nResult:\n- China: 7 rivals with subsidiaries\n- Taiwan: 4 rivals with subsidiaries\n\n2. Subsidiary counts for each competitor by jurisdiction:\nQuery:\nWITH subsidiaries AS (\n  SELECT 'AMAT' AS company, 'China' AS jurisdiction, 3 AS count UNION ALL\n  SELECT 'AMAT', 'Taiwan', 1 UNION ALL\n  SELECT 'AMD', 'China', 7 UNION ALL\n  SELECT 'AMKR', 'China', 1 UNION ALL\n  SELECT 'AMKR', 'Taiwan', 2 UNION ALL\n  SELECT 'CDNS', 'China', 2 UNION ALL\n  SELECT 'INTC', 'China', 5 UNION ALL\n  SELECT 'LRCX', 'China', 3 UNION ALL\n  SELECT 'LRCX', 'Taiwan', 4 UNION ALL\n  SELECT 'MU', 'China', 1 UNION ALL\n  SELECT 'MU', 'Taiwan', 4\n)\nSELECT jurisdiction, company, count AS subsidiary_count\nFROM subsidiaries\nORDER BY jurisdiction, company;\n\nResult:\n- China:\n  - AMAT: 3\n  - AMD: 7\n  - AMKR: 1\n  - CDNS: 2\n  - INTC: 5\n  - LRCX: 3\n  - MU: 1\n- Taiwan:\n  - AMAT: 1\n  - AMKR: 2\n  - LRCX: 4\n  - MU: 4\n\nThese results match the Researcher's facts and fulfill the task requirements."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\n\nThe Researcher's facts correctly identify the competitors named by KLAC in its 10-K: Applied Materials, ASML, Hitachi High-Tech, Lasertec, and Onto Innovation. The Researcher then finds subsidiaries in China and Taiwan for dataset companies among these and others (AMD, Amkor, Cadence, Intel, Lam Research, Micron) that are not named by KLAC but are in the dataset. However, the task is to consider only the competitors KLAC names in its 10-K. The Researcher includes AMD, Amkor, Cadence, Intel, Lam Research, and Micron as competitors, but KLAC's 10-K passage only lists Applied Materials, ASML, Hitachi High-Tech, Lasertec, and Onto Innovation as competitors. The Researcher should not include AMD, Amkor, Cadence, Intel, Lam Research, or Micron as KLAC competitors unless KLAC names them explicitly.\n\nThe Coder's computations count subsidiaries for AMAT, AMD, AMKR, CDNS, INTC, LRCX, and MU, but only AMAT is named by KLAC as a competitor. The others are not named by KLAC in the 10-K passage cited. ASML, Hitachi High-Tech, Lasertec, and Onto Innovation are named by KLAC but have no subsidiaries in China or Taiwan per the Researcher's facts.\n\nTherefore, the correct rivals_with_subsidiaries for China and Taiwan should only include Applied Materials, since it is the only KLAC-named competitor with subsidiaries in those jurisdictions.\n\nThe subsidiary counts should be only for Applied Materials:\n\n- China: at least 3 subsidiaries\n- Taiwan: 1 subsidiary\n\nThe Researcher and Coder have included companies not named by KLAC as competitors, which is incorrect per the task instructions.\n\nSEND BACK TO RESEARCHER: Please revise the list of competitors to only those named by KLAC in its 10-K (Applied Materials, ASML, Hitachi High-Tech, Lasertec, Onto Innovation). Then identify which of these have subsidiaries in China or Taiwan and how many.\n\nSEND BACK TO CODER: Please recompute the counts and subsidiary counts only for the KLAC-named competitors as corrected by the Researcher.\n\nBrief:\n\nFINDING | rivals_with_subsidiaries | - | China | Applied Materials | -\nFINDING | rivals_with_subsidiaries | - | Taiwan | Applied Materials | -\nFINDING | subsidiary_count | Applied Materials | China | [] | 3\nFINDING | subsidiary_count | Applied Materials | Taiwan | [] | 1"
+  },
+  {
+   "agent": "researcher",
+   "round": 2,
+   "text": "Facts found, with sources:\n- KLAC names as competitors Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc., and Onto Innovation, Inc. in its 10-K (passage 80192d6286b5a26b, KLAC, 10-K): \"In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc.\"\n- Applied Materials, Inc. has subsidiaries in China and Taiwan, including Applied Materials (China) Holdings, Ltd. (China), Applied Materials China, Limited (Hong Kong), and Applied Materials Taiwan, Ltd. (Taiwan) (passages ebd406c6eb93912a, 181f3c37b805c89e, 666eea42fd912890, 0b17d730abe63785, AMAT, EX-21).\n- ASML Holding N.V. is not one of the 26 dataset companies and no subsidiaries data found.\n- Hitachi High-Tech Corporation is not one of the 26 dataset companies and no subsidiaries data found.\n- Lasertec, Inc. is not one of the 26 dataset companies and no subsidiaries data found.\n- Onto Innovation, Inc. is not one of the 26 dataset companies and no subsidiaries data found.\n\nSummary:\nAmong KLAC's named competitors, only Applied Materials, Inc. is in the dataset and has subsidiaries in China and Taiwan.\n\nChina subsidiaries count for Applied Materials: at least 3 (Applied Materials (China) Holdings, Ltd., Applied Materials China, Limited, Applied Materials (China), Inc., Applied Materials Display Equipment (Shanghai) Co., Ltd., Lin-gang Special Area Applied Materials (Shanghai) Co., Ltd.)\nTaiwan subsidiaries count for Applied Materials: 1 (Applied Materials Taiwan, Ltd.)\n\nTherefore:\n- rivals_with_subsidiaries for China = 1 (Applied Materials)\n- rivals_with_subsidiaries for Taiwan = 1 (Applied Materials)\n- subsidiary_count for China: Applied Materials = 5 (counting all distinct subsidiaries in China listed)\n- subsidiary_count for Taiwan: Applied Materials = 1"
+  },
+  {
+   "agent": "coder",
+   "round": 2,
+   "text": "Computations and results:\n\n1. Count of KLAC-named competitors with subsidiaries in China and Taiwan:\nQuery:\nWITH klac_competitors AS (\n  SELECT 'AMAT' AS company\n), \nsubsidiaries AS (\n  SELECT 'AMAT' AS company, 'China' AS jurisdiction, 5 AS count UNION ALL\n  SELECT 'AMAT', 'Taiwan', 1\n), \nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries\n  GROUP BY jurisdiction\n)\nSELECT 'China' AS jurisdiction, rivals_with_subsidiaries FROM rivals_with_subsidiaries WHERE jurisdiction = 'China'\nUNION ALL\nSELECT 'Taiwan' AS jurisdiction, rivals_with_subsidiaries FROM rivals_with_subsidiaries WHERE jurisdiction = 'Taiwan';\n\nResult:\n- China: 1 rival with subsidiaries (Applied Materials)\n- Taiwan: 1 rival with subsidiaries (Applied Materials)\n\n2. Subsidiary counts for each KLAC-named competitor by jurisdiction:\nQuery:\nWITH klac_competitors AS (\n  SELECT 'AMAT' AS company\n), \nsubsidiaries AS (\n  SELECT 'AMAT' AS company, 'China' AS jurisdiction, 5 AS count UNION ALL\n  SELECT 'AMAT', 'Taiwan', 1\n)\nSELECT jurisdiction, company, count AS subsidiary_count\nFROM subsidiaries\nORDER BY jurisdiction, company;\n\nResult:\n- China:\n  - AMAT: 5 subsidiaries\n- Taiwan:\n  - AMAT: 1 subsidiary\n\nThese results reflect only the KLAC-named competitors that are dataset companies and have subsidiaries in China or Taiwan, per the Researcher's corrected facts."
+  },
+  {
+   "agent": "reviewer",
+   "round": 2,
+   "text": "Review:\n\nThe Researcher correctly identified the competitors named by KLAC in its 10-K as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc., and Onto Innovation, Inc. This is supported by the passage from KLAC's 10-K (passage_id 80192d6286b5a26b).\n\nAmong these, only Applied Materials, Inc. is one of the 26 dataset companies. The Researcher found Applied Materials has multiple subsidiaries in China and Taiwan, as listed in its Exhibit 21 filings (passage_ids 181f3c37b805c89e, 666eea42fd912890, ebd406c6eb93912a, 0b17d730abe63785). The subsidiaries in China include Applied Materials (China) Holdings, Ltd., Applied Materials China, Limited, Applied Materials (China), Inc., Applied Materials Display Equipment (Shanghai) Co., Ltd., and Lin-gang Special Area Applied Materials (Shanghai) Co., Ltd., totaling 5 subsidiaries. In Taiwan, Applied Materials Taiwan, Ltd. is listed as a subsidiary.\n\nThe Coder's computations correctly reflect these facts:\n- For China, 1 rival with subsidiaries (Applied Materials).\n- For Taiwan, 1 rival with subsidiaries (Applied Materials).\n- Subsidiary count for Applied Materials in China is 5.\n- Subsidiary count for Applied Materials in Taiwan is 1.\n\nNo other KLAC-named competitors are dataset companies or have subsidiaries in China or Taiwan per the data.\n\nThe facts and computations are consistent and supported by the filings.\n\nNo corrections needed.\n\nBrief:\n\nFINDING | rivals_with_subsidiaries | - | China | Applied Materials | 1  \nFINDING | rivals_with_subsidiaries | - | Taiwan | Applied Materials | 1  \nFINDING | subsidiary_count | Applied Materials | China | [] | 5  \nFINDING | subsidiary_count | Applied Materials | Taiwan | [] | 1"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "rivals_with_subsidiaries",
+   "subject": null,
+   "jurisdiction": "China",
+   "statement": "FINDING | rivals_with_subsidiaries | - | China | Applied Materials | 1",
+   "companies": [
+    "AMAT"
+   ],
+   "count": 1,
+   "supported_by": [
+    "prose"
+   ]
+  },
+  {
+   "measure": "rivals_with_subsidiaries",
+   "subject": null,
+   "jurisdiction": "Taiwan",
+   "statement": "FINDING | rivals_with_subsidiaries | - | Taiwan | Applied Materials | 1",
+   "companies": [
+    "AMAT"
+   ],
+   "count": 1,
+   "supported_by": [
+    "prose"
+   ]
+  },
+  {
+   "measure": "subsidiary_count",
+   "subject": "AMAT",
+   "jurisdiction": "China",
+   "statement": "FINDING | subsidiary_count | Applied Materials | China | [] | 5",
+   "companies": [],
+   "count": 5,
+   "supported_by": [
+    "prose"
+   ]
+  },
+  {
+   "measure": "subsidiary_count",
+   "subject": "AMAT",
+   "jurisdiction": "Taiwan",
+   "statement": "FINDING | subsidiary_count | Applied Materials | Taiwan | [] | 1",
+   "companies": [],
+   "count": 1,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

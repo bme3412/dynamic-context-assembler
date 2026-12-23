@@ -1,0 +1,343 @@
+{
+ "task": "t01",
+ "arm": "text",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.8636363636363636,
+ "score_items": [
+  {
+   "key": [
+    "suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "foundry_peers",
+    null,
+    null
+   ],
+   "score": 0.7272727272727273,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 118509,
+ "output_tokens": 2342,
+ "cost_usd": 0.0512,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 75476,
+   "output_tokens": 826,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "ON",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "ON",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "MCHP",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "MRVL",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "MU",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "NXPI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "6fa949e6f38d7b6b"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "TXN",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 28.9,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 4122,
+   "output_tokens": 993,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'ADI', 'foundry'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('TSMC', 'AMD', 'foundry'),\n    ('TSMC', 'QCOM', 'foundry'),\n    ('TSMC', 'NVDA', 'foundry'),\n    ('TSMC', 'NXPI', 'foundry')\n),\nadi_suppliers AS (\n  SELECT DISTINCT supplier FROM facts WHERE customer = 'ADI'\n),\nadi_foundries AS (\n  SELECT supplier FROM facts WHERE customer = 'ADI' AND kind = 'foundry'\n),\nfoundry_peers AS (\n  SELECT DISTINCT customer FROM facts\n  WHERE supplier IN (SELECT supplier FROM adi_foundries)\n    AND customer != 'ADI'\n    AND customer IN (SELECT id FROM companies WHERE in_dataset = 1)\n)\nSELECT\n  (SELECT COUNT(*) FROM adi_suppliers) AS suppliers_count,\n  (SELECT COUNT(*) FROM foundry_peers) AS foundry_peers_count\n;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'ADI', 'foundry'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('TSMC', 'AMD', 'foundry'),\n    ('TSMC', 'QCOM', 'foundry'),\n    ('TSMC', 'NVDA', 'foundry'),\n    ('TSMC', 'NXPI', 'foundry')\n),\nadi_suppliers AS (\n  SELECT DISTINCT supplier FROM facts WHERE customer = 'ADI'\n),\nadi_foundries AS (\n  SELECT supplier FROM facts WHERE customer = 'ADI' AND kind = 'foundry'\n),\nfoundry_peers AS (\n  SELECT DISTINCT customer FROM facts\n  WHERE supplier IN (SELECT supplier FROM adi_foundries)\n    AND customer != 'ADI'\n    AND customer IN (SELECT id FROM companies WHERE in_dataset = 1)\n)\nSELECT\n  'suppliers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(*) AS count\nFROM adi_suppliers\nUNION ALL\nSELECT\n  'foundry_peers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(*) AS count\nFROM foundry_peers\n;"
+     }
+    }
+   ],
+   "latency_s": 20.2,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 38911,
+   "output_tokens": 523,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "TSMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Taiwan Semiconductor Manufacturing Company",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 14.3,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- Analog Devices (ADI) sources more than half of its wafer requirements annually from third-party wafer fabrication foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others, with the remainder sourced internally. ADI also uses third-party subcontractors for assembly and testing of its products. (passage c0a84255ddf60b5c, ADI, 10-K)\n- Lattice Semiconductor (LSCC) partners with Taiwan Semiconductor Manufacturing Company (TSMC) to develop and manufacture products on various technology nodes and sources silicon wafers from TSMC pursuant to agreements. (passage dbc57238c938fe0e, LSCC, 10-K)\n- AMD utilizes Taiwan Semiconductor Manufacturing Company Limited (TSMC) for wafer production for HPC, FPGA, and adaptive SoC products, among others. (passage d41ced4edefe84b6, AMD, 10-K)\n- Qualcomm (QCOM) lists Taiwan Semiconductor Manufacturing Company (TSMC) as a primary foundry supplier for its digital, analog/mixed-signal, RF, and PM integrated circuits. (passage 8c169834e9b6f8d1, QCOM, 10-K)\n- NVIDIA (NVDA) utilizes foundries such as Taiwan Semiconductor Manufacturing Company Limited (TSMC) and Samsung Electronics Co., Ltd. to produce semiconductor wafers. (passage e5b683400bed1b04, NVDA, 10-K)\n- NXP Semiconductors (NXPI) has a joint venture manufacturing company European Semiconductor Manufacturing Company (ESMC) GmbH, which is 70% owned by TSMC, and generally outsources wafer manufacturing to third-party wafer foundries including TSMC. (passage 6fa949e6f38d7b6b, NXPI, 10-K)"
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\n1. Identify suppliers that Analog Devices (ADI) depends on, from the facts given (all suppliers named in filings for ADI):\nQuery:\nWITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'ADI', 'foundry'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('TSMC', 'AMD', 'foundry'),\n    ('TSMC', 'QCOM', 'foundry'),\n    ('TSMC', 'NVDA', 'foundry'),\n    ('TSMC', 'NXPI', 'foundry')\n),\nadi_suppliers AS (\n  SELECT DISTINCT supplier FROM facts WHERE customer = 'ADI'\n)\nSELECT 'suppliers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(*) AS count\nFROM adi_suppliers;\n\nResult: 1 supplier (TSMC) for ADI.\n\n2. Identify other dataset companies that buy from ADI's foundries (foundry_peers):\nQuery:\nWITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'ADI', 'foundry'),\n    ('TSMC', 'LSCC', 'foundry'),\n    ('TSMC', 'AMD', 'foundry'),\n    ('TSMC', 'QCOM', 'foundry'),\n    ('TSMC', 'NVDA', 'foundry'),\n    ('TSMC', 'NXPI', 'foundry')\n),\nadi_foundries AS (\n  SELECT supplier FROM facts WHERE customer = 'ADI' AND kind = 'foundry'\n),\nfoundry_peers AS (\n  SELECT DISTINCT customer FROM facts\n  WHERE supplier IN (SELECT supplier FROM adi_foundries)\n    AND customer != 'ADI'\n    AND customer IN (SELECT id FROM companies WHERE in_dataset = 1)\n)\nSELECT 'foundry_peers' AS measure, NULL AS subject, NULL AS jurisdiction, COUNT(*) AS count\nFROM foundry_peers;\n\nResult: 5 other dataset companies buy from ADI's foundries.\n\nSummary:\n- suppliers count = 1 (TSMC)\n- foundry_peers count = 5 (LSCC, AMD, QCOM, NVDA, NXPI)"
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\n\nThe Researcher correctly identified that Analog Devices (ADI) sources more than half of its wafer requirements from third-party wafer fabrication foundries, including Taiwan Semiconductor Manufacturing Company (TSMC), and uses third-party subcontractors for assembly and testing. This is supported by the passage from ADI's 10-K (passage c0a84255ddf60b5c).\n\nThe Researcher also identified other companies in the dataset that use TSMC as a foundry: Lattice Semiconductor (LSCC), AMD, Qualcomm (QCOM), NVIDIA (NVDA), and NXP Semiconductors (NXPI). These are supported by respective 10-K passages for each company.\n\nThe Coder's computations correctly extracted that ADI's supplier foundry is TSMC (count = 1), and that the other dataset companies buying from ADI's foundry (TSMC) are LSCC, AMD, QCOM, NVDA, and NXPI (count = 5).\n\nThe searches confirm that TSMC is the only foundry explicitly named as a supplier to ADI in the filings provided. No other foundries were named for ADI in the passages found.\n\nTherefore, the findings are accurate and supported by the filings and computations.\n\nBrief:\n\nFINDING | suppliers | - | - | TSMC | 1  \nFINDING | foundry_peers | - | - | LSCC, AMD, QCOM, NVDA, NXPI | 5"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | suppliers | - | - | TSMC | 1",
+   "companies": [
+    "TSMC"
+   ],
+   "count": 1,
+   "supported_by": [
+    "prose"
+   ]
+  },
+  {
+   "measure": "foundry_peers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | foundry_peers | - | - | LSCC, AMD, QCOM, NVDA, NXPI | 5",
+   "companies": [
+    "LSCC",
+    "AMD",
+    "QCOM",
+    "NVDA",
+    "NXPI"
+   ],
+   "count": 5,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

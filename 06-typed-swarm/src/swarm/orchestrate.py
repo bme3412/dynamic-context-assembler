@@ -58,19 +58,30 @@ class Run:
         return Delta(agent="coder", round=rnd, computations=comps)
 
     # -- one hop, with check retries -----------------------------------------------------------------
-    def hop(self, role: str, rnd: int, parts: tuple[str, ...], note: str = "") -> Delta:
-        extra = note
-        delta: Delta | None = None
-        best: tuple[Delta, int, int] | None = None     # the last delta that validated, with its id counters
+    def _items(self, role: str, delta: Delta) -> list:
+        return delta.claims if role == "researcher" else delta.computations
+
+    def _delta(self, role: str, rnd: int, items: list) -> Delta:
+        return Delta(agent=role, round=rnd, **({"claims": items} if role == "researcher" else {"computations": items}))
+
+    def hop(self, role: str, rnd: int, parts: tuple[str, ...], note: str = "") -> Delta | None:
+        """Researcher and Coder hops merge item by item: items that pass the checks are kept; failing items go back
+        to their author alone, and a retry can fix or replace them but cannot remove the kept ones. A failing item
+        a retry leaves out is logged as dropped. The Reviewer's brief is one answer and is retried whole."""
+        itemised = role in ("researcher", "coder")
+        extra, kept, pending = note, [], []          # pending: (item, [issues]) from the latest attempt
+        best: Delta | None = None
+        output = {"researcher": ResearcherOut, "coder": CoderOut, "reviewer": ReviewerOut}[role]
         for attempt in range(MAX_CHECK_RETRIES + 1):
-            path = db.build(self.case, self.workdir / f"{self.case.task.id}.sqlite")
+            base = self.case.merge(self._delta(role, rnd, kept)) if itemised and kept else self.case
+            path = db.build(base, self.workdir / f"{self.case.task.id}.sqlite")
             tools = {"researcher": search_tools(self.search), "coder": [sql_tool(path)],
                      "reviewer": search_tools(self.search)}[role]
-            output = {"researcher": ResearcherOut, "coder": CoderOut, "reviewer": ReviewerOut}[role]
             t0 = time.perf_counter()
             turn = ask(role, self.case, tools, output, extra=extra, parts=parts)
             issues: list[Issue] = []
-            saved = (self.n_claims, self.n_comps)
+            n_new = n_dropped = 0
+            trailing = False
             try:
                 body, trailing = first_json(turn.text)
                 out = output.model_validate_json(body)
@@ -80,30 +91,48 @@ class Run:
                     delta = self._comps(out, rnd, path)
                 else:
                     delta = Delta(agent="reviewer", round=rnd, verdicts=out.verdicts, findings=out.findings)
-                issues = check(self.case, delta, self.search.by_id)
-                best = (delta, self.n_claims, self.n_comps)
+                issues = check(base, delta, self.search.by_id)
+                if itemised:
+                    new = self._items(role, delta)
+                    n_new = len(new)
+                    if attempt > 0:
+                        n_dropped = max(0, len(pending) - n_new)
+                    bad_ids = {i.target for i in issues}
+                    kept += [x for x in new if x.id not in bad_ids]
+                    pending = [(x, [i for i in issues if i.target == x.id]) for x in new if x.id in bad_ids]
+                    issues = [i for _, iss in pending for i in iss]
+                    best = self._delta(role, rnd, kept + [x for x, _ in pending])
+                else:
+                    best = delta
             except (ValidationError, ValueError) as e:
-                trailing = False
-                self.n_claims, self.n_comps = saved
                 why = ("the API rejected the request (" + turn.calls[-1]["finish"] + ")" if turn.rejected
                        else f"Your answer did not validate: {str(e)[:600]}")
                 issues = [Issue("api_rejected" if turn.rejected else "invalid_output", "-", role, why)]
             self.log.append({"role": role, "round": rnd, "attempt": attempt, "rejected": turn.rejected,
-                             "input_tokens": turn.input_tokens,
-                             "output_tokens": turn.output_tokens, "calls": len(turn.calls),
-                             "tool_calls": turn.tool_calls, "latency_s": round(time.perf_counter() - t0, 1),
-                             "trailing_text": trailing, "issues": [i.__dict__ for i in issues]})
+                             "input_tokens": turn.input_tokens, "output_tokens": turn.output_tokens,
+                             "calls": len(turn.calls), "tool_calls": turn.tool_calls,
+                             "latency_s": round(time.perf_counter() - t0, 1), "trailing_text": trailing,
+                             "items_returned": n_new, "items_kept": len(kept), "items_pending": len(pending),
+                             "dropped_on_check": n_dropped, "issues": [i.__dict__ for i in issues]})
             if not issues or attempt == MAX_CHECK_RETRIES:
                 break
-            if delta is not None:                 # retry from the same numbering
-                self.n_claims, self.n_comps = saved
-            extra = (note + "\n\n" if note else "") + (
-                "Your last answer was:\n" + turn.text[:8000] + "\n\nIt was checked and has problems. "
-                "Return the whole answer again, corrected:\n" + "\n".join(f"- {i.message}" for i in issues))
-        if best is not None:                      # merge the last answer that validated, problems and all
-            delta, self.n_claims, self.n_comps = best
-            self.case = self.case.merge(delta)
-            return delta
+            if itemised and pending and not any(i.check in ("invalid_output", "api_rejected") for i in issues):
+                failing = "\n".join(f"- {x.model_dump_json(exclude={'supersedes', 'result'})}\n  problem: "
+                                     + " ".join(i.message for i in iss) for x, iss in pending)
+                what = "claims" if role == "researcher" else "computations"
+                extra = (note + "\n\n" if note else "") + (
+                    f"Your other {what} were accepted. These {len(pending)} failed the checks:\n{failing}\n\n"
+                    f"Return corrected versions of these {what} only, in the same format. Leave one out only if "
+                    "the filings do not support it.")
+            elif itemised and kept and not pending:
+                break
+            else:
+                extra = (note + "\n\n" if note else "") + (
+                    "Your last answer was:\n" + turn.text[:8000] + "\n\nIt was checked and has problems. "
+                    "Return the whole answer again, corrected:\n" + "\n".join(f"- {i.message}" for i in issues))
+        if best is not None:                      # merge what passed, and what still fails with its problems logged
+            self.case = self.case.merge(best)
+            return best
         return None
 
     # -- the whole task ------------------------------------------------------------------------------

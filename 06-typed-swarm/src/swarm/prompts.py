@@ -103,3 +103,19 @@ TYPED = {
 }
 
 ALL_IDS = ", ".join(VOCAB["companies"])
+
+TEXT = {
+    "researcher": ("Write your facts for the Coder as prose, under the heading 'Facts found, with sources': one fact "
+                   "per line, saying which company supplies, competes with or owns a subsidiary of which, the kind "
+                   "of supply if stated, and the source (passage id, company, form) with a short quote."),
+    "coder": ("You get the Researcher's facts as they wrote them. Your database holds only "
+              "companies(id, in_dataset), with in_dataset = 1 for the 26 dataset companies; to compute anything, "
+              "write the facts into your query yourself, e.g. WITH facts(supplier, customer, kind) AS (VALUES "
+              "('TSMC', 'NVDA', 'foundry'), ...). Use `sql` to run queries. Write your work for the Reviewer under "
+              "the heading 'Computations and results': each query's purpose, the query, and what it returned."),
+    "reviewer": ("Write your review under the heading 'Review'. For anything wrong or unsupported, add a line "
+                 "starting 'SEND BACK TO RESEARCHER:' or 'SEND BACK TO CODER:' saying what to fix; it goes back to "
+                 "its author, at most twice. End with the heading 'Brief' and one line per finding, exactly:\n"
+                 "FINDING | <measure> | <subject or -> | <jurisdiction or -> | <companies, comma-separated, or -> | "
+                 "<count or ->"),
+}

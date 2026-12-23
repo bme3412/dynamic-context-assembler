@@ -1,0 +1,317 @@
+{
+ "task": "t10",
+ "arm": "text",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 1.0,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 91094,
+ "output_tokens": 1753,
+ "cost_usd": 0.0392,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 63125,
+   "output_tokens": 889,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "Analog Devices",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GLOBALFOUNDRIES",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GLOBALFOUNDRIES",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test subcontractors",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "third-party wafer fabrication foundries",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 29.1,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2091,
+   "output_tokens": 436,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer) AS (\n  VALUES\n    ('TSMC', 'ADI'),\n    ('TSMC', 'AMD'),\n    ('GF', 'AMD'),\n    ('UMC', 'AMD'),\n    ('Samsung', 'AMD')\n),\ncompanies(id, in_dataset) AS (\n  VALUES\n    ('ADI', 1),\n    ('AMD', 1),\n    ('TSMC', 1),\n    ('GF', 1),\n    ('UMC', 1),\n    ('Samsung', 1)\n)\nSELECT supplier AS shared_supplier\nFROM facts\nWHERE customer IN ('ADI', 'AMD')\nGROUP BY supplier\nHAVING COUNT(DISTINCT customer) = 2\nAND supplier NOT IN ('ADI', 'AMD')\nORDER BY supplier\n;"
+     }
+    }
+   ],
+   "latency_s": 6.8,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 25878,
+   "output_tokens": 428,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 11.7,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- Analog Devices (ADI) sources more than half of its wafer requirements annually from third-party wafer fabrication foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others, with the remainder sourced internally. ADI also uses third-party subcontractors for assembly and testing of its products. (passage_id: c0a84255ddf60b5c, company: ADI, form: 10-K, \"We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, such as Taiwan Semiconductor Manufacturing Company (TSMC) and others... We also make extensive use of third-party subcontractors for the assembly and testing of our products.\")\n- AMD utilizes Taiwan Semiconductor Manufacturing Company Limited (TSMC) for wafer production for its HPC, FPGA, and adaptive SoC products. AMD also uses GLOBALFOUNDRIES Inc. (GF) for wafer purchases at the 12 nm and 14 nm technology nodes, and additionally uses TSMC, United Microelectronics Corporation (UMC), and Samsung Electronics Co., Ltd. for production of ICs in the form of programmable logic devices. (passage_id: d41ced4edefe84b6, company: AMD, form: 10-K, \"We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF)... Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.\")\n\nFrom these facts, the suppliers that both Analog Devices and AMD buy from include Taiwan Semiconductor Manufacturing Company (TSMC). AMD also buys from Samsung and UMC, but ADI does not mention these. Both mention TSMC as a foundry supplier."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n- Purpose: Find suppliers that both Analog Devices (ADI) and AMD buy from, excluding ADI and AMD themselves.\n- Query:\n  WITH facts(supplier, customer) AS (\n    VALUES\n      ('TSMC', 'ADI'),\n      ('TSMC', 'AMD'),\n      ('GF', 'AMD'),\n      ('UMC', 'AMD'),\n      ('Samsung', 'AMD')\n  ),\n  companies(id, in_dataset) AS (\n    VALUES\n      ('ADI', 1),\n      ('AMD', 1),\n      ('TSMC', 1),\n      ('GF', 1),\n      ('UMC', 1),\n      ('Samsung', 1)\n  )\n  SELECT supplier AS shared_supplier\n  FROM facts\n  WHERE customer IN ('ADI', 'AMD')\n  GROUP BY supplier\n  HAVING COUNT(DISTINCT customer) = 2\n  AND supplier NOT IN ('ADI', 'AMD')\n  ORDER BY supplier\n- Result: The only shared supplier is TSMC.\n\nAnswer: The suppliers that both Analog Devices and AMD buy from, according to the filings, is Taiwan Semiconductor Manufacturing Company (TSMC)."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:  \nThe Researcher correctly identified that both Analog Devices (ADI) and AMD use Taiwan Semiconductor Manufacturing Company (TSMC) as a wafer fabrication foundry supplier. This is supported by the ADI 10-K passage stating ADI sources more than half of its wafer requirements from third-party foundries including TSMC, and the AMD 10-K passage stating AMD utilizes TSMC for wafer production.  \n\nThe Researcher also correctly noted that AMD uses other suppliers such as GLOBALFOUNDRIES (GF), United Microelectronics Corporation (UMC), and Samsung Electronics Co., Ltd., but ADI does not mention these suppliers.  \n\nThe Coder's computation correctly filtered the suppliers to those shared by both ADI and AMD, excluding ADI and AMD themselves, resulting in TSMC as the only shared supplier. The SQL-like query logic is sound and matches the facts.  \n\nNo errors or unsupported claims were found.  \n\nBrief:  \nFINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company (TSMC) | -"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "shared_suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company (TSMC) | -",
+   "companies": [
+    "TSMC"
+   ],
+   "count": null,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

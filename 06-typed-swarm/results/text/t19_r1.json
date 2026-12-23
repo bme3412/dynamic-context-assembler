@@ -1,0 +1,133 @@
+{
+ "task": "t19",
+ "arm": "text",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 1.0,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 13601,
+ "output_tokens": 1916,
+ "cost_usd": 0.0085,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 9025,
+   "output_tokens": 721,
+   "calls": 5,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8c169834e9b6f8d1"
+     }
+    }
+   ],
+   "latency_s": 13.3,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2823,
+   "output_tokens": 969,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer) AS (\n  VALUES\n    ('TSMC', 'AVGO'),\n    ('Advanced Semiconductor Engineering, Inc.', 'AVGO'),\n    ('Foxconn Technology Group', 'AVGO'),\n    ('Amkor Technology, Inc.', 'AVGO'),\n    ('Siliconware Precision Industries Co., Ltd.', 'AVGO'),\n    ('TSMC', 'QCOM'),\n    ('Samsung Electronics', 'QCOM'),\n    ('GlobalFoundries', 'QCOM'),\n    ('Micron Technology', 'QCOM'),\n    ('Samsung Electronics', 'QCOM'),\n    ('Amkor Technology', 'QCOM'),\n    ('Advanced Semiconductor Engineering', 'QCOM'),\n    ('Siliconware Precision Industries', 'QCOM'),\n    ('STATS ChipPAC', 'QCOM')\n),\n-- Normalize supplier names for matching\nnorm_facts AS (\n  SELECT\n    CASE\n      WHEN supplier LIKE '%TSMC%' THEN 'TSMC'\n      WHEN supplier LIKE '%Advanced Semiconductor Engineering%' THEN 'Advanced Semiconductor Engineering'\n      WHEN supplier LIKE '%Foxconn%' THEN 'Foxconn'\n      WHEN supplier LIKE '%Amkor%' THEN 'Amkor'\n      WHEN supplier LIKE '%Siliconware%' THEN 'Siliconware'\n      WHEN supplier LIKE '%Samsung%' THEN 'Samsung'\n      WHEN supplier LIKE '%GlobalFoundries%' THEN 'GlobalFoundries'\n      WHEN supplier LIKE '%Micron%' THEN 'Micron'\n      WHEN supplier LIKE '%STATS%' THEN 'STATS'\n      ELSE supplier\n    END AS supplier,\n    customer\n  FROM facts\n),\navgo_suppliers AS (\n  SELECT supplier FROM norm_facts WHERE customer = 'AVGO'\n),\nqcom_suppliers AS (\n  SELECT supplier FROM norm_facts WHERE customer = 'QCOM'\n),\nshared_suppliers AS (\n  SELECT supplier FROM avgo_suppliers\n  INTERSECT\n  SELECT supplier FROM qcom_suppliers\n)\nSELECT COUNT(*) AS shared_suppliers_count FROM shared_suppliers;"
+     }
+    }
+   ],
+   "latency_s": 15.7,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 1753,
+   "output_tokens": 226,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 4.0,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- Taiwan Semiconductor Manufacturing Company Limited (TSMC) supplies foundry services to Broadcom (AVGO), as stated: \"The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\u201cTSMC\u201d).\" (passage_id: 5749c5902bc424dc, AVGO, 10-K)\n- Broadcom (AVGO) uses third-party contract manufacturers for assembly and test including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc., and Siliconware Precision Industries Co., Ltd.: \"We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.\" (passage_id: 5749c5902bc424dc, AVGO, 10-K)\n- Qualcomm (QCOM) has primary foundry suppliers including Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics, and GlobalFoundries: \"The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.\" (passage_id: 8c169834e9b6f8d1, QCOM, 10-K)\n- Qualcomm (QCOM) purchases memory components from Micron Technology and Samsung Electronics: \"We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.\" (passage_id: 8c169834e9b6f8d1, QCOM, 10-K)\n- Qualcomm's primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries, and STATS ChipPAC: \"Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.\" (passage_id: 8c169834e9b6f8d1, QCOM, 10-K)\n\nFrom these facts, the suppliers both Broadcom and Qualcomm buy from are:\n- Taiwan Semiconductor Manufacturing Company Limited (TSMC)\n- Samsung Electronics (memory supplier for Qualcomm, foundry supplier for Broadcom not explicitly stated but Samsung is a foundry supplier for Qualcomm only)\n- Amkor Technology, Inc.\n- Advanced Semiconductor Engineering, Inc.\n- Siliconware Precision Industries Co., Ltd.\n\nSamsung Electronics is a foundry supplier only for Qualcomm, not explicitly for Broadcom, so it is not a shared supplier in foundry. But Samsung is a memory supplier for Qualcomm and Broadcom does not mention Samsung as a memory supplier. So Samsung is not a shared supplier.\n\nTherefore, the shared suppliers are TSMC, Amkor Technology, Advanced Semiconductor Engineering, and Siliconware Precision Industries.\n\nNo joint ventures are mentioned as suppliers.\n\nHence, the count of shared suppliers is 4."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\n1. Purpose: Identify the suppliers that both Broadcom (AVGO) and Qualcomm (QCOM) buy from, excluding joint ventures and the companies themselves, based on the Researcher's facts.\nQuery:\nWITH facts(supplier, customer) AS (\n  VALUES\n    ('TSMC', 'AVGO'),\n    ('Advanced Semiconductor Engineering, Inc.', 'AVGO'),\n    ('Foxconn Technology Group', 'AVGO'),\n    ('Amkor Technology, Inc.', 'AVGO'),\n    ('Siliconware Precision Industries Co., Ltd.', 'AVGO'),\n    ('TSMC', 'QCOM'),\n    ('Samsung Electronics', 'QCOM'),\n    ('GlobalFoundries', 'QCOM'),\n    ('Micron Technology', 'QCOM'),\n    ('Samsung Electronics', 'QCOM'),\n    ('Amkor Technology', 'QCOM'),\n    ('Advanced Semiconductor Engineering', 'QCOM'),\n    ('Siliconware Precision Industries', 'QCOM'),\n    ('STATS ChipPAC', 'QCOM')\n),\nnorm_facts AS (\n  SELECT\n    CASE\n      WHEN supplier LIKE '%TSMC%' THEN 'TSMC'\n      WHEN supplier LIKE '%Advanced Semiconductor Engineering%' THEN 'Advanced Semiconductor Engineering'\n      WHEN supplier LIKE '%Foxconn%' THEN 'Foxconn'\n      WHEN supplier LIKE '%Amkor%' THEN 'Amkor'\n      WHEN supplier LIKE '%Siliconware%' THEN 'Siliconware'\n      WHEN supplier LIKE '%Samsung%' THEN 'Samsung'\n      WHEN supplier LIKE '%GlobalFoundries%' THEN 'GlobalFoundries'\n      WHEN supplier LIKE '%Micron%' THEN 'Micron'\n      WHEN supplier LIKE '%STATS%' THEN 'STATS'\n      ELSE supplier\n    END AS supplier,\n    customer\n  FROM facts\n),\navgo_suppliers AS (\n  SELECT supplier FROM norm_facts WHERE customer = 'AVGO'\n),\nqcom_suppliers AS (\n  SELECT supplier FROM norm_facts WHERE customer = 'QCOM'\n),\nshared_suppliers AS (\n  SELECT supplier FROM avgo_suppliers\n  INTERSECT\n  SELECT supplier FROM qcom_suppliers\n)\nSELECT COUNT(*) AS shared_suppliers_count FROM shared_suppliers;\n\nResult: 4\n\nThis matches the Researcher's conclusion that the shared suppliers are TSMC, Amkor Technology, Advanced Semiconductor Engineering, and Siliconware Precision Industries, totaling 4 shared suppliers.\n\nAnswer: The count of shared suppliers that both Broadcom and Qualcomm buy from is 4."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\n\nThe Researcher's facts are well supported by the cited passages from the latest 10-K filings of Broadcom (AVGO) and Qualcomm (QCOM). The suppliers listed for each company are accurately extracted from the filings, including foundry, assembly and test, and memory suppliers. The Researcher correctly excludes Samsung Electronics as a shared supplier because it is only a foundry supplier for Qualcomm and not for Broadcom, and Broadcom does not mention Samsung as a memory supplier. The Researcher also correctly excludes joint ventures as suppliers, as none are mentioned.\n\nThe Coder's computation correctly normalizes supplier names and finds the intersection of suppliers for AVGO and QCOM, resulting in 4 shared suppliers: TSMC, Amkor Technology, Advanced Semiconductor Engineering, and Siliconware Precision Industries. This matches the Researcher's conclusion and is consistent with the facts.\n\nNo errors or unsupported claims are found. The finding is clear and well supported.\n\nBrief:\n\nFINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company Limited, Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries | 4"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "shared_suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company Limited, Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries | 4",
+   "companies": [
+    "TSMC",
+    "AMKR",
+    "ASE",
+    "SPIL"
+   ],
+   "count": 4,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Researcher, Coder and Reviewer agents write a short supply-chain brief on one ch
 twice: once handing on typed state, once handing on prose. Drift is counted at every handoff. The full plan is in
 [PLAN.md](PLAN.md).
 
-**Status:** phases 0–3 done: documents and labels; typed state, tasks and gold case files; handoff checks; the typed arm, run once on the 21 dev tasks. The text arm (phase 4) is next.
+**Status:** phases 0–3 done; phase 4 (text arm) built and run on dev; phase 5's drift scoring written. Paused: the typed arm's dev runs are being redone after three pipeline fixes (below), and the OpenAI account ran out of credits mid-way.
 
 Standalone: nothing from another project runs here. The answer key is project 03's hand-labelled facts about the
 same filings, copied as static data ([PROVENANCE.md](PROVENANCE.md)).
@@ -84,6 +84,30 @@ What it took to get there, all of it shared by both arms and made on dev questio
   run); the last valid answer is kept when a retry fails; an API rejection (OpenAI's prompt filter, a false
   positive on these questions) is a failed turn, not a crash. The run before these fixes scored 0.35, mostly from
   tasks that lost every claim; it is kept in `results/typed/broken_pipeline/`.
+
+## Phase 4: the text arm, and a first comparison (dev, two runs per arm)
+
+`src/swarm/text_arm.py`: the same agents, tools and task text, handing on prose. The Coder gets the Researcher's
+prose and a database holding only the company list, so it writes the facts into its queries itself. The Reviewer
+ends with one `FINDING | ...` line per finding, graded by mapping names to ids (`src/swarm/aliases.py`).
+Drift is scored the same way in both arms (`src/swarm/drift.py`, `scripts/drift_report.py`).
+
+First comparison, before the fixes below (`results/drift_dev.md`):
+
+| | Typed | Text |
+|---|---:|---:|
+| Brief score | 0.61 | 0.69 |
+| Answer companies handed on by the Researcher | 64% | 77% |
+| Lost between research and brief | 19% | 14% |
+| Wrong companies invented after research | 4 | 13 |
+| Cost per task | $0.087 | $0.042 |
+
+Reading the logs showed this comparison is unfair to the typed arm in two ways, both fixed and not yet re-run:
+- **All-or-nothing retries.** A failing quote put the whole answer up for retry, and the Researcher once answered a
+  retry with no claims at all, which passes every check. Claims and computations now merge item by item: what
+  passes is kept, failing items go back alone, and a failing item a retry leaves out is counted as dropped.
+- **Runaway output.** The typed Researcher sometimes generates JSON until the output limit (8,000, then 16,000
+  tokens), losing the answer. A ceiling on claims per answer is the next fix; raising the limit only made it slower.
 
 ## Setup
 

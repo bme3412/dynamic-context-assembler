@@ -103,7 +103,7 @@ def run_turn(messages: list[dict], tools: list[Tool], output: type[BaseModel] | 
         t0 = time.perf_counter()
         try:
             resp = client().chat.completions.create(model=model, temperature=0, messages=msgs,
-                                                    max_completion_tokens=8000, **kw)
+                                                    max_completion_tokens=16000, **kw)
         except BadRequestError as e:          # e.g. the prompt filter's false positives: a failed turn, not a crash
             turn.calls.append({"input_tokens": 0, "output_tokens": 0, "cached_tokens": 0, "latency_s": 0.0,
                                "finish": f"rejected: {str(e.message)[:120]}"})

@@ -1,0 +1,308 @@
+{
+ "task": "t11",
+ "arm": "text",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 1.0,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 116133,
+ "output_tokens": 2457,
+ "cost_usd": 0.0504,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 87257,
+   "output_tokens": 1516,
+   "calls": 16,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung assembly test contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC assembly test contract manufacturers Amkor ASE Foxconn Siliconware",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    }
+   ],
+   "latency_s": 34.3,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 3192,
+   "output_tokens": 432,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH suppliers_adi AS (\n  SELECT 'Taiwan Semiconductor Manufacturing Company (TSMC)' AS supplier\n),\nsuppliers_avgo AS (\n  SELECT 'Taiwan Semiconductor Manufacturing Company (TSMC)' AS supplier\n  UNION ALL\n  SELECT 'Advanced Semiconductor Engineering (ASE)'\n  UNION ALL\n  SELECT 'Foxconn Technology Group'\n  UNION ALL\n  SELECT 'Amkor Technology, Inc.'\n  UNION ALL\n  SELECT 'Siliconware Precision Industries Co., Ltd.'\n),\nshared_suppliers AS (\n  SELECT supplier FROM suppliers_adi\n  INTERSECT\n  SELECT supplier FROM suppliers_avgo\n)\nSELECT supplier AS shared_suppliers FROM shared_suppliers\nWHERE supplier NOT IN ('Analog Devices', 'Broadcom')\nORDER BY supplier;"
+     }
+    }
+   ],
+   "latency_s": 6.7,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 25684,
+   "output_tokens": 509,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 13.3,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- Analog Devices (ADI) sources more than half of its wafer requirements annually from third-party wafer fabrication foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others, and uses third-party subcontractors for assembly and testing of its products. (passage_id: c0a84255ddf60b5c, ADI, 10-K, Item 1: \"We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, such as Taiwan Semiconductor Manufacturing Company (TSMC) and others... We also make extensive use of third-party subcontractors for the assembly and testing of our products.\")\n- Broadcom (AVGO) outsources a majority of its manufacturing operations, utilizing third-party foundry and assembly and test capabilities. The majority of its front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (TSMC). It uses third-party contract manufacturers (CMs) for a significant majority of its assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc. (ASE), Foxconn Technology Group, Amkor Technology, Inc., and Siliconware Precision Industries Co., Ltd. (passage_id: 5749c5902bc424dc, AVGO, 10-K, Item 1: \"The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (TSMC). We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.\")\n- Broadcom (AVGO) states that during fiscal year 2026, the vast majority of wafers used in manufacturing its chips were produced by TSMC. (passage_id: 8e2844976bdd9cb2, AVGO, 10-K, Item 1A: \"During fiscal year 2026, the vast majority of the wafers used in manufacturing our chips were produced by TSMC.\")\n- Broadcom (AVGO) relies on contract manufacturers such as third-party wafer foundries and depends on CMs to allocate sufficient manufacturing and packaging capacity and critical components. (passage_id: 8fb7a28970f8aa27, AVGO, 10-K, Item 1A: \"We primarily have an outsourced manufacturing business model that utilizes CMs, such as third-party wafer foundries.\")\n- Broadcom (AVGO) purchased more than three-quarters of its manufacturing materials from five materials suppliers in fiscal year 2026, some of which are single source suppliers. (passage_id: 2ff1a3e097aaa246, AVGO, 10-K, Item 1A: \"During fiscal year 2026, we purchased more than three-quarters of our manufacturing materials from five materials suppliers, some of which are single source suppliers.\")\n- Analog Devices (ADI) relies on third-party suppliers and service providers, including raw material and components suppliers, semiconductor wafer foundries, assembly and test contractors, and freight carriers. It currently sources more than half of its wafer requirements annually from third-party wafer foundries, including TSMC and others. (passage_id: ddcbad8453b18959, ADI, 10-K, Item 1A: \"We currently source more than half of our wafer requirements annually from third-party wafer foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others.\")\n- Broadcom (AVGO) uses third-party contract manufacturers for assembly and test operations including TSMC, ASE, Foxconn, Amkor, and Siliconware. Analog Devices (ADI) also uses third-party subcontractors for assembly and testing but does not explicitly name these suppliers beyond TSMC for foundry. (passage_id: 5749c5902bc424dc, AVGO, 10-K, Item 1; passage_id: c0a84255ddf60b5c, ADI, 10-K, Item 1)\n\nFrom these facts, the suppliers both Analog Devices and Broadcom buy from include Taiwan Semiconductor Manufacturing Company (TSMC) as a foundry supplier. Broadcom also names Advanced Semiconductor Engineering (ASE), Foxconn Technology Group, Amkor Technology, and Siliconware Precision Industries as assembly and test contract manufacturers, but Analog Devices does not explicitly name these suppliers in the filings. Therefore, the only clearly shared supplier named by both companies is TSMC."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\n1. Purpose: Identify suppliers named by both Analog Devices (ADI) and Broadcom (AVGO) based on the filings, excluding the companies themselves and joint ventures.\nQuery:\nWITH suppliers_adi AS (\n  SELECT 'Taiwan Semiconductor Manufacturing Company (TSMC)' AS supplier\n),\nsuppliers_avgo AS (\n  SELECT 'Taiwan Semiconductor Manufacturing Company (TSMC)' AS supplier\n  UNION ALL\n  SELECT 'Advanced Semiconductor Engineering (ASE)'\n  UNION ALL\n  SELECT 'Foxconn Technology Group'\n  UNION ALL\n  SELECT 'Amkor Technology, Inc.'\n  UNION ALL\n  SELECT 'Siliconware Precision Industries Co., Ltd.'\n),\nshared_suppliers AS (\n  SELECT supplier FROM suppliers_adi\n  INTERSECT\n  SELECT supplier FROM suppliers_avgo\n)\nSELECT supplier AS shared_suppliers FROM shared_suppliers\nWHERE supplier NOT IN ('Analog Devices', 'Broadcom')\nORDER BY supplier;\n\nResult: The only shared supplier named by both ADI and AVGO is \"Taiwan Semiconductor Manufacturing Company (TSMC)\".\n\nAnswer: The suppliers that both Analog Devices and Broadcom buy from, according to the filings, is exactly one: Taiwan Semiconductor Manufacturing Company (TSMC)."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review: \nThe Researcher's facts correctly identify Taiwan Semiconductor Manufacturing Company (TSMC) as a shared supplier for both Analog Devices (ADI) and Broadcom (AVGO), based on the filings. The Researcher also correctly notes that Broadcom names additional suppliers such as Advanced Semiconductor Engineering (ASE), Foxconn Technology Group, Amkor Technology, and Siliconware Precision Industries as assembly and test contract manufacturers, but Analog Devices does not explicitly name these suppliers in its filings. The Coder's computation correctly intersects the suppliers named by both companies and finds only TSMC as the shared supplier, excluding the companies themselves and joint ventures as required.\n\nThe searches confirm the key passages from the filings: \n- ADI sources more than half of its wafer requirements from third-party foundries including TSMC and uses third-party subcontractors for assembly and testing but does not name others explicitly.\n- AVGO outsources wafer manufacturing and assembly/test to third-party foundries and contract manufacturers including TSMC, ASE, Foxconn, Amkor, and Siliconware.\n\nNo joint ventures are mentioned as suppliers, so the constraint is respected.\n\nTherefore, the finding that the only shared supplier named by both Analog Devices and Broadcom in their latest 10-K filings is Taiwan Semiconductor Manufacturing Company (TSMC) is supported by the facts and computations.\n\nNo corrections are needed.\n\nBrief:\nFINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company (TSMC) | -"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "shared_suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company (TSMC) | -",
+   "companies": [
+    "TSMC"
+   ],
+   "count": null,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

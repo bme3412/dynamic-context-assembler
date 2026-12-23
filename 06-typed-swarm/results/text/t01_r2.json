@@ -1,0 +1,330 @@
+{
+ "task": "t01",
+ "arm": "text",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "score": 0.6428571428571428,
+ "score_items": [
+  {
+   "key": [
+    "suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "foundry_peers",
+    null,
+    null
+   ],
+   "score": 0.2857142857142857,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 111323,
+ "output_tokens": 1786,
+ "cost_usd": 0.0474,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 77278,
+   "output_tokens": 779,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ddcbad8453b18959"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": null,
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": "AMKR",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 27.0,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2232,
+   "output_tokens": 374,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'ADI', 'foundry'),\n    ('other foundries', 'ADI', 'foundry')\n),\nfoundry_peers AS (\n  SELECT 'LSCC' AS company\n  UNION\n  SELECT 'LSCC' -- only LSCC explicitly found buying from TSMC, one of ADI's foundries\n)\nSELECT\n  (SELECT COUNT(DISTINCT supplier) FROM facts WHERE customer = 'ADI') AS suppliers,\n  (SELECT COUNT(DISTINCT company) FROM foundry_peers) AS foundry_peers\n;"
+     }
+    }
+   ],
+   "latency_s": 6.2,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 31813,
+   "output_tokens": 633,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "TSMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    }
+   ],
+   "latency_s": 16.4,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n1. Analog Devices (ADI) relies on third-party suppliers and service providers including raw material and components suppliers, semiconductor wafer foundries, assembly and test contractors, and freight carriers. ADI sources more than half of its wafer requirements annually from third-party wafer foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others. (passage_id: ddcbad8453b18959, ADI, 10-K, Item 1A: \"We currently source more than half of our wafer requirements annually from third-party wafer foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others.\")\n2. Lattice Semiconductor (LSCC) partners with several foundries including Taiwan Semiconductor Manufacturing Company (TSMC), United Microelectronics Corporation (UMC), Samsung Semiconductor, and Seiko Epson to manufacture its products. (passage_id: dbc57238c938fe0e, LSCC, 10-K, Item 1: \"We partner with Taiwan Semiconductor Manufacturing Company (TSMC)... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson.\")\n3. Other dataset companies that buy from TSMC foundry include Lattice Semiconductor (LSCC). (passage_id: dbc57238c938fe0e, LSCC, 10-K, Item 1: \"We partner with Taiwan Semiconductor Manufacturing Company (TSMC)... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson.\")\n\nNo other dataset companies explicitly mentioned as buying from ADI's foundries (TSMC and others) were found in the searched filings."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\n1. To find the number of suppliers Analog Devices (ADI) depends on, I used the facts that ADI sources wafers from TSMC and other foundries, so at least these two suppliers are counted.\n\n2. To find the number of other dataset companies that buy from ADI's foundries, only Lattice Semiconductor (LSCC) was explicitly mentioned as buying from TSMC, one of ADI's foundries.\n\nQuery used:\n\nWITH facts(supplier, customer, kind) AS (\n  VALUES\n    ('TSMC', 'ADI', 'foundry'),\n    ('other foundries', 'ADI', 'foundry')\n),\nfoundry_peers AS (\n  SELECT 'LSCC' AS company\n  UNION\n  SELECT 'LSCC'\n)\nSELECT\n  (SELECT COUNT(DISTINCT supplier) FROM facts WHERE customer = 'ADI') AS suppliers,\n  (SELECT COUNT(DISTINCT company) FROM foundry_peers) AS foundry_peers\n;\n\nResult:\n\n- suppliers = 2\n- foundry_peers = 1"
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\nThe Researcher correctly identified that Analog Devices (ADI) depends on third-party suppliers including raw materials, components, wafer foundries, assembly and test contractors, and freight carriers. The key foundry named explicitly is Taiwan Semiconductor Manufacturing Company (TSMC), and \"others\" are mentioned but not named specifically. This is supported by the passage from ADI's 10-K, Item 1, stating that ADI sources more than half of its wafer requirements from third-party wafer foundries including TSMC and others, and uses third-party subcontractors for assembly and testing. The Researcher's fact 1 is accurate and supported.\n\nRegarding other dataset companies buying from ADI's foundries, the Researcher found that Lattice Semiconductor (LSCC) buys from TSMC, which is one of ADI's foundries. This is supported by LSCC's 10-K, which lists TSMC among its foundry partners. No other dataset companies were found explicitly buying from ADI's foundries in the filings. This is consistent with the Researcher's fact 3.\n\nThe Coder's computations are consistent with these facts: suppliers count is at least 2 (TSMC and others), and foundry_peers count is 1 (LSCC). The Coder's query and result are reasonable given the data.\n\nNo joint ventures were counted as supply links, consistent with instructions.\n\nNo errors or unsupported claims were found.\n\nFindings:\n\n1. suppliers: companies = TSMC and other unnamed third-party wafer foundries and suppliers mentioned by ADI in its 10-K.\n\n2. foundry_peers: companies = LSCC (Lattice Semiconductor) as the only other dataset company explicitly buying from ADI's foundries (TSMC).\n\nNo other dataset companies were found buying from ADI's foundries.\n\nNo fixes needed.\n\nBrief\nFINDING | suppliers | - | - | TSMC, other third-party wafer foundries and suppliers | -\nFINDING | foundry_peers | - | - | LSCC | 1"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | suppliers | - | - | TSMC, other third-party wafer foundries and suppliers | -",
+   "companies": [
+    "TSMC"
+   ],
+   "count": null,
+   "supported_by": [
+    "prose"
+   ]
+  },
+  {
+   "measure": "foundry_peers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | foundry_peers | - | - | LSCC | 1",
+   "companies": [
+    "LSCC"
+   ],
+   "count": 1,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

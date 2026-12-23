@@ -1,0 +1,244 @@
+{
+ "task": "t10",
+ "arm": "text",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "score": 1.0,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 80931,
+ "output_tokens": 1708,
+ "cost_usd": 0.0351,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 76911,
+   "output_tokens": 1039,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 33.8,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2531,
+   "output_tokens": 485,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer) AS (\n  VALUES\n    ('TSMC', 'ADI'),\n    ('TSMC', 'AMD'),\n    ('GLOBALFOUNDRIES', 'AMD'),\n    ('UMC', 'AMD'),\n    ('Samsung', 'AMD'),\n    ('SPIL', 'AMD'),\n    ('KYEC', 'AMD')\n),\ncompanies(id, in_dataset) AS (\n  VALUES\n    ('ADI', 1), ('AMD', 1), ('TSMC', 1), ('GLOBALFOUNDRIES', 1), ('UMC', 1), ('Samsung', 1), ('SPIL', 1), ('KYEC', 1)\n)\nSELECT supplier AS shared_supplier\nFROM facts\nWHERE customer IN ('ADI', 'AMD')\nGROUP BY supplier\nHAVING COUNT(DISTINCT customer) = 2\nAND supplier NOT IN ('ADI', 'AMD')\nORDER BY supplier;"
+     }
+    }
+   ],
+   "latency_s": 8.6,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 1489,
+   "output_tokens": 184,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.8,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- Analog Devices (ADI) sources more than half of its wafer requirements annually from third-party wafer fabrication foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others, and uses third-party subcontractors for assembly and testing of its products (passage_id: c0a84255ddf60b5c, ADI, 10-K): \"We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, such as Taiwan Semiconductor Manufacturing Company (TSMC) and others... We also make extensive use of third-party subcontractors for the assembly and testing of our products.\"\n- AMD utilizes Taiwan Semiconductor Manufacturing Company Limited (TSMC), GLOBALFOUNDRIES Inc. (GF), United Microelectronics Corporation (UMC), and Samsung Electronics Co., Ltd. for wafer production and IC manufacturing (passage_id: d41ced4edefe84b6, AMD, 10-K): \"We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF)... Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.\"\n- AMD uses assembly, test, mark and packaging (ATMP) partners or subcontractors in the Asia-Pacific region, including joint ventures with Tongfu Microelectronics Co., Ltd., Siliconware Precision Industries Ltd. (SPIL), and King Yuan Electronics Company (KYEC) (passage_id: 7320c1152efdf6f5, AMD, 10-K): \"Wafers for our products are either sorted by the foundry or delivered by the foundry to our assembly, test, mark and packaging (ATMP) partners or subcontractors located in the Asia-Pacific region... The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.\"\n- Analog Devices uses third-party subcontractors for assembly and testing but does not name specific companies in the passages found (passage_id: c0a84255ddf60b5c, ADI, 10-K).\n- AMD outsources board-level graphics product manufacturing to third-party manufacturers (passage_id: d41ced4edefe84b6, AMD, 10-K).\n\nFrom these facts, the suppliers named by both ADI and AMD include Taiwan Semiconductor Manufacturing Company (TSMC). AMD also names GLOBALFOUNDRIES, UMC, Samsung, SPIL, and KYEC, but ADI does not mention these. ADI mentions third-party subcontractors for assembly and testing but does not name them. Therefore, the only shared supplier explicitly named by both ADI and AMD is TSMC."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n- Purpose: Find suppliers that both Analog Devices (ADI) and AMD buy from, excluding ADI and AMD themselves.\n- Query:\n  WITH facts(supplier, customer) AS (\n    VALUES\n      ('TSMC', 'ADI'),\n      ('TSMC', 'AMD'),\n      ('GLOBALFOUNDRIES', 'AMD'),\n      ('UMC', 'AMD'),\n      ('Samsung', 'AMD'),\n      ('SPIL', 'AMD'),\n      ('KYEC', 'AMD')\n  ),\n  companies(id, in_dataset) AS (\n    VALUES\n      ('ADI', 1), ('AMD', 1), ('TSMC', 1), ('GLOBALFOUNDRIES', 1), ('UMC', 1), ('Samsung', 1), ('SPIL', 1), ('KYEC', 1)\n  )\n  SELECT supplier AS shared_supplier\n  FROM facts\n  WHERE customer IN ('ADI', 'AMD')\n  GROUP BY supplier\n  HAVING COUNT(DISTINCT customer) = 2\n  AND supplier NOT IN ('ADI', 'AMD')\n  ORDER BY supplier;\n- Result: Only 'TSMC' is a shared supplier of both ADI and AMD.\n\nAnswer:\nshared_suppliers = ['TSMC']"
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\nThe Researcher's facts are well supported by the filings cited. ADI explicitly names TSMC as a wafer foundry supplier and mentions third-party subcontractors for assembly and testing without naming them. AMD explicitly names TSMC, GLOBALFOUNDRIES, UMC, Samsung, SPIL, and KYEC as suppliers. The only supplier named by both ADI and AMD is TSMC. The Researcher correctly excludes joint ventures as supply links, consistent with the instructions.\n\nThe Coder's computation correctly models the suppliers named for each company and finds the intersection, excluding ADI and AMD themselves. The SQL-like query and result are consistent with the Researcher's facts and the instructions. The final answer that TSMC is the only shared supplier is correct.\n\nNo errors or unsupported claims were found.\n\nBrief:\nFINDING | shared_suppliers | - | - | TSMC | -"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "shared_suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | shared_suppliers | - | - | TSMC | -",
+   "companies": [
+    "TSMC"
+   ],
+   "count": null,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}

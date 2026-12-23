@@ -1,0 +1,175 @@
+{
+ "task": "t17",
+ "arm": "text",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "score": 1.0,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 29785,
+ "output_tokens": 1307,
+ "cost_usd": 0.014,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 12679,
+   "output_tokens": 393,
+   "calls": 6,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    }
+   ],
+   "latency_s": 8.9,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 1950,
+   "output_tokens": 599,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer) AS (\n  VALUES\n  ('TSMC', 'AVGO'),\n  ('ASE', 'AVGO'),\n  ('Foxconn', 'AVGO'),\n  ('Amkor', 'AVGO'),\n  ('Siliconware', 'AVGO'),\n  ('UMC', 'LSCC'),\n  ('USJC', 'LSCC'),\n  ('Samsung', 'LSCC'),\n  ('TSMC', 'LSCC'),\n  ('Epson', 'LSCC'),\n  ('ASE', 'LSCC'),\n  ('Amkor', 'LSCC')\n),\navgo_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'AVGO'\n),\nlscc_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'LSCC'\n),\nshared_suppliers AS (\n  SELECT supplier FROM avgo_suppliers\n  INTERSECT\n  SELECT supplier FROM lscc_suppliers\n)\nSELECT supplier AS shared_suppliers FROM shared_suppliers\nWHERE supplier NOT IN ('AVGO', 'LSCC')\nORDER BY supplier;"
+     }
+    }
+   ],
+   "latency_s": 11.5,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 15156,
+   "output_tokens": 315,
+   "calls": 6,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    }
+   ],
+   "latency_s": 8.1,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- Broadcom outsources a majority of its front-end wafer manufacturing operations to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (TSMC). It uses third-party contract manufacturers for assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc. (ASE), Foxconn Technology Group, Amkor Technology, Inc., and Siliconware Precision Industries Co., Ltd. (passage_id: 5749c5902bc424dc, AVGO, 10-K)\n- Lattice partners with foundries United Microelectronics Corporation (UMC) and its subsidiary United Semiconductor Japan Corporation (USJC), Samsung Semiconductor, Taiwan Semiconductor Manufacturing Company (TSMC), and Seiko Epson (Epson) for wafer manufacturing. (passage_id: dbc57238c938fe0e, LSCC, 10-K)\n- Lattice's assembly and test operations are performed by outsourced assembly and test suppliers with primary supplier Advanced Semiconductor Engineering, Inc. (ASE) and also Amkor Technology (Amkor). (passage_id: a618173300dbc122, LSCC, 10-K)\n\nShared suppliers of Broadcom (AVGO) and Lattice (LSCC) are TSMC, Advanced Semiconductor Engineering, Inc. (ASE), and Amkor Technology, Inc. (Amkor)."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n- Purpose: Find suppliers that both Broadcom (AVGO) and Lattice (LSCC) buy from, excluding AVGO and LSCC themselves.\n- Query:\n  ```sql\n  WITH facts(supplier, customer) AS (\n    VALUES\n    ('TSMC', 'AVGO'),\n    ('ASE', 'AVGO'),\n    ('Foxconn', 'AVGO'),\n    ('Amkor', 'AVGO'),\n    ('Siliconware', 'AVGO'),\n    ('UMC', 'LSCC'),\n    ('USJC', 'LSCC'),\n    ('Samsung', 'LSCC'),\n    ('TSMC', 'LSCC'),\n    ('Epson', 'LSCC'),\n    ('ASE', 'LSCC'),\n    ('Amkor', 'LSCC')\n  ),\n  avgo_suppliers AS (\n    SELECT supplier FROM facts WHERE customer = 'AVGO'\n  ),\n  lscc_suppliers AS (\n    SELECT supplier FROM facts WHERE customer = 'LSCC'\n  ),\n  shared_suppliers AS (\n    SELECT supplier FROM avgo_suppliers\n    INTERSECT\n    SELECT supplier FROM lscc_suppliers\n  )\n  SELECT supplier AS shared_suppliers FROM shared_suppliers\n  WHERE supplier NOT IN ('AVGO', 'LSCC')\n  ORDER BY supplier;\n  ```\n- Result: The shared suppliers of Broadcom and Lattice are ASE, Amkor, and TSMC.\n\nAnswer: The suppliers that both Broadcom and Lattice buy from are Taiwan Semiconductor Manufacturing Company (TSMC), Advanced Semiconductor Engineering, Inc. (ASE), and Amkor Technology, Inc. (Amkor)."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\nThe Researcher's facts are well supported by the filings. The passages from Broadcom's 10-K confirm that Broadcom outsources wafer manufacturing to TSMC and uses third-party contract manufacturers for assembly and test, including TSMC, ASE, Foxconn, Amkor, and Siliconware. Lattice's 10-K confirms wafer manufacturing partners UMC, USJC, Samsung, TSMC, and Epson, and assembly and test suppliers ASE and Amkor. The joint venture exclusion is respected as none of these suppliers are joint ventures with the companies. The Coder's SQL query correctly identifies the intersection of suppliers for AVGO and LSCC, excluding the companies themselves, resulting in TSMC, ASE, and Amkor as shared suppliers. The computations are accurate and consistent with the facts.\n\nNo corrections needed.\n\nBrief:\nFINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company, Advanced Semiconductor Engineering, Amkor Technology | -"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "shared_suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company, Advanced Semiconductor Engineering, Amkor Technology | -",
+   "companies": [
+    "TSMC",
+    "ASE",
+    "AMKR"
+   ],
+   "count": null,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}
