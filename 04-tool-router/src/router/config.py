@@ -18,3 +18,6 @@ REFERENCE = ROOT / "reference"
 RESULTS = ROOT / "results"
 VOCAB_FILE = ROOT / "src" / "router" / "vocab.json"   # committed; data/ is git-ignored for caches
 SETS = {"dev": "supply_questions.jsonl", "heldout": "supply_questions_heldout.jsonl"}
+MODEL = os.environ.get("OPENAI_MODEL", "gpt-4.1-mini")
+# gpt-4.1-mini list prices, USD per million tokens (input, cached input, output), for the cost column.
+PRICE = {"gpt-4.1-mini": (0.40, 0.10, 1.60)}

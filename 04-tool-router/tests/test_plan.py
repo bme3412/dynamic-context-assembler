@@ -15,10 +15,12 @@ def test_round_trip_through_json():
 
 @pytest.mark.parametrize("bad", [
     {"start": "Taiwan Semiconductor", "steps": []},                                          # not an id
-    {"start": "NVDA", "steps": [{"op": "hop", "rel": "suppliers", "kind": "wafers", "only_dataset": False}]},
-    {"start": "NVDA", "steps": [{"op": "hop", "rel": "vendors", "kind": None, "only_dataset": False}]},
-    {"start": "NVDA", "steps": [{"op": "filter", "has_subsidiary_in": "Atlantis", "uses_supplier": None}]},
-    {"start": "NVDA", "steps": [{"op": "hop", "rel": "suppliers", "kind": None}]},           # field missing
+    {"start": "NVDA", "steps": [{"op": "suppliers", "kind": "wafers", "only_dataset": False}]},
+    {"start": "NVDA", "steps": [{"op": "vendors"}]},
+    {"start": "NVDA", "steps": [{"op": "has_subsidiary_in", "jurisdiction": "Atlantis"}]},
+    {"start": "NVDA", "steps": [{"op": "suppliers", "kind": None}]},                         # field missing
+    {"start": "NVDA", "steps": [{"op": "competitors", "kind": "foundry"}]},                  # no kind here
+    {"start": "NVDA", "steps": [{"op": "uses_supplier", "supplier": None}]},                 # empty filter
     {"start": "NVDA", "steps": [], "note": "extra"},                                         # extra field
 ])
 def test_values_outside_the_vocabulary_are_rejected(bad):
@@ -26,13 +28,22 @@ def test_values_outside_the_vocabulary_are_rejected(bad):
         Plan.model_validate(bad)
 
 
-def test_structural_rules():
-    with pytest.raises(ValidationError):
+def test_helpers_refuse_what_the_schema_cannot_hold():
+    with pytest.raises(ValueError):
         hop("competitors", kind="foundry")
-    with pytest.raises(ValidationError):
-        where()                                       # neither condition
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValueError):
+        where()
+    with pytest.raises(ValueError):
         where(has_subsidiary_in="China", uses_supplier="TSMC")
+
+
+def test_strict_schema_has_no_python_only_rules():
+    """Every rule is in the schema: strict decoding can then only produce valid plans."""
+    import json
+
+    from router.route import strict_schema
+    s = json.dumps(strict_schema())
+    assert "oneOf" not in s and "const" not in s and "discriminator" not in s
 
 
 def test_vocabulary():

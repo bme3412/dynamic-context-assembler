@@ -3,7 +3,7 @@
 Answer project 03's supply-chain and geography questions with a **typed query plan** instead of free SQL, then
 measure what each level of output enforcement buys. The full plan is in [PLAN.md](PLAN.md).
 
-**Status:** phases 0 and 1 done (scaffold; plan language and executor). No model is called yet.
+**Status:** phases 0–2 done: plan language and executor, then levels 1–3 of the ladder on the 31 dev questions (one run each). The held-out questions are untouched.
 
 ## What exists
 
@@ -22,6 +22,40 @@ measure what each level of output enforcement buys. The full plan is in [PLAN.md
 Every gold plan, run on the graph, returns exactly the answers of 03's "perfect query" (exact traversal, no
 model): **53 of 53 identical** (31 dev, 22 held out). See `results/gold_plans.md`. So the plan language can express
 every question type, and the executor computes what 03 computes.
+
+## Phase 2: levels 1–3 on dev (one run each)
+
+Same prompt (`src/router/prompt.py`), `gpt-4.1-mini` at temperature 0; only the enforcement changes
+(`src/router/route.py`). Full table: `results/ladder_dev.md`; every reply and grade: `results/ladder/`.
+
+| Level | Enforcement | Schema-valid | Call correct | Answer F1 | Input tokens / q | Cost / 100 q |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | format described in the prompt | 97% | 61% | 0.62 | 1,859 | $0.037 |
+| 2 | JSON mode | 97% | 55% | 0.54 | 1,859 | $0.033 |
+| 3 | strict structured outputs | **100%** | **84%** | **0.85** | 3,090 | $0.050 |
+
+For reference, 03's free SQL (level 0) averaged 0.82 on these dev questions over three runs; it is regraded with the
+same grader in phase 3.
+
+- **JSON mode buys nothing here.** Every level-1 reply already parsed. Both invalid plans at levels 1–2 are the
+  same error: `"GF"`, an alias, where the id is `GlobalFoundries`. Strict mode makes that impossible.
+- **Strict mode costs 1,231 more input tokens per question** (+66%): the API adds the schema, enums included, to
+  the prompt.
+- **What survives strict mode is valid and wrong.** 4 of the 5 wrong calls write a question's list ("suppliers,
+  foundries, memory makers…", "customers or distributors") as a chain of hops, one per kind, although the prompt
+  says a list means one step with kind null. The fifth reads a direction backwards ("companies that name one of
+  NVIDIA's foundries as a customer"). Levels 1–2 make the same two mistakes more often.
+- **One run each:** differences of a few questions between levels 1 and 2 are within noise. Repeats come with
+  phase 3.
+
+### Schema v1 → v2: rules the decoder can't see
+
+The first schema had a generic `hop` and a two-field `filter`, with "set exactly one condition" and "no kind on
+competitors" checked by Pydantic validators. Strict mode enforces the JSON Schema only, so it let through 2 of 31
+plans that broke those rules (`results/ladder/v1/`). Schema v2 gives each step its own type
+(`suppliers`, `customers`, `competitors`, `has_subsidiary_in`, `uses_supplier`, `intersect`), so every rule is in the
+schema and an invalid plan can't be decoded. In the same change the prompt gained the line 03's SQL prompt already
+had: a question about suppliers in general, or listing several kinds, means every kind.
 
 ## Found on the way
 
