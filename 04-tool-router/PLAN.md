@@ -4,7 +4,7 @@
 - **The angle:** constrained decoding guarantees the output *parses*. It doesn't guarantee it's *right*. The headline this project is built to produce is of the form **"100% valid, N% correct"**, plus where the remaining errors come from.
 - **The task:** answer project 03's supply-chain and geography questions with **typed tool calls** instead of free SQL. Every argument is a closed type (a ticker enum, resolved company ids, supply kinds, jurisdictions), so a misspelled company or an invented filter can't be expressed.
 - **Question this project answers:** how much does each level of output enforcement buy (parse rate, valid calls, right calls, right answers), what does it cost, and what errors survive the strictest level?
-- **Status (2026-12-23):** phases 0–2 done. Gold plans reproduce 03's perfect query 53/53; levels 1–3 run once on dev (strict: 100% valid, 84% calls correct). Phase 3 (grading level 0, error labels, repeats) is next. §4's plan is now schema v2: one step type per operation (see README).
+- **Status (2026-12-23):** phases 0–3 done. Gold plans reproduce 03's perfect query 53/53. Dev, three runs each: free SQL 0.82 F1, strict plans 0.80 (2-hop 0.87 against 0.82), zero wrong-entity calls; 16 of strict's 19 wrong calls write a listed set of kinds as a chain. Phase 4 (semantic validators and retry) is next. §4's plan is now schema v2: one step type per operation (see README).
 - **Estimated build time:** about 2 weeks, 20–25 hours, for phases 0–6. The local-model level (phase 7), the film and the front end come after.
 
 ## 1. Why build on project 03

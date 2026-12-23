@@ -13,6 +13,8 @@ Copied on 2026-12-23 from `03-graphrag-pipeline` at commit `8e0430e`. Don't edit
 | `gold/companies.csv` | `gold/companies.csv` | The 26 companies in the dataset (ticker, CIK, EDGAR name) | `b85cada608d2` |
 | `reference/supply_ceiling.jsonl` | `results/supply_ceiling.jsonl` | 03's "perfect query" answers on dev: exact traversal, no model | `0df8aaa3b242` |
 | `reference/supply_ceiling_heldout.jsonl` | `results/supply_ceiling_heldout.jsonl` | The same on held-out | `5c88946210db` |
+| `reference/level0/sql_supply_v3{,_r2,_r3}.jsonl` | `results/` (same names) | Level 0: 03's three stored text-to-SQL runs on dev | `926f51660de2`, `5c2a93977f75`, `d2c665cdd135` |
+| `reference/level0/sql_heldout_after{,_r2,_r3}.jsonl` | `results/` (same names) | Level 0 on held-out; graded only in phase 6 | `f19713a2f81d`, `ee4867464373`, `d368587ff564` |
 
 Copied code, adapted rather than imported:
 

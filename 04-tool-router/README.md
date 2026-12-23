@@ -3,7 +3,7 @@
 Answer project 03's supply-chain and geography questions with a **typed query plan** instead of free SQL, then
 measure what each level of output enforcement buys. The full plan is in [PLAN.md](PLAN.md).
 
-**Status:** phases 0–2 done: plan language and executor, then levels 1–3 of the ladder on the 31 dev questions (one run each). The held-out questions are untouched.
+**Status:** phases 0–3 done: plan language and executor; levels 0–3 on the 31 dev questions, three runs each, graded by one grader with every wrong call labelled. The held-out questions are untouched.
 
 ## What exists
 
@@ -23,7 +23,48 @@ Every gold plan, run on the graph, returns exactly the answers of 03's "perfect 
 model): **53 of 53 identical** (31 dev, 22 held out). See `results/gold_plans.md`. So the plan language can express
 every question type, and the executor computes what 03 computes.
 
-## Phase 2: levels 1–3 on dev (one run each)
+## Phase 3: levels 0–3 on dev, three runs each
+
+Level 0 is project 03's free text-to-SQL, its three stored dev runs regraded here (`scripts/import_level0.py`). Its
+answers are names, mapped to ids by the same rule the graph loader uses, so every level is graded by id with one
+grader. The id grader agrees with 03's on every row but one: on s002 SQL returned UMC under two spellings, which 03
+counts as a wrong extra answer and the id grader as one company (0.923 against 0.857; the dev mean moves 0.002).
+Full table: `results/ladder_dev.md`.
+
+| Level | Enforcement | Schema-valid | Call correct | Answer F1 | 1-hop F1 | 2-hop F1 | Cost / 100 q |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0 | free SQL (03) | (query ran) 100% | 71% (68–77%) | 0.82 (0.79–0.87) | 0.82 | 0.82 | $0.079 |
+| 1 | format in the prompt | 97% | 58% (55–61%) | 0.58 (0.54–0.62) | 0.47 | 0.84 | $0.035 |
+| 2 | JSON mode | 97% | 56% (55–58%) | 0.55 (0.54–0.57) | 0.44 | 0.83 | $0.033 |
+| 3 | strict structured outputs | **100%** | **80%** (74–84%) | 0.80 (0.73–0.85) | 0.77 | **0.87** | $0.046 |
+
+Why the calls went wrong, summed over the three runs (`src/router/taxonomy.py`, rules, tested on real cases):
+
+| Label | L1 | L2 | L3 |
+|---|---:|---:|---:|
+| invalid | 3 | 3 | 0 |
+| list_as_chain | 26 | 28 | **16** |
+| wrong_shape | 9 | 8 | 3 |
+| wrong_direction, wrong_argument, extra_step | 1 | 2 | 0 |
+| wrong_entity | 0 | 0 | **0** |
+| graph_gap (right call, the graph is short) | 6 | 6 | 6 |
+
+What it shows:
+- **Strict structured outputs are the only enforcement that matters here.** JSON mode is no better than asking.
+- **No call named the wrong company at any level.** The closed vocabulary removed the error class that broke 03's
+  SQL (a "TSMC" that matched nothing). What is left is valid and wrong.
+- **One error is most of what's left:** 16 of L3's 19 wrong calls write a question's list of kinds ("suppliers,
+  foundries, memory makers…") as a chain of hops, despite a prompt line saying not to. All are 1-hop questions,
+  which is why plans trail SQL on 1-hop (0.77 against 0.82). SQL makes the same misreading (`kind IN ('foundry',
+  'memory', …)`), but SQL can express a union, so its version of the mistake loses a few answers, not all of them.
+- **On 2-hop questions typed plans beat free SQL** (0.87 against 0.82; 30 of 33 multi-step calls right against 27):
+  composition is where the typed steps help.
+- **Strict plans cost less than SQL per question** ($0.046 against $0.079 per 100), even with 66% more input
+  tokens: a plan is 37 output tokens, a query 112, and SQL sometimes retries.
+- **Temperature 0 is not deterministic:** level 3's call accuracy ranged 74–84% over three identical runs.
+- **The two graph gaps are 03's:** s027 and s031 are the two dev questions where 03's perfect query scores below 1.
+
+## Phase 2: levels 1–3 on dev (first run)
 
 Same prompt (`src/router/prompt.py`), `gpt-4.1-mini` at temperature 0; only the enforcement changes
 (`src/router/route.py`). Full table: `results/ladder_dev.md`; every reply and grade: `results/ladder/`.

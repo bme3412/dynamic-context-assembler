@@ -24,7 +24,7 @@ from .config import MODEL
 from .plan import Plan
 from .prompt import messages
 
-LEVELS = {1: "prompt", 2: "json_mode", 3: "strict"}
+LEVELS = {0: "free SQL (03)", 1: "prompt", 2: "json_mode", 3: "strict"}
 FENCE = re.compile(r"^\s*```(?:json)?\s*(.*?)\s*```\s*$", re.DOTALL)
 
 
