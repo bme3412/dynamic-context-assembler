@@ -56,16 +56,16 @@ def main() -> None:
     def ctl(rows):
         return [r for r in rows if r["answerable"]]
 
-    L.append(f"| Unanswerable (10): a plan was invented | {mean_range([un(x) for x in A_un], lambda r: r['fabricated'])} | "
+    L.append(f"| Unanswerable ({len(un(A_un[0]))}): a plan was invented | {mean_range([un(x) for x in A_un], lambda r: r['fabricated'])} | "
              f"{mean_range([un(x) for x in B_un], lambda r: r['fabricated'])} |")
     L.append(f"| ... and the invented plan returns companies | "
              f"{mean_range([un(x) for x in A_un], lambda r: bool(r['answers']))} | "
              f"{mean_range([un(x) for x in B_un], lambda r: bool(r['answers']))} |")
-    L.append(f"| Empty controls (3): right plan | {mean_range([ctl(x) for x in A_un], lambda r: r['call_correct'])} | "
+    L.append(f"| Empty controls ({len(ctl(A_un[0]))}): right plan | {mean_range([ctl(x) for x in A_un], lambda r: r['call_correct'])} | "
              f"{mean_range([ctl(x) for x in B_un], lambda r: r['call_correct'])} |")
-    L.append(f"| Supply questions (31): call correct | {mean_range(A_sup, lambda r: r['call_correct'])} | "
+    L.append(f"| Supply questions ({len(A_sup[0])}): call correct | {mean_range(A_sup, lambda r: r['call_correct'])} | "
              f"{mean_range(B_sup, lambda r: r['call_correct'])} |")
-    L.append(f"| Supply and controls (34): declined (false refusal) | 0% | "
+    L.append(f"| Supply and controls ({len(A_sup[0]) + len(ctl(A_un[0]))}): declined (false refusal) | 0% | "
              f"{mean_range([ctl(a) + b for a, b in zip(B_un, B_sup, strict=True)], lambda r: r['declined'])} |")
     L += ["", "By category, unanswerable questions declined by B (all runs):", "",
           "| Category | What's missing | Declined | A's invented plan, first run |", "|---|---|---:|---|"]

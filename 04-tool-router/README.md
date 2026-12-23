@@ -3,7 +3,45 @@
 Answer project 03's supply-chain and geography questions with a **typed query plan** instead of free SQL, then
 measure what each level of output enforcement buys. The full plan is in [PLAN.md](PLAN.md).
 
-**Status:** phases 0–5 done: plan language and executor; levels 0–4 on the 31 dev questions, three runs each, graded by one grader with every wrong call labelled; the two experiments on dev. The held-out questions are untouched.
+**Status:** phases 0–6 done. Everything below was developed on 31 dev questions; the 22 held-out questions were
+run once, three times per level, with the code frozen at `f2fb228` (`results/heldout_frozen_at.txt`). The local
+grammar-constrained level (phase 7) is not built.
+
+## Result (held-out, 22 questions, three runs per level)
+
+| Level | Enforcement | Schema-valid | Call correct | Answer F1 | 1-hop / 2-hop F1 | Cost / 100 q |
+|---|---|---:|---:|---:|---:|---:|
+| 0 | free SQL (03) | (query ran) 100% | 71% (68–77%) | 0.68 (0.65–0.74) | 0.64 / 0.75 | $0.079 |
+| 1 | format described in the prompt | 100% | 73% | 0.67 | 0.57 / 0.83 | $0.031 |
+| 2 | JSON mode | 98% | 70% (68–73%) | 0.64 (0.62–0.67) | 0.52 / 0.83 | $0.034 |
+| 3 | strict structured outputs | 100% | 83% (82–86%) | 0.77 (0.76–0.80) | 0.74 / 0.83 | $0.044 |
+| 4 | strict + semantic checks + retry | 100% | **95%** | **0.89** | 0.93 / 0.83 | $0.057 |
+
+Full tables: `results/ladder_heldout.md`, `results/experiments_heldout.md`.
+
+- **The typed router with checks beats free SQL on questions it was never tuned on: 0.89 against 0.68 F1**, at
+  about three quarters of the cost per question. It meets the study guide's gate on held-out (95.5% of calls
+  right, 63 of 66) though it missed it on dev by one call (94.6%).
+- **Strict decoding buys validity; the checks buy correctness.** Strict mode alone: 100% valid, 83% right. The
+  checks and one retry fixed every list-as-chain error on held-out too (8 at level 3, 0 at level 4), so they were
+  not fitted to dev's wording.
+- **JSON mode buys nothing** over describing the format in the prompt, on dev or held-out.
+- **No call named a wrong company at any level** on either split.
+- **Answer F1 trails call accuracy (0.89 against 95%) because of the graph:** h002 (Microchip's suppliers) and
+  h019 are where 03's perfect query itself falls short. On h002 the soft empty-step check worked as designed: in
+  every run the model fixed its list error, was told the plan finds nothing, and confirmed the right plan.
+- **One question type is never fixed:** "companies that name one of X's foundries as a customer" (h017, like dev's
+  s026) is wrong in every run at every plan level. The model limits the foundries to dataset companies (TSMC isn't
+  one), the empty-step message comes back, and it rearranges directions instead.
+- **Experiments on held-out agree with dev.** A required plan is invented for 100% of unanswerable questions (70%
+  of those invented plans return companies; "audited by KPMG" → "has a subsidiary in Delaware", 22 companies). A
+  `not_in_graph` option declines every missing-*fact* question but still substitutes the nearest *name*, more often
+  than on dev (60% invented): STMicroelectronics → STATS ChipPAC, Tower → USJC, Peru → Argentina, Nigeria →
+  Northern Ireland, photomasks → `equipment`, "publicly listed in Taiwan" → "has a subsidiary in Taiwan". No false
+  refusals on either split. Reasoning before the plan is worse (74% against 83%); free text first is level (82%)
+  at 2.4× the cost and again lost calls to OpenAI's prompt filter (8 of 66).
+
+The rest of this README is the dev-set record, phase by phase.
 
 ## What exists
 
