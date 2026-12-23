@@ -34,7 +34,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     for level in args.levels:
         def one(q, level=level):
-            r = ask(q["question"], level, client)
+            r = ask(q["question"], level, client, graph=g)
             return {"id": q["id"], "type": q["type"], "hops": q["hops"], "question": q["question"],
                     "model": MODEL, **r, **grade(q, r, g)}
         with ThreadPoolExecutor(8) as ex:

@@ -1,4 +1,4 @@
-"""Levels 1-3 of the enforcement ladder: the same prompt and model, three ways of holding the output to the plan.
+"""Levels 1-4 of the enforcement ladder: the same prompt and model, three ways of holding the output to the plan.
 
 1  prompt:    the format is described in the prompt; the reply is parsed afterwards (a ```json fence is stripped
               and recorded).
@@ -7,7 +7,9 @@
               included (OpenAI constrains the sampling server-side).
 
 Each call returns what happened at every stage: the raw text, whether it parsed, whether it validated, and the
-plan. Nothing is retried here (level 4 adds that).
+plan.
+4  checked:   level 3, then the semantic checks in validators.py; problems go back to the model (at most two
+              retries). Tokens and latency are summed over attempts; every attempt is kept.
 """
 
 from __future__ import annotations
@@ -24,7 +26,7 @@ from .config import MODEL
 from .plan import Plan
 from .prompt import messages
 
-LEVELS = {0: "free SQL (03)", 1: "prompt", 2: "json_mode", 3: "strict"}
+LEVELS = {0: "free SQL (03)", 1: "prompt", 2: "json_mode", 3: "strict", 4: "strict + checks + retry"}
 FENCE = re.compile(r"^\s*```(?:json)?\s*(.*?)\s*```\s*$", re.DOTALL)
 
 
@@ -72,11 +74,10 @@ def parse(text: str) -> tuple[dict | None, bool, str | None]:
     return obj, fenced, None
 
 
-def ask(question: str, level: int, client: OpenAI | None = None, model: str = MODEL) -> dict:
-    client = client or OpenAI()
-    kw = {"response_format": rf} if (rf := response_format(level)) else {}
+def _attempt(client: OpenAI, model: str, msgs: list[dict], level: int) -> dict:
+    kw = {"response_format": rf} if (rf := response_format(min(level, 3))) else {}
     t0 = time.perf_counter()
-    resp = client.chat.completions.create(model=model, temperature=0, messages=messages(question),
+    resp = client.chat.completions.create(model=model, temperature=0, messages=msgs,
                                           max_completion_tokens=1000, **kw)
     msg, u = resp.choices[0].message, resp.usage
     out = {"level": level, "raw": msg.content, "refusal": getattr(msg, "refusal", None),
@@ -93,4 +94,39 @@ def ask(question: str, level: int, client: OpenAI | None = None, model: str = MO
         out["valid"] = True
     except ValidationError as e:
         out["error"] = "schema: " + "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:3])
+    return out
+
+
+def ask(question: str, level: int, client: OpenAI | None = None, model: str = MODEL, graph=None,
+        max_retries: int = 2) -> dict:
+    """Levels 1-3: one call. Level 4: strict, then the semantic checks; a hard issue, or a soft one the model has
+    not yet confirmed, goes back to the model with the checks' messages, at most max_retries times."""
+    client = client or OpenAI()
+    if level < 4:
+        return _attempt(client, model, messages(question), level)
+    from .validators import check
+    msgs, attempts, prev = messages(question), [], None
+    for k in range(max_retries + 1):
+        a = _attempt(client, model, msgs, level)
+        issues = check(Plan.model_validate(a["plan"]), graph) if a["valid"] else []
+        hard = [i for i in issues if i.hard]
+        confirmed = bool(issues) and not hard and prev is not None and a["plan"] == prev
+        attempts.append({**{x: a[x] for x in ("raw", "valid", "plan", "error", "input_tokens", "output_tokens",
+                                                  "cached_tokens", "latency_s")},
+                         "issues": [i.__dict__ for i in issues], "confirmed": confirmed})
+        if a["valid"] and (not issues or confirmed):
+            break
+        if k == max_retries:
+            break
+        problems = [i.message for i in issues] if a["valid"] else [a["error"] or "the reply was not a valid plan"]
+        msgs = msgs + [{"role": "assistant", "content": a["raw"] or ""},
+                       {"role": "user", "content": "The plan was checked and has a problem:\n"
+                        + "\n".join(f"- {m}" for m in problems) + "\nReturn the corrected plan."}]
+        prev = a["plan"]
+    out = dict(a)
+    for x in ("input_tokens", "output_tokens", "cached_tokens", "latency_s"):
+        out[x] = round(sum(t[x] for t in attempts), 2) if x == "latency_s" else sum(t[x] for t in attempts)
+    out["attempts"] = attempts
+    out["retries"] = len(attempts) - 1
+    out["first_plan"] = attempts[0]["plan"]
     return out

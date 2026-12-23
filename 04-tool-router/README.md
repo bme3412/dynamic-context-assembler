@@ -3,7 +3,7 @@
 Answer project 03's supply-chain and geography questions with a **typed query plan** instead of free SQL, then
 measure what each level of output enforcement buys. The full plan is in [PLAN.md](PLAN.md).
 
-**Status:** phases 0–3 done: plan language and executor; levels 0–3 on the 31 dev questions, three runs each, graded by one grader with every wrong call labelled. The held-out questions are untouched.
+**Status:** phases 0–4 done: plan language and executor; levels 0–4 on the 31 dev questions, three runs each, graded by one grader with every wrong call labelled. The held-out questions are untouched.
 
 ## What exists
 
@@ -22,6 +22,42 @@ measure what each level of output enforcement buys. The full plan is in [PLAN.md
 Every gold plan, run on the graph, returns exactly the answers of 03's "perfect query" (exact traversal, no
 model): **53 of 53 identical** (31 dev, 22 held out). See `results/gold_plans.md`. So the plan language can express
 every question type, and the executor computes what 03 computes.
+
+## Phase 4: semantic checks and retry (level 4)
+
+Level 4 is level 3 plus checks on meaning that a JSON Schema can't hold (`src/router/validators.py`). A problem
+goes back to the model as a message saying what is wrong and how to fix it, at most twice.
+
+- **Hard checks** (always retried): `chained_kind`, a supplier or customer step with a kind straight after a step in
+  the same direction (the list-as-chain error); `narrowing_intersect`, intersecting with the same steps plus a
+  kind; `redundant_intersect`, intersecting with the steps already taken.
+- **Soft check** (retried once; the model may confirm its plan): `empty_step`, a step that leaves no companies,
+  with a hint about direction. It is soft because the graph has gaps: it holds no supplier of Microchip, so the
+  right plan for one held-out question is empty after its first step. (Found by running the gold plans on the
+  graph, no model output involved.)
+
+Before any API call the checks were tested two ways: no hard check fires on any of the 53 gold plans, and replayed
+on the three level-3 runs they flagged all 19 wrong calls (16 hard, 3 soft) and none of the 74 right ones.
+
+| | Free SQL (L0) | Strict (L3) | Strict + checks + retry (L4) |
+|---|---:|---:|---:|
+| Call correct | 71% | 80% | **94.6%** (94–97%) |
+| Answer F1 | 0.82 | 0.80 | **0.95** (0.94–0.96) |
+| 1-hop F1 / 2-hop F1 | 0.82 / 0.82 | 0.77 / 0.87 | 1.00 / 0.82 |
+| Input tokens / q | 1,530 | 3,090 | 3,890 |
+| Cost / 100 q | $0.079 | $0.046 | $0.053 |
+
+What the retries did, over 93 calls (three runs):
+- **16 first plans were wrong and one retry fixed every one.** All 16 were list-as-chain.
+- **No right first plan was changed.** 74 calls had no issue and weren't retried.
+- **5 calls stay wrong.** s026 ("companies that name one of NVIDIA's foundries as a customer"), all three runs:
+  the empty-step message comes back twice, the model rearranges directions and never lands on the right plan.
+  s024, two runs: `only_dataset` set on a shared-suppliers question; the plan is valid, non-empty and plausible, so
+  no check can see it (L3 got s024 right in all three runs: this is run-to-run variance, and it is why 2-hop F1 dips).
+- **The soft check never ended in a confirmation:** the model always changed the plan.
+
+**The study guide's gate (≥95% call correct on 30+ cases) is missed by one call:** 88 of 93 is 94.6%. Parse
+failures are 0% before and after retry; schema-invalid plans are 0% from level 3 up.
 
 ## Phase 3: levels 0–3 on dev, three runs each
 
