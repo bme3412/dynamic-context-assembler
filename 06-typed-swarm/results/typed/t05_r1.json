@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 1,
  "model": "gpt-4.1-mini",
- "score": 0.5,
+ "score": 0.4666666666666667,
  "score_items": [
   {
    "key": [
@@ -11,7 +11,7 @@
     null,
     null
    ],
-   "score": 1.0,
+   "score": 0.9333333333333333,
    "found": true
   },
   {
@@ -25,26 +25,47 @@
   }
  ],
  "error": null,
- "input_tokens": 239003,
- "output_tokens": 2822,
- "cost_usd": 0.1001,
+ "input_tokens": 303911,
+ "output_tokens": 5464,
+ "cost_usd": 0.1303,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 218862,
-   "output_tokens": 1190,
+   "input_tokens": 161975,
+   "output_tokens": 2276,
    "calls": 17,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "query": "suppliers",
       "company": "LSCC",
       "form": "10-K",
       "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
      }
     },
     {
@@ -77,8 +98,17 @@
     {
      "tool": "search",
      "args": {
-      "query": "Samsung Semiconductor",
+      "query": "Samsung",
       "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry customers",
+      "company": "UMC",
       "form": "10-K",
       "item": "1"
      }
@@ -142,55 +172,25 @@
      "args": {
       "query": "foundry customers",
       "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
-      "company": "QCOM",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers",
-      "company": "UMC",
       "form": "10-K",
       "item": "1"
      }
     }
    ],
-   "latency_s": 45.3,
+   "latency_s": 106.3,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 7,
+   "items_kept": 6,
+   "items_pending": 1,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c3",
+     "target": "c1",
      "agent": "researcher",
-     "message": "c3's quote is not in passage b3716c195d22f5a5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c1's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -199,57 +199,304 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 7180,
-   "output_tokens": 747,
-   "calls": 2,
+   "input_tokens": 95948,
+   "output_tokens": 1465,
+   "calls": 17,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
     {
      "tool": "read",
      "args": {
-      "passage_id": "b3716c195d22f5a5"
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry partners",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry partners",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "UMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "USJC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Samsung Semiconductor",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
      }
     }
    ],
-   "latency_s": 11.0,
+   "latency_s": 37.8,
    "trailing_text": false,
-   "issues": []
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 7,
+   "items_kept": 8,
+   "items_pending": 5,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c10",
+     "agent": "researcher",
+     "message": "c10's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c11",
+     "agent": "researcher",
+     "message": "c11's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c12",
+     "agent": "researcher",
+     "message": "c12's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c13",
+     "agent": "researcher",
+     "message": "c13's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 8250,
+   "output_tokens": 722,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 13.1,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 5,
+   "items_kept": 8,
+   "items_pending": 5,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c15",
+     "agent": "researcher",
+     "message": "c15's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c16",
+     "agent": "researcher",
+     "message": "c16's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c17",
+     "agent": "researcher",
+     "message": "c17's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c18",
+     "agent": "researcher",
+     "message": "c18's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c19",
+     "agent": "researcher",
+     "message": "c19's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
   },
   {
    "role": "coder",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 9947,
-   "output_tokens": 720,
-   "calls": 5,
+   "input_tokens": 26476,
+   "output_tokens": 798,
+   "calls": 7,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- (1) Suppliers of LSCC (Lattice) from claims\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC' AND subject IS NOT NULL\n\nUNION\n\n-- (2) Other dataset companies that buy from LSCC's foundries\nSELECT c.id AS company, NULL AS jurisdiction, NULL AS n\nFROM companies c\nJOIN claims cl ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN (\n    SELECT subject FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND kind = 'foundry'\n  )\n  AND c.in_dataset = 1\n  AND c.id != 'LSCC'\nGROUP BY c.id\nORDER BY company\nLIMIT 50;"
+      "query": "-- Step 1: Identify all suppliers of LSCC (Lattice) from claims\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE object = 'LSCC'\n  AND relation = 'supplier_of'\n  AND subject NOT LIKE '%joint venture%'\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- (1) Suppliers of LSCC (Lattice) from claims\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC' AND subject IS NOT NULL\nORDER BY company\nLIMIT 50;"
+      "query": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE object = 'LSCC'\n  AND relation = 'supplier_of'\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC' AND subject IS NOT NULL\nORDER BY company;"
+      "query": "-- Step 2: Find all foundries that supply LSCC\nSELECT DISTINCT subject AS foundry\nFROM claims\nWHERE object = 'LSCC'\n  AND relation = 'supplier_of'\n  AND kind = 'foundry'\nORDER BY foundry;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT c.id AS company, NULL AS jurisdiction, NULL AS n\nFROM companies c\nJOIN claims cl ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN (\n    SELECT subject FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND kind = 'foundry'\n  )\n  AND c.in_dataset = 1\n  AND c.id != 'LSCC'\nORDER BY company;"
+      "query": "SELECT DISTINCT subject AS foundry\nFROM claims\nWHERE object = 'LSCC'\n  AND relation = 'supplier_of'\n  AND kind = 'foundry'\nORDER BY foundry;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Step 3: Find dataset companies that buy from any of LSCC's foundries\nSELECT DISTINCT c.id AS company\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN ('Samsung Electronics', 'Seiko Epson', 'TSMC', 'UMC', 'USJC')\n  AND c.in_dataset = 1\n  AND cl.object != 'LSCC'\nORDER BY c.id;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT cl.object AS company\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN ('Samsung Electronics', 'Seiko Epson', 'TSMC', 'UMC', 'USJC')\n  AND c.in_dataset = 1\n  AND cl.object != 'LSCC'\nORDER BY cl.object;"
      }
     }
    ],
-   "latency_s": 13.1,
+   "latency_s": 20.8,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 3,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -257,12 +504,28 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3014,
-   "output_tokens": 165,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 2.9,
+   "input_tokens": 11262,
+   "output_tokens": 203,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 4.8,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -292,18 +555,73 @@
     "round": 1,
     "claims": [
      {
-      "id": "c1",
+      "id": "c2",
       "relation": "supplier_of",
-      "subject": "ASE",
+      "subject": "AMKR",
       "object": "LSCC",
       "kind": "assembly_test",
       "subsidiary": null,
       "passage_id": "a618173300dbc122",
-      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). We perform certain test operations as well as reliability and quality assurance processes internally during the development process.",
+      "quote": "We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary. All ASE and Amkor manufacturing of our products is in Asia. We negotiate assembly prices, volumes, and other terms with our assembly partners and their respective affiliates on a periodic basis.",
       "supersedes": null
      },
      {
-      "id": "c2",
+      "id": "c3",
+      "relation": "supplier_of",
+      "subject": "UMC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We partner with Samsung Semiconductor (\"Samsung\") to develop and manufacture the first low-power FPGA on 28nm FD-SOI technology, which is used in our Nexus platform of FPGA products. We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products. We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.\n\nWe source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates. We negotiate wafer volumes, prices, and other terms with our foundry partners and their respective affiliates on a periodic basis.",
+      "supersedes": null
+     },
+     {
+      "id": "c4",
+      "relation": "supplier_of",
+      "subject": "USJC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We partner with Samsung Semiconductor (\"Samsung\") to develop and manufacture the first low-power FPGA on 28nm FD-SOI technology, which is used in our Nexus platform of FPGA products. We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products. We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.\n\nWe source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates. We negotiate wafer volumes, prices, and other terms with our foundry partners and their respective affiliates on a periodic basis.",
+      "supersedes": null
+     },
+     {
+      "id": "c5",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We partner with Samsung Semiconductor (\"Samsung\") to develop and manufacture the first low-power FPGA on 28nm FD-SOI technology, which is used in our Nexus platform of FPGA products. We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products. We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.\n\nWe source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates. We negotiate wafer volumes, prices, and other terms with our foundry partners and their respective affiliates on a periodic basis.",
+      "supersedes": null
+     },
+     {
+      "id": "c6",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We partner with Samsung Semiconductor (\"Samsung\") to develop and manufacture the first low-power FPGA on 28nm FD-SOI technology, which is used in our Nexus platform of FPGA products. We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products. We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.\n\nWe source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates. We negotiate wafer volumes, prices, and other terms with our foundry partners and their respective affiliates on a periodic basis.",
+      "supersedes": null
+     },
+     {
+      "id": "c7",
+      "relation": "supplier_of",
+      "subject": "Seiko Epson",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We partner with Samsung Semiconductor (\"Samsung\") to develop and manufacture the first low-power FPGA on 28nm FD-SOI technology, which is used in our Nexus platform of FPGA products. We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products. We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.\n\nWe source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates. We negotiate wafer volumes, prices, and other terms with our foundry partners and their respective affiliates on a periodic basis.",
+      "supersedes": null
+     },
+     {
+      "id": "c9",
       "relation": "supplier_of",
       "subject": "AMKR",
       "object": "LSCC",
@@ -314,69 +632,69 @@
       "supersedes": null
      },
      {
-      "id": "c3",
-      "relation": "supplier_of",
-      "subject": "KYEC",
-      "object": "LSCC",
-      "kind": "assembly_test",
-      "subsidiary": null,
-      "passage_id": "b3716c195d22f5a5",
-      "quote": "Wafer sort testing is primarily performed by ASE in Taiwan and Malaysia, and by our second source King Yuan Electronics Company (\"KYEC\") in Taiwan.",
-      "supersedes": null
-     },
-     {
-      "id": "c4",
-      "relation": "supplier_of",
-      "subject": "UMC",
-      "object": "LSCC",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "dbc57238c938fe0e",
-      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes.",
-      "supersedes": null
-     },
-     {
-      "id": "c5",
-      "relation": "supplier_of",
-      "subject": "USJC",
-      "object": "LSCC",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "dbc57238c938fe0e",
-      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes.",
-      "supersedes": null
-     },
-     {
-      "id": "c6",
-      "relation": "supplier_of",
-      "subject": "Samsung Electronics",
-      "object": "LSCC",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "dbc57238c938fe0e",
-      "quote": "We partner with Samsung Semiconductor (\"Samsung\") to develop and manufacture the first low-power FPGA on 28nm FD-SOI technology, which is used in our Nexus platform of FPGA products.",
-      "supersedes": null
-     },
-     {
-      "id": "c7",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "LSCC",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "dbc57238c938fe0e",
-      "quote": "We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products.",
-      "supersedes": null
-     },
-     {
-      "id": "c8",
+      "id": "c14",
       "relation": "supplier_of",
       "subject": "Seiko Epson",
       "object": "LSCC",
       "kind": "foundry",
       "subsidiary": null,
       "passage_id": "dbc57238c938fe0e",
-      "quote": "We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.",
+      "quote": "We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products. We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "a618173300dbc122",
+      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). After wafer fabrication and initial testing, we ship wafers to independent subcontractors for assembly. We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary. All ASE and Amkor manufacturing of our products is in Asia.",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "supplier_of",
+      "subject": "UMC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "supplier_of",
+      "subject": "USJC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c18",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with Samsung Semiconductor (\"Samsung\") to develop and manufacture the first low-power FPGA on 28nm FD-SOI technology, which is used in our Nexus platform of FPGA products. We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c19",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products. We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
       "supersedes": null
      }
     ],
@@ -391,72 +709,98 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find all suppliers of LSCC (Lattice) from the claims, regardless of kind, to identify every company LSCC buys from according to the filings.",
-      "sql": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC' AND subject IS NOT NULL\nORDER BY company;",
+      "purpose": "Find all suppliers of LSCC (Lattice) from the claims, excluding joint ventures.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE object = 'LSCC'\n  AND relation = 'supplier_of'\nORDER BY company;",
       "uses_claims": [
-       "c1",
        "c2",
        "c3",
        "c4",
        "c5",
        "c6",
        "c7",
-       "c8"
+       "c9",
+       "c14",
+       "c15",
+       "c16",
+       "c17",
+       "c18",
+       "c19"
       ],
       "result": [
        {
-        "company": "AMKR",
-        "jurisdiction": null,
-        "n": null
+        "company": "AMKR"
        },
        {
-        "company": "ASE",
-        "jurisdiction": null,
-        "n": null
+        "company": "ASE"
        },
        {
-        "company": "KYEC",
-        "jurisdiction": null,
-        "n": null
+        "company": "Samsung Electronics"
        },
        {
-        "company": "Samsung Electronics",
-        "jurisdiction": null,
-        "n": null
+        "company": "Seiko Epson"
        },
        {
-        "company": "Seiko Epson",
-        "jurisdiction": null,
-        "n": null
+        "company": "TSMC"
        },
        {
-        "company": "TSMC",
-        "jurisdiction": null,
-        "n": null
+        "company": "UMC"
        },
        {
-        "company": "UMC",
-        "jurisdiction": null,
-        "n": null
-       },
-       {
-        "company": "USJC",
-        "jurisdiction": null,
-        "n": null
+        "company": "USJC"
        }
       ],
       "supersedes": null
      },
      {
       "id": "q2",
-      "purpose": "Find other dataset companies that buy from any of LSCC's foundries, by finding dataset companies that have supplier_of claims where the subject is one of LSCC's foundries.",
-      "sql": "SELECT DISTINCT c.id AS company, NULL AS jurisdiction, NULL AS n\nFROM companies c\nJOIN claims cl ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN (\n    SELECT subject FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND kind = 'foundry'\n  )\n  AND c.in_dataset = 1\n  AND c.id != 'LSCC'\nORDER BY company;",
+      "purpose": "Find all foundries that supply LSCC from the claims.",
+      "sql": "SELECT DISTINCT subject AS foundry\nFROM claims\nWHERE object = 'LSCC'\n  AND relation = 'supplier_of'\n  AND kind = 'foundry'\nORDER BY foundry;",
       "uses_claims": [
+       "c3",
        "c4",
        "c5",
        "c6",
        "c7",
-       "c8"
+       "c14",
+       "c16",
+       "c17",
+       "c18",
+       "c19"
+      ],
+      "result": [
+       {
+        "foundry": "Samsung Electronics"
+       },
+       {
+        "foundry": "Seiko Epson"
+       },
+       {
+        "foundry": "TSMC"
+       },
+       {
+        "foundry": "UMC"
+       },
+       {
+        "foundry": "USJC"
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q3",
+      "purpose": "Find dataset companies that buy from any of LSCC's foundries, excluding LSCC itself.",
+      "sql": "SELECT DISTINCT cl.object AS company\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN ('Samsung Electronics', 'Seiko Epson', 'TSMC', 'UMC', 'USJC')\n  AND c.in_dataset = 1\n  AND cl.object != 'LSCC'\nORDER BY cl.object;",
+      "uses_claims": [
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7",
+       "c14",
+       "c16",
+       "c17",
+       "c18",
+       "c19"
       ],
       "result": [],
       "supersedes": null
@@ -476,11 +820,10 @@
       "measure": "suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Lattice Semiconductor (LSCC) depends on the suppliers AMKR, ASE, KYEC, Samsung Electronics, Seiko Epson, TSMC, UMC, and USJC according to the filings.",
+      "statement": "Lattice Semiconductor (LSCC) depends on suppliers including AMKR, ASE, Samsung Electronics, Seiko Epson, TSMC, UMC, and USJC according to its filings.",
       "companies": [
        "AMKR",
        "ASE",
-       "KYEC",
        "Samsung Electronics",
        "Seiko Epson",
        "TSMC",
@@ -496,11 +839,11 @@
       "measure": "foundry_peers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "No other dataset companies besides Lattice Semiconductor buy from any of LSCC's foundries according to the filings.",
+      "statement": "No other dataset companies besides LSCC are reported to buy from LSCC's foundries Samsung Electronics, Seiko Epson, TSMC, UMC, or USJC according to the claims.",
       "companies": [],
       "count": 0,
       "supported_by": [
-       "q2"
+       "q3"
       ]
      }
     ]

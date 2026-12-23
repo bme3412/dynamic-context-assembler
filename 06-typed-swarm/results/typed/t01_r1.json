@@ -25,78 +25,24 @@
   }
  ],
  "error": null,
- "input_tokens": 199784,
- "output_tokens": 1841,
- "cost_usd": 0.0829,
+ "input_tokens": 164772,
+ "output_tokens": 1554,
+ "cost_usd": 0.0684,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 136876,
-   "output_tokens": 694,
+   "input_tokens": 153715,
+   "output_tokens": 788,
    "calls": 17,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
+      "query": "suppliers foundry memory assembly test contract manufacturers",
       "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "assembly and test suppliers",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "contract manufacturers",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "third-party subcontractors assembly test",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers TSMC",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": null,
       "form": "10-K",
       "item": "1"
      }
@@ -119,13 +65,76 @@
     {
      "tool": "read",
      "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8c169834e9b6f8d1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly test contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ddcbad8453b18959"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC foundry customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
       "passage_id": "d58d3f49e99d046a"
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "TSMC",
+      "query": "TSMC customers",
       "company": null,
       "form": "10-K",
       "item": "1"
@@ -134,7 +143,16 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry customers TSMC",
+      "query": "TSMC customers",
+      "company": "TSMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
       "company": null,
       "form": "10-K",
       "item": "1"
@@ -143,42 +161,21 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry customers TSMC",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers TSMC",
-      "company": "AMAT",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers TSMC",
+      "query": "TSMC customers",
       "company": "MU",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers TSMC",
-      "company": "ADI",
       "form": "10-K",
       "item": "1"
      }
     }
    ],
-   "latency_s": 34.7,
+   "latency_s": 30.8,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 4,
+   "items_kept": 4,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -186,49 +183,49 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 9418,
-   "output_tokens": 767,
-   "calls": 7,
+   "input_tokens": 8717,
+   "output_tokens": 635,
+   "calls": 6,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find all suppliers of ADI (Analog Devices) from claims where ADI is the object\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\n\nUNION\n\n-- Also find suppliers from claims where ADI is the subject (ADI buys from these companies)\nSELECT DISTINCT object AS company\nFROM claims\nWHERE relation = 'supplier_of' AND subject = 'ADI';"
+      "query": "-- (1) suppliers of ADI: companies that supply ADI (subject = supplier, object = ADI) or companies that ADI supplies (object = supplier, subject = ADI) to catch supplier's 10-K naming ADI as customer\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\nUNION\nSELECT DISTINCT object AS company\nFROM claims\nWHERE relation = 'supplier_of' AND subject = 'ADI'\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find all suppliers of ADI (Analog Devices) from claims where ADI is the object\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'"
+      "query": "-- (1) suppliers of ADI: companies that supply ADI (subject = supplier, object = ADI)\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'ADI'"
+      "query": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT object AS company FROM claims WHERE relation = 'supplier_of' AND subject = 'ADI'"
+      "query": "-- (2) foundry peers: other dataset companies that buy from any of ADI's foundries\n-- ADI's foundries from (1) are TSMC\n-- find dataset companies that have TSMC as supplier\nSELECT DISTINCT c.id AS company\nFROM claims cl\nJOIN companies c ON c.id = cl.subject\nWHERE cl.relation = 'supplier_of' AND cl.object = 'TSMC' AND c.in_dataset = 1 AND c.id != 'ADI'\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find all dataset companies that buy from any of ADI's foundries\n-- First find ADI's foundries\nWITH adi_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI' AND kind = 'foundry'\n),\n-- Find dataset companies that buy from these foundries\nfoundry_peers AS (\n  SELECT DISTINCT c.id AS company\n  FROM claims cl\n  JOIN companies c ON c.id = cl.subject\n  JOIN adi_foundries af ON af.foundry = cl.object\n  WHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1\n)\nSELECT company FROM foundry_peers WHERE company != 'ADI';"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "WITH adi_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI' AND kind = 'foundry'\n)\nSELECT DISTINCT c.id AS company\nFROM claims cl\nJOIN companies c ON c.id = cl.subject\nJOIN adi_foundries af ON af.foundry = cl.object\nWHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1 AND c.id != 'ADI';"
+      "query": "SELECT DISTINCT cl.subject AS company\nFROM claims cl\nJOIN companies c ON c.id = cl.subject\nWHERE cl.relation = 'supplier_of' AND cl.object = 'TSMC' AND c.in_dataset = 1 AND cl.subject != 'ADI'\nORDER BY company;"
      }
     }
    ],
-   "latency_s": 16.1,
+   "latency_s": 15.3,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -236,85 +233,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 53490,
-   "output_tokens": 380,
-   "calls": 9,
-   "tool_calls": [
-    {
-     "tool": "search",
-     "args": {
-      "query": "supplier",
-      "company": "ADI",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "ADI",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": null,
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": "ENTG",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "ENTG",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "AMKR",
-      "form": "10-K",
-      "item": null
-     }
-    }
-   ],
-   "latency_s": 14.8,
+   "input_tokens": 2340,
+   "output_tokens": 131,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.4,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -359,21 +289,32 @@
       "relation": "supplier_of",
       "subject": "ADI",
       "object": "TSMC",
-      "kind": "foundry",
+      "kind": null,
       "subsidiary": null,
-      "passage_id": "c0a84255ddf60b5c",
-      "quote": "We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, such as Taiwan Semiconductor Manufacturing Company (TSMC) and others, and the remainder is sourced internally.",
+      "passage_id": "ddcbad8453b18959",
+      "quote": "We currently source more than half of our wafer requirements annually from third-party wafer foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others.",
       "supersedes": null
      },
      {
       "id": "c3",
       "relation": "supplier_of",
       "subject": "TSMC",
-      "object": "ENTG",
+      "object": "LSCC",
       "kind": "foundry",
       "subsidiary": null,
-      "passage_id": "d58d3f49e99d046a",
-      "quote": "Taiwan Semiconductor Manufacturing Company (TSMC) 16% 16% 11%",
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products.",
+      "supersedes": null
+     },
+     {
+      "id": "c4",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
       "supersedes": null
      }
     ],
@@ -388,8 +329,8 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find all suppliers of Analog Devices (ADI) from the claims, including any kind of supplier, according to the filings.",
-      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'ADI' UNION SELECT DISTINCT object AS company FROM claims WHERE relation = 'supplier_of' AND subject = 'ADI';",
+      "purpose": "Find all companies that supply Analog Devices (ADI) according to the claims, either as suppliers named in ADI's filings or where ADI is named as a customer in the supplier's filings.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\nORDER BY company;",
       "uses_claims": [
        "c1",
        "c2"
@@ -403,12 +344,11 @@
      },
      {
       "id": "q2",
-      "purpose": "Find all dataset companies that buy from any of ADI's foundries, excluding ADI itself.",
-      "sql": "WITH adi_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI' AND kind = 'foundry'\n)\nSELECT DISTINCT c.id AS company\nFROM claims cl\nJOIN companies c ON c.id = cl.subject\nJOIN adi_foundries af ON af.foundry = cl.object\nWHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1 AND c.id != 'ADI';",
+      "purpose": "Find all other dataset companies that buy from any of ADI's foundries. ADI's foundries are identified from the previous computation (TSMC). We find dataset companies that have TSMC as a supplier, excluding ADI itself.",
+      "sql": "SELECT DISTINCT cl.subject AS company\nFROM claims cl\nJOIN companies c ON c.id = cl.subject\nWHERE cl.relation = 'supplier_of' AND cl.object = 'TSMC' AND c.in_dataset = 1 AND cl.subject != 'ADI'\nORDER BY company;",
       "uses_claims": [
-       "c1",
-       "c2",
-       "c3"
+       "c3",
+       "c4"
       ],
       "result": [],
       "supersedes": null
@@ -428,25 +368,24 @@
       "measure": "suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Analog Devices (ADI) depends on third-party wafer fabrication foundries including Taiwan Semiconductor Manufacturing Company (TSMC) and others, as well as third-party subcontractors for assembly and testing of its products, according to its 10-K filings.",
+      "statement": "Analog Devices (ADI) depends on Taiwan Semiconductor Manufacturing Company (TSMC) as a foundry supplier according to its filings.",
       "companies": [
        "TSMC"
       ],
       "count": null,
       "supported_by": [
-       "c1",
-       "c2"
+       "q1"
       ]
      },
      {
       "measure": "foundry_peers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "No other dataset companies besides Analog Devices (ADI) were found to buy from ADI's foundries such as TSMC, based on the claims and filings reviewed.",
+      "statement": "No other dataset companies besides ADI are identified as buying from ADI's foundry TSMC according to the filings.",
       "companies": [],
       "count": 0,
       "supported_by": [
-       "c3"
+       "q2"
       ]
      }
     ]

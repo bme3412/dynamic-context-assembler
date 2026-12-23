@@ -16,23 +16,23 @@
   }
  ],
  "error": null,
- "input_tokens": 163380,
- "output_tokens": 2441,
- "cost_usd": 0.0693,
+ "input_tokens": 79991,
+ "output_tokens": 2156,
+ "cost_usd": 0.0354,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 154893,
-   "output_tokens": 1743,
-   "calls": 17,
+   "input_tokens": 69307,
+   "output_tokens": 1575,
+   "calls": 11,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
+      "query": "supplier",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -41,25 +41,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "QCOM",
-      "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
+      "query": "supplier",
       "company": "QCOM",
       "form": "10-K",
       "item": "1"
@@ -68,7 +50,16 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
+      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -77,7 +68,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "assembly and test suppliers",
+      "query": "foundry suppliers assembly test memory contract manufacturers",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -86,7 +77,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
+      "query": "foundry suppliers assembly test memory contract manufacturers",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -95,87 +86,39 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
+      "query": "foundry suppliers assembly test memory contract manufacturers",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
      }
     },
     {
-     "tool": "search",
+     "tool": "read",
      "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
+      "passage_id": "e5b683400bed1b04"
      }
     },
     {
-     "tool": "search",
+     "tool": "read",
      "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
+      "passage_id": "92fb3ad510451dfd"
      }
     },
     {
-     "tool": "search",
+     "tool": "read",
      "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
+      "passage_id": "8c169834e9b6f8d1"
      }
     }
    ],
-   "latency_s": 51.3,
+   "latency_s": 30.9,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 17,
+   "items_kept": 17,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -183,19 +126,31 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 4768,
-   "output_tokens": 615,
-   "calls": 2,
+   "input_tokens": 7272,
+   "output_tokens": 498,
+   "calls": 3,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find suppliers of NVDA\nWITH nvda_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'NVDA'\n),\n-- Find suppliers of QCOM\nqcom_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'QCOM'\n),\n-- Find joint ventures (exclude these)\njoint_ventures AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'joint_venture'\n)\n-- Find suppliers common to both NVDA and QCOM, excluding NVDA and QCOM themselves and joint ventures\nSELECT DISTINCT nvda_suppliers.company AS company\nFROM nvda_suppliers\nJOIN qcom_suppliers ON nvda_suppliers.company = qcom_suppliers.company\nLEFT JOIN joint_ventures ON nvda_suppliers.company = joint_ventures.company\nWHERE nvda_suppliers.company NOT IN ('NVDA', 'QCOM')\n  AND joint_ventures.company IS NULL\nORDER BY company\nLIMIT 50;"
+      "query": "-- Find suppliers of NVDA\nWITH nvda_suppliers AS (\n  SELECT subject AS company FROM claims\n  WHERE object = 'NVDA' AND relation = 'supplier_of'\n),\n-- Find suppliers of QCOM\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n),\n-- Find suppliers common to both NVDA and QCOM\nshared_suppliers AS (\n  SELECT company FROM nvda_suppliers\n  INTERSECT\n  SELECT company FROM qcom_suppliers\n  WHERE company NOT IN ('NVDA', 'QCOM')\n)\nSELECT company FROM shared_suppliers\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH nvda_suppliers AS (\n  SELECT subject AS company FROM claims\n  WHERE object = 'NVDA' AND relation = 'supplier_of'\n),\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n)\nSELECT company FROM nvda_suppliers\nINTERSECT\nSELECT company FROM qcom_suppliers\nWHERE company NOT IN ('NVDA', 'QCOM')\nORDER BY company;"
      }
     }
    ],
-   "latency_s": 11.1,
+   "latency_s": 10.2,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -203,12 +158,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3719,
+   "input_tokens": 3412,
    "output_tokens": 83,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 2.3,
+   "latency_s": 1.8,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -294,7 +255,7 @@
       "relation": "supplier_of",
       "subject": "Hon Hai",
       "object": "NVDA",
-      "kind": "assembly_test",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
       "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
@@ -305,7 +266,7 @@
       "relation": "supplier_of",
       "subject": "Wistron",
       "object": "NVDA",
-      "kind": "assembly_test",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
       "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
@@ -316,7 +277,7 @@
       "relation": "supplier_of",
       "subject": "Fabrinet",
       "object": "NVDA",
-      "kind": "assembly_test",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
       "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
@@ -415,9 +376,7 @@
      {
       "id": "c17",
       "relation": "supplier_of",
-      "subject": {
-       "not_found": "STATS ChipPAC"
-      },
+      "subject": "STATS ChipPAC",
       "object": "QCOM",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -437,96 +396,8 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find suppliers of NVDA.",
-      "sql": "SELECT id FROM claims WHERE relation = 'supplier_of' AND object = 'NVDA'",
-      "uses_claims": [
-       "c1",
-       "c2",
-       "c3",
-       "c4",
-       "c5",
-       "c6",
-       "c7",
-       "c8"
-      ],
-      "result": [
-       {
-        "id": "c1"
-       },
-       {
-        "id": "c2"
-       },
-       {
-        "id": "c3"
-       },
-       {
-        "id": "c4"
-       },
-       {
-        "id": "c5"
-       },
-       {
-        "id": "c6"
-       },
-       {
-        "id": "c7"
-       },
-       {
-        "id": "c8"
-       }
-      ],
-      "supersedes": null
-     },
-     {
-      "id": "q2",
-      "purpose": "Find suppliers of QCOM.",
-      "sql": "SELECT id FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM'",
-      "uses_claims": [
-       "c9",
-       "c10",
-       "c11",
-       "c12",
-       "c13",
-       "c14",
-       "c15",
-       "c16",
-       "c17"
-      ],
-      "result": [
-       {
-        "id": "c9"
-       },
-       {
-        "id": "c10"
-       },
-       {
-        "id": "c11"
-       },
-       {
-        "id": "c12"
-       },
-       {
-        "id": "c13"
-       },
-       {
-        "id": "c14"
-       },
-       {
-        "id": "c15"
-       },
-       {
-        "id": "c16"
-       },
-       {
-        "id": "c17"
-       }
-      ],
-      "supersedes": null
-     },
-     {
-      "id": "q3",
-      "purpose": "Find suppliers common to both NVDA and QCOM, excluding NVDA and QCOM themselves and excluding joint ventures (none found in claims).",
-      "sql": "WITH nvda_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'NVDA'\n),\nqcom_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'QCOM'\n)\nSELECT DISTINCT nvda_suppliers.company AS company\nFROM nvda_suppliers\nJOIN qcom_suppliers ON nvda_suppliers.company = qcom_suppliers.company\nWHERE nvda_suppliers.company NOT IN ('NVDA', 'QCOM')\nORDER BY company\nLIMIT 50;",
+      "purpose": "Find suppliers that both NVIDIA (NVDA) and Qualcomm (QCOM) buy from, excluding NVDA and QCOM themselves, based on supplier_of claims.",
+      "sql": "WITH nvda_suppliers AS (\n  SELECT subject AS company FROM claims\n  WHERE object = 'NVDA' AND relation = 'supplier_of'\n),\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n)\nSELECT company FROM nvda_suppliers\nINTERSECT\nSELECT company FROM qcom_suppliers\nWHERE company NOT IN ('NVDA', 'QCOM')\nORDER BY company;",
       "uses_claims": [
        "c1",
        "c2",
@@ -582,7 +453,7 @@
       ],
       "count": null,
       "supported_by": [
-       "q3"
+       "q1"
       ]
      }
     ]

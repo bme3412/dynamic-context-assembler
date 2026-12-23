@@ -16,17 +16,17 @@
   }
  ],
  "error": null,
- "input_tokens": 149142,
- "output_tokens": 1958,
- "cost_usd": 0.0628,
+ "input_tokens": 216455,
+ "output_tokens": 1771,
+ "cost_usd": 0.0894,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 119739,
-   "output_tokens": 857,
+   "input_tokens": 187580,
+   "output_tokens": 861,
    "calls": 17,
    "tool_calls": [
     {
@@ -53,7 +53,7 @@
       "query": "foundry suppliers",
       "company": "ADI",
       "form": "10-K",
-      "item": "1"
+      "item": "1A"
      }
     },
     {
@@ -62,7 +62,7 @@
       "query": "assembly and test suppliers",
       "company": "ADI",
       "form": "10-K",
-      "item": "1"
+      "item": "1A"
      }
     },
     {
@@ -77,10 +77,19 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
+      "query": "contract manufacturers",
       "company": "AMD",
       "form": "10-K",
       "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
      }
     },
     {
@@ -95,8 +104,17 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry",
-      "company": "AMD",
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
       "form": "10-K",
       "item": "1"
      }
@@ -107,7 +125,7 @@
       "query": "foundry suppliers",
       "company": "AMD",
       "form": "10-K",
-      "item": "1"
+      "item": "1A"
      }
     },
     {
@@ -140,16 +158,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
-      "company": "AMD",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
+      "query": "assembly and test suppliers",
       "company": "AMD",
       "form": "10-K",
       "item": "1A"
@@ -161,21 +170,18 @@
       "query": "foundry suppliers",
       "company": "ADI",
       "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "AMD",
-      "form": "10-K",
-      "item": "1A"
+      "item": "1"
      }
     }
    ],
-   "latency_s": 30.4,
+   "latency_s": 31.9,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 5,
+   "items_kept": 2,
+   "items_pending": 3,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
@@ -202,8 +208,8 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 23188,
-   "output_tokens": 502,
+   "input_tokens": 22613,
+   "output_tokens": 379,
    "calls": 5,
    "tool_calls": [
     {
@@ -237,8 +243,14 @@
      }
     }
    ],
-   "latency_s": 10.6,
+   "latency_s": 9.2,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 5,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -246,25 +258,31 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3976,
-   "output_tokens": 531,
+   "input_tokens": 4007,
+   "output_tokens": 465,
    "calls": 3,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find suppliers of ADI\nWITH adi_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\n-- Find suppliers of AMD\namd_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\n-- Find suppliers common to both ADI and AMD\ncommon_suppliers AS (\n  SELECT company\n  FROM adi_suppliers\n  INTERSECT\n  SELECT company\n  FROM amd_suppliers\n)\n-- Exclude ADI and AMD themselves and any joint ventures (assuming joint ventures are marked as subsidiaries or similar, but no such info given, so just exclude ADI and AMD)\nSELECT company\nFROM common_suppliers\nWHERE company NOT IN ('ADI', 'AMD')\nORDER BY company;"
+      "query": "-- Find suppliers of ADI\nWITH adi_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\n-- Find suppliers of AMD\namd_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\n-- Find suppliers that supply both ADI and AMD\nshared_suppliers AS (\n  SELECT company\n  FROM adi_suppliers\n  INTERSECT\n  SELECT company\n  FROM amd_suppliers\n)\n-- Exclude ADI and AMD themselves\nSELECT company\nFROM shared_suppliers\nWHERE company NOT IN ('ADI', 'AMD')\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "WITH adi_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\namd_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\ncommon_suppliers AS (\n  SELECT company\n  FROM adi_suppliers\n  INTERSECT\n  SELECT company\n  FROM amd_suppliers\n)\nSELECT company\nFROM common_suppliers\nWHERE company NOT IN ('ADI', 'AMD')\nORDER BY company;"
+      "query": "WITH adi_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n)\nSELECT company\nFROM adi_suppliers\nINTERSECT\nSELECT company\nFROM amd_suppliers\nWHERE company NOT IN ('ADI', 'AMD')\nORDER BY company;"
      }
     }
    ],
-   "latency_s": 8.9,
+   "latency_s": 12.2,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -272,12 +290,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 2239,
-   "output_tokens": 68,
+   "input_tokens": 2255,
+   "output_tokens": 66,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 1.7,
+   "latency_s": 1.5,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -315,29 +339,29 @@
       "supersedes": null
      },
      {
-      "id": "c2",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "AMD",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "d41ced4edefe84b6",
-      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products",
-      "supersedes": null
-     },
-     {
       "id": "c3",
       "relation": "supplier_of",
       "subject": "GlobalFoundries",
       "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
-      "passage_id": "d41ced4edefe84b6",
-      "quote": "GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes.",
+      "passage_id": "0189b25e86fb0a32",
+      "quote": "we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm.",
       "supersedes": null
      },
      {
-      "id": "c4",
+      "id": "c6",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes.",
+      "supersedes": null
+     },
+     {
+      "id": "c7",
       "relation": "supplier_of",
       "subject": "UMC",
       "object": "AMD",
@@ -348,7 +372,7 @@
       "supersedes": null
      },
      {
-      "id": "c5",
+      "id": "c8",
       "relation": "supplier_of",
       "subject": "Samsung Electronics",
       "object": "AMD",
@@ -370,14 +394,14 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find suppliers that both Analog Devices (ADI) and AMD buy from, excluding ADI and AMD themselves and any joint ventures.",
-      "sql": "WITH adi_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\namd_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\ncommon_suppliers AS (\n  SELECT company\n  FROM adi_suppliers\n  INTERSECT\n  SELECT company\n  FROM amd_suppliers\n)\nSELECT company\nFROM common_suppliers\nWHERE company NOT IN ('ADI', 'AMD')\nORDER BY company;",
+      "purpose": "Find suppliers that supply both Analog Devices (ADI) and AMD, excluding ADI and AMD themselves, based on supplier_of claims.",
+      "sql": "WITH adi_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n)\nSELECT company\nFROM adi_suppliers\nINTERSECT\nSELECT company\nFROM amd_suppliers\nWHERE company NOT IN ('ADI', 'AMD')\nORDER BY company;",
       "uses_claims": [
        "c1",
-       "c2",
        "c3",
-       "c4",
-       "c5"
+       "c6",
+       "c7",
+       "c8"
       ],
       "result": [
        {
@@ -401,7 +425,7 @@
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Analog Devices and AMD both buy from TSMC as a supplier according to their filings.",
+      "statement": "TSMC is a supplier to both Analog Devices and AMD according to their filings.",
       "companies": [
        "TSMC"
       ],

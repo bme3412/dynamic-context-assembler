@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 2,
  "model": "gpt-4.1-mini",
- "score": 1.0,
+ "score": 0.3333333333333333,
  "score_items": [
   {
    "key": [
@@ -11,28 +11,28 @@
     null,
     null
    ],
-   "score": 1.0,
+   "score": 0.3333333333333333,
    "found": true
   }
  ],
  "error": null,
- "input_tokens": 180062,
- "output_tokens": 3701,
- "cost_usd": 0.0779,
+ "input_tokens": 277858,
+ "output_tokens": 3847,
+ "cost_usd": 0.1173,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 116195,
-   "output_tokens": 1067,
-   "calls": 17,
+   "input_tokens": 112631,
+   "output_tokens": 997,
+   "calls": 15,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
+      "query": "supplier",
       "company": "ADI",
       "form": "10-K",
       "item": "1"
@@ -41,43 +41,22 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry",
+      "query": "foundry suppliers assembly test contract manufacturers memory",
       "company": "ADI",
       "form": "10-K",
       "item": "1"
      }
     },
     {
-     "tool": "search",
+     "tool": "read",
      "args": {
-      "query": "assembly and test",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
+      "passage_id": "c0a84255ddf60b5c"
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "contract manufacturers",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "third-party wafer fabricators",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
+      "query": "supplier foundry assembly test contract manufacturer memory",
       "company": "AVGO",
       "form": "10-K",
       "item": "1"
@@ -92,34 +71,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
-      "company": "AVGO",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "assembly and test suppliers",
-      "company": "AVGO",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "contract manufacturers",
-      "company": "AVGO",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
+      "query": "foundry suppliers assembly test contract manufacturers memory",
       "company": "ADI",
       "form": "10-K",
       "item": "1"
@@ -128,31 +80,43 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
-      "company": "ADI",
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "AVGO",
       "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "ddcbad8453b18959"
+      "item": "1"
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "assembly and test contractors",
-      "company": "ADI",
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "AVGO",
       "form": "10-K",
-      "item": "1A"
+      "item": "1"
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
+      "query": "foundry suppliers assembly test contract manufacturers memory TSMC ASE Amkor SPIL",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory TSMC ASE Amkor SPIL Foxconn",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory TSMC ASE Amkor SPIL Foxconn",
       "company": "AVGO",
       "form": "10-K",
       "item": "1A"
@@ -163,11 +127,41 @@
      "args": {
       "passage_id": "8fb7a28970f8aa27"
      }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry TSMC assembly test Amkor SPIL ASE Foxconn contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry TSMC assembly test Amkor SPIL ASE Foxconn contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
     }
    ],
-   "latency_s": 32.4,
+   "latency_s": 29.3,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 6,
+   "items_kept": 4,
+   "items_pending": 2,
+   "dropped_on_check": 0,
    "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c1",
+     "agent": "researcher",
+     "message": "c1's quote is not in passage c0a84255ddf60b5c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
     {
      "check": "quote_not_in_passage",
      "target": "c2",
@@ -181,10 +175,34 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 6773,
-   "output_tokens": 653,
-   "calls": 2,
+   "input_tokens": 22162,
+   "output_tokens": 273,
+   "calls": 5,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    },
     {
      "tool": "read",
      "args": {
@@ -192,14 +210,26 @@
      }
     }
    ],
-   "latency_s": 8.9,
+   "latency_s": 9.6,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 4,
+   "items_pending": 2,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c2",
+     "target": "c7",
      "agent": "researcher",
-     "message": "c2's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c7's quote is not in passage c0a84255ddf60b5c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -208,79 +238,37 @@
    "round": 1,
    "attempt": 2,
    "rejected": false,
-   "input_tokens": 44692,
-   "output_tokens": 1366,
-   "calls": 8,
+   "input_tokens": 9500,
+   "output_tokens": 303,
+   "calls": 3,
    "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    },
     {
      "tool": "read",
      "args": {
       "passage_id": "5749c5902bc424dc"
      }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "assembly and test",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "contract manufacturers",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "assembly and test suppliers",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "third-party subcontractors assembly testing",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "AVGO",
-      "form": "10-K",
-      "item": "1"
-     }
     }
    ],
-   "latency_s": 26.4,
-   "trailing_text": false,
+   "latency_s": 6.7,
+   "trailing_text": true,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 4,
+   "items_pending": 1,
+   "dropped_on_check": 1,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c2",
+     "target": "c9",
      "agent": "researcher",
-     "message": "c2's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c9's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -289,25 +277,25 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 4397,
-   "output_tokens": 470,
-   "calls": 3,
+   "input_tokens": 2560,
+   "output_tokens": 506,
+   "calls": 2,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find suppliers of ADI\nWITH adi_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\n-- Find suppliers of AVGO\navgo_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AVGO'\n),\n-- Find suppliers that supply both ADI and AVGO\nshared_suppliers AS (\n  SELECT company\n  FROM adi_suppliers\n  INTERSECT\n  SELECT company\n  FROM avgo_suppliers\n)\nSELECT company\nFROM shared_suppliers\nWHERE company NOT IN ('ADI', 'AVGO')\nORDER BY company;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "WITH adi_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\navgo_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AVGO'\n)\nSELECT company\nFROM adi_suppliers\nINTERSECT\nSELECT company\nFROM avgo_suppliers\nWHERE company NOT IN ('ADI', 'AVGO')\nORDER BY company;"
+      "query": "-- Find suppliers of Analog Devices (ADI) and Broadcom (AVGO) excluding joint ventures\nWITH adi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n    AND subject NOT IN ('ADI', 'AVGO')\n),\navgo_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AVGO'\n    AND subject NOT IN ('ADI', 'AVGO')\n),\nshared_suppliers AS (\n  SELECT supplier\n  FROM adi_suppliers\n  INTERSECT\n  SELECT supplier\n  FROM avgo_suppliers\n)\nSELECT \n  supplier AS company\nFROM shared_suppliers\nORDER BY company\nLIMIT 50;"
      }
     }
    ],
-   "latency_s": 9.0,
+   "latency_s": 6.9,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 3,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -315,10 +303,157 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 8005,
-   "output_tokens": 145,
-   "calls": 3,
+   "input_tokens": 39731,
+   "output_tokens": 300,
+   "calls": 9,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 12.5,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 1646,
+   "output_tokens": 321,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 4.3,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 3,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 41105,
+   "output_tokens": 294,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
     {
      "tool": "read",
      "args": {
@@ -328,12 +463,174 @@
     {
      "tool": "read",
      "args": {
-      "passage_id": "5749c5902bc424dc"
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1A"
      }
     }
    ],
-   "latency_s": 4.7,
+   "latency_s": 14.4,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 3353,
+   "output_tokens": 150,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\n  AND subject NOT IN ('ADI', 'AVGO')\nORDER BY company\nLIMIT 50;"
+     }
+    }
+   ],
+   "latency_s": 3.6,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 42128,
+   "output_tokens": 489,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ddcbad8453b18959"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 17.4,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "q1",
+     "agent": "reviewer",
+     "message": "A verdict targets q1, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 3042,
+   "output_tokens": 214,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 4.6,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -360,31 +657,9 @@
     "round": 1,
     "claims": [
      {
-      "id": "c1",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "ADI",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "ddcbad8453b18959",
-      "quote": "We currently source more than half of our wafer requirements annually from third-party wafer foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others.",
-      "supersedes": null
-     },
-     {
-      "id": "c2",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "AVGO",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "5749c5902bc424dc",
-      "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\fTSMC\r).",
-      "supersedes": null
-     },
-     {
       "id": "c3",
       "relation": "supplier_of",
-      "subject": "AMKR",
+      "subject": "ASE",
       "object": "AVGO",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -395,7 +670,7 @@
      {
       "id": "c4",
       "relation": "supplier_of",
-      "subject": "SPIL",
+      "subject": "Hon Hai",
       "object": "AVGO",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -406,7 +681,7 @@
      {
       "id": "c5",
       "relation": "supplier_of",
-      "subject": "Fabrinet",
+      "subject": "AMKR",
       "object": "AVGO",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -417,12 +692,23 @@
      {
       "id": "c6",
       "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "ADI",
+      "subject": "SPIL",
+      "object": "AVGO",
       "kind": "assembly_test",
       "subsidiary": null,
-      "passage_id": "c0a84255ddf60b5c",
-      "quote": "We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, such as Taiwan Semiconductor Manufacturing Company (TSMC) and others, and the remainder is sourced internally. In addition, we operate wafer sort and test facilities in the Philippines and Thailand. We also make extensive use of third-party subcontractors for the assembly and testing of our products.",
+      "passage_id": "5749c5902bc424dc",
+      "quote": "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c9",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "AVGO",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\u00147SMC\u00148).",
       "supersedes": null
      }
     ],
@@ -437,21 +723,60 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find suppliers that supply both Analog Devices (ADI) and Broadcom (AVGO), excluding ADI and AVGO themselves, based on supplier_of claims.",
-      "sql": "WITH adi_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\navgo_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AVGO'\n)\nSELECT company\nFROM adi_suppliers\nINTERSECT\nSELECT company\nFROM avgo_suppliers\nWHERE company NOT IN ('ADI', 'AVGO')\nORDER BY company;",
+      "purpose": "Find suppliers of Analog Devices (ADI) excluding ADI and AVGO themselves.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\n  AND subject NOT IN ('ADI', 'AVGO')\nORDER BY company\nLIMIT 50;",
       "uses_claims": [
-       "c1",
-       "c2",
        "c3",
        "c4",
        "c5",
-       "c6"
+       "c6",
+       "c9"
+      ],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q2",
+      "purpose": "Find suppliers of Broadcom (AVGO) excluding ADI and AVGO themselves.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'AVGO'\n  AND subject NOT IN ('ADI', 'AVGO')\nORDER BY company\nLIMIT 50;",
+      "uses_claims": [
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c9"
       ],
       "result": [
+       {
+        "company": "AMKR"
+       },
+       {
+        "company": "ASE"
+       },
+       {
+        "company": "Hon Hai"
+       },
+       {
+        "company": "SPIL"
+       },
        {
         "company": "TSMC"
        }
       ],
+      "supersedes": null
+     },
+     {
+      "id": "q3",
+      "purpose": "Find suppliers that supply both Analog Devices (ADI) and Broadcom (AVGO), excluding ADI and AVGO themselves.",
+      "sql": "SELECT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND subject NOT IN ('ADI', 'AVGO')\n  AND object IN ('ADI', 'AVGO')\nGROUP BY subject\nHAVING COUNT(DISTINCT object) = 2\nORDER BY company\nLIMIT 50;",
+      "uses_claims": [
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c9"
+      ],
+      "result": [],
       "supersedes": null
      }
     ],
@@ -463,25 +788,143 @@
     "round": 1,
     "claims": [],
     "computations": [],
+    "verdicts": [
+     {
+      "target": "q1",
+      "status": "unsupported",
+      "reason": "No claims or evidence found in the dataset or filings that list suppliers of Analog Devices (ADI). The query result for ADI suppliers is empty, so the shared suppliers cannot be determined.",
+      "fix": "Researcher should find and provide claims or evidence listing suppliers of ADI from its 10-K or other filings."
+     }
+    ],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 2,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q4",
+      "purpose": "Find suppliers of Analog Devices (ADI) excluding ADI and AVGO themselves, based on available claims.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\n  AND subject NOT IN ('ADI', 'AVGO')\nORDER BY company\nLIMIT 50;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": "q1"
+     },
+     {
+      "id": "q5",
+      "purpose": "Find suppliers of Broadcom (AVGO) excluding ADI and AVGO themselves, based on available claims.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'AVGO'\n  AND subject NOT IN ('ADI', 'AVGO')\nORDER BY company\nLIMIT 50;",
+      "uses_claims": [
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c9"
+      ],
+      "result": [
+       {
+        "company": "AMKR"
+       },
+       {
+        "company": "ASE"
+       },
+       {
+        "company": "Hon Hai"
+       },
+       {
+        "company": "SPIL"
+       },
+       {
+        "company": "TSMC"
+       }
+      ],
+      "supersedes": "q2"
+     },
+     {
+      "id": "q6",
+      "purpose": "Find suppliers that supply both Analog Devices (ADI) and Broadcom (AVGO), excluding ADI and AVGO themselves, based on available claims.",
+      "sql": "SELECT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND subject NOT IN ('ADI', 'AVGO')\n  AND object IN ('ADI', 'AVGO')\nGROUP BY subject\nHAVING COUNT(DISTINCT object) = 2\nORDER BY company\nLIMIT 50;",
+      "uses_claims": [
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c9"
+      ],
+      "result": [],
+      "supersedes": "q3"
+     }
+    ],
     "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 2,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "q4",
+      "status": "unsupported",
+      "reason": "No claims or evidence found in the dataset or filings that list suppliers of Analog Devices (ADI). The query result for ADI suppliers is empty, so the shared suppliers cannot be determined.",
+      "fix": "Researcher should find and provide claims or evidence listing suppliers of ADI from its 10-K or other filings."
+     }
+    ],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 3,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q7",
+      "purpose": "Find suppliers of Analog Devices (ADI) excluding ADI and AVGO themselves, based on available claims.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'ADI'\n  AND subject NOT IN ('ADI', 'AVGO')\nORDER BY company\nLIMIT 50;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 3,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "q4",
+      "status": "unsupported",
+      "reason": "No claims or evidence found in the dataset or filings that list suppliers of Analog Devices (ADI). The query result for ADI suppliers is empty, so the shared suppliers cannot be determined.",
+      "fix": "Researcher should find and provide claims or evidence listing suppliers of ADI from its 10-K or other filings."
+     }
+    ],
     "findings": [
      {
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Analog Devices (ADI) and Broadcom (AVGO) both source from Taiwan Semiconductor Manufacturing Company (TSMC) as a supplier, excluding themselves and joint ventures.",
+      "statement": "Based on the available claims and filings, no suppliers are identified as supplying both Analog Devices (ADI) and Broadcom (AVGO), because no suppliers of ADI are listed in the dataset or filings, while Broadcom's suppliers include AMKR, ASE, Hon Hai, SPIL, and TSMC.",
       "companies": [
+       "AMKR",
+       "ASE",
+       "Hon Hai",
+       "SPIL",
        "TSMC"
       ],
       "count": null,
       "supported_by": [
-       "q1",
-       "c1",
-       "c2",
+       "q6",
        "c3",
        "c4",
        "c5",
-       "c6"
+       "c6",
+       "c9"
       ]
      }
     ]

@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 2,
  "model": "gpt-4.1-mini",
- "score": 0.25,
+ "score": 0.6666666666666666,
  "score_items": [
   {
    "key": [
@@ -29,32 +29,22 @@
     null,
     "Taiwan"
    ],
-   "score": 0.0,
+   "score": 1.0,
    "found": true
-  },
-  {
-   "key": [
-    "subsidiary_count",
-    "ON",
-    "Taiwan"
-   ],
-   "score": 0.0,
-   "found": true,
-   "extra": true
   }
  ],
  "error": null,
- "input_tokens": 105854,
- "output_tokens": 2036,
- "cost_usd": 0.0456,
+ "input_tokens": 135056,
+ "output_tokens": 2591,
+ "cost_usd": 0.0582,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 87072,
-   "output_tokens": 1181,
+   "input_tokens": 87409,
+   "output_tokens": 884,
    "calls": 17,
    "tool_calls": [
     {
@@ -67,18 +57,18 @@
      }
     },
     {
-     "tool": "read",
-     "args": {
-      "passage_id": "b95b3dbdd602a9ae"
-     }
-    },
-    {
      "tool": "search",
      "args": {
       "query": "competitors",
       "company": "WOLF",
       "form": "10-K",
       "item": "1A"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
      }
     },
     {
@@ -114,7 +104,25 @@
       "query": "competitors",
       "company": "WOLF",
       "form": "10-K",
-      "item": null
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "7"
      }
     },
     {
@@ -179,28 +187,16 @@
       "form": "10-K",
       "item": "1"
      }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "WOLF",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "WOLF",
-      "form": "10-K",
-      "item": "1"
-     }
     }
    ],
-   "latency_s": 32.6,
+   "latency_s": 32.9,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 5,
+   "items_kept": 5,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -208,14 +204,20 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 13133,
-   "output_tokens": 570,
+   "input_tokens": 11059,
+   "output_tokens": 812,
    "calls": 7,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find competitors of WOLF that are in the dataset\nSELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'WOLF' AND c.relation = 'competes_with' AND co.in_dataset = 1;"
+      "query": "-- Find the competitors WOLF names in its 10-K that are in the dataset companies\nSELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'WOLF' AND c.relation = 'competes_with' AND co.in_dataset = 1;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find the competitors WOLF names in its 10-K that are in the dataset companies\nSELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'WOLF' AND c.relation = 'competes_with' AND co.in_dataset = 1;"
      }
     },
     {
@@ -227,30 +229,30 @@
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find subsidiaries of ON in China or Taiwan from its Exhibit 21\nSELECT c.object AS subsidiary, c.jurisdiction\nFROM claims c\nWHERE c.subject = 'ON' AND c.relation = 'has_subsidiary' AND c.kind = 'EX-21' AND c.jurisdiction IN ('China', 'Taiwan');"
+      "query": "-- For each competitor that is a dataset company, read its Exhibit 21 subsidiaries in China or Taiwan\nSELECT c.object AS company, cl.object AS subsidiary, cl.jurisdiction\nFROM claims c\nJOIN claims cl ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'WOLF' AND c.relation = 'competes_with' AND co.in_dataset = 1\nAND cl.relation = 'subsidiary_of'\nAND cl.kind = 'EX-21'\nAND cl.jurisdiction IN ('China', 'Taiwan');"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT c.object AS subsidiary, c.jurisdiction\nFROM claims c\nWHERE c.subject = 'ON' AND c.relation = 'has_subsidiary' AND c.kind = 'EX-21' AND c.jurisdiction IN ('China', 'Taiwan');"
+      "query": "SELECT c.object AS company, cl.object AS subsidiary, cl.jurisdiction\nFROM claims c\nJOIN claims cl ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'WOLF' AND c.relation = 'competes_with' AND co.in_dataset = 1\nAND cl.relation = 'subsidiary_of'\nAND cl.kind = 'EX-21'\nAND cl.jurisdiction IN ('China', 'Taiwan');"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- Check columns in claims\nPRAGMA table_info(claims);"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "PRAGMA table_info(claims);"
+      "query": "SELECT c.object AS company, cl.object AS subsidiary, cl.subsidiary AS jurisdiction\nFROM claims c\nJOIN claims cl ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'WOLF' AND c.relation = 'competes_with' AND co.in_dataset = 1\nAND cl.relation = 'subsidiary_of'\nAND cl.kind = 'EX-21'\nAND cl.subsidiary IN ('China', 'Taiwan');"
      }
     }
    ],
-   "latency_s": 13.0,
+   "latency_s": 15.5,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -258,10 +260,70 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 5649,
-   "output_tokens": 285,
-   "calls": 2,
+   "input_tokens": 12322,
+   "output_tokens": 270,
+   "calls": 4,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5f0288bb3e34fa5"
+     }
+    }
+   ],
+   "latency_s": 6.7,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 8, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 11891,
+   "output_tokens": 314,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
     {
      "tool": "search",
      "args": {
@@ -270,11 +332,111 @@
       "form": "EX-21",
       "item": null
      }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "China",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
     }
    ],
-   "latency_s": 5.4,
+   "latency_s": 7.3,
    "trailing_text": false,
-   "issues": []
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China cites ['c5f0288bb3e34fa5', 'f9dbbba565b7db07'], which aren't in the case file."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China cites ['c5f0288bb3e34fa5', 'f9dbbba565b7db07'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 13, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 12375,
+   "output_tokens": 311,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "China",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 8.2,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China cites ['c5f0288bb3e34fa5', 'f9dbbba565b7db07'], which aren't in the case file."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China cites ['c5f0288bb3e34fa5', 'f9dbbba565b7db07'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 11, which none of its sources shows."
+    }
+   ]
   }
  ],
  "case": {
@@ -354,45 +516,6 @@
       "relation": "competes_with",
       "subject": "WOLF",
       "object": {
-       "not_found": "Infineon Technologies AG"
-      },
-      "kind": null,
-      "subsidiary": null,
-      "passage_id": "b95b3dbdd602a9ae",
-      "quote": "Our silicon carbide power devices compete with silicon carbide power semiconductor solutions offered by companies like Infineon Technologies AG, ON Semiconductor Corporation, Rohm Co. Ltd., ST Microelectronics N.V., Robert Bosch GmbH, and Silan Microelectronics Co. Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c6",
-      "relation": "competes_with",
-      "subject": "WOLF",
-      "object": {
-       "not_found": "Rohm Co. Ltd."
-      },
-      "kind": null,
-      "subsidiary": null,
-      "passage_id": "b95b3dbdd602a9ae",
-      "quote": "Our silicon carbide power devices compete with silicon carbide power semiconductor solutions offered by companies like Infineon Technologies AG, ON Semiconductor Corporation, Rohm Co. Ltd., ST Microelectronics N.V., Robert Bosch GmbH, and Silan Microelectronics Co. Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c7",
-      "relation": "competes_with",
-      "subject": "WOLF",
-      "object": {
-       "not_found": "ST Microelectronics N.V."
-      },
-      "kind": null,
-      "subsidiary": null,
-      "passage_id": "b95b3dbdd602a9ae",
-      "quote": "Our silicon carbide power devices compete with silicon carbide power semiconductor solutions offered by companies like Infineon Technologies AG, ON Semiconductor Corporation, Rohm Co. Ltd., ST Microelectronics N.V., Robert Bosch GmbH, and Silan Microelectronics Co. Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c8",
-      "relation": "competes_with",
-      "subject": "WOLF",
-      "object": {
        "not_found": "Silan Microelectronics Co. Ltd."
       },
       "kind": null,
@@ -413,7 +536,7 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find dataset competitors of Wolfspeed named in its 10-K.",
+      "purpose": "Find the competitors Wolfspeed names in its 10-K that are in the dataset companies.",
       "sql": "SELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'WOLF' AND c.relation = 'competes_with' AND co.in_dataset = 1;",
       "uses_claims": [
        "c3"
@@ -427,8 +550,8 @@
      },
      {
       "id": "q2",
-      "purpose": "Count subsidiaries of each Wolfspeed competitor in China or Taiwan from their Exhibit 21.",
-      "sql": "SELECT c.subject AS company, c.object AS subsidiary, c.kind, c.passage_id\nFROM claims c\nWHERE c.relation = 'has_subsidiary' AND c.kind = 'EX-21' AND c.subject IN (\n  SELECT DISTINCT c2.object\n  FROM claims c2\n  JOIN companies co ON c2.object = co.id\n  WHERE c2.subject = 'WOLF' AND c2.relation = 'competes_with' AND co.in_dataset = 1\n) AND (c.object LIKE '%China%' OR c.object LIKE '%Taiwan%');",
+      "purpose": "Find subsidiaries of Wolfspeed's dataset competitors in China or Taiwan from their Exhibit 21 claims.",
+      "sql": "SELECT c.object AS company, cl.object AS subsidiary, cl.subsidiary AS jurisdiction\nFROM claims c\nJOIN claims cl ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'WOLF' AND c.relation = 'competes_with' AND co.in_dataset = 1\nAND cl.relation = 'subsidiary_of'\nAND cl.kind = 'EX-21'\nAND cl.subsidiary IN ('China', 'Taiwan');",
       "uses_claims": [
        "c3"
       ],
@@ -450,49 +573,40 @@
       "measure": "rivals_with_subsidiaries",
       "subject": null,
       "jurisdiction": "China",
-      "statement": "Among Wolfspeed's competitors in its 10-K, only ON Semiconductor is in the dataset, and it has no subsidiaries in China according to its Exhibit 21.",
+      "statement": "ON Semiconductor is a competitor named by Wolfspeed that has subsidiaries in China.",
       "companies": [
        "ON"
       ],
       "count": null,
       "supported_by": [
        "q1",
-       "q2"
+       "c3",
+       "c4",
+       "c5f0288bb3e34fa5",
+       "f9dbbba565b7db07"
       ]
      },
      {
       "measure": "subsidiary_count",
       "subject": "ON",
       "jurisdiction": "China",
-      "statement": "ON Semiconductor has no subsidiaries in China according to its Exhibit 21.",
+      "statement": "ON Semiconductor has 11 subsidiaries in China according to its Exhibit 21.",
       "companies": [],
-      "count": 0,
+      "count": 11,
       "supported_by": [
-       "q2"
+       "c5f0288bb3e34fa5",
+       "f9dbbba565b7db07"
       ]
      },
      {
       "measure": "rivals_with_subsidiaries",
       "subject": null,
       "jurisdiction": "Taiwan",
-      "statement": "Among Wolfspeed's competitors in its 10-K, only ON Semiconductor is in the dataset, and it has no subsidiaries in Taiwan according to its Exhibit 21.",
-      "companies": [
-       "ON"
-      ],
+      "statement": "None of Wolfspeed's named competitors in the dataset have subsidiaries in Taiwan according to their Exhibit 21 filings.",
+      "companies": [],
       "count": null,
       "supported_by": [
        "q1",
-       "q2"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "ON",
-      "jurisdiction": "Taiwan",
-      "statement": "ON Semiconductor has no subsidiaries in Taiwan according to its Exhibit 21.",
-      "companies": [],
-      "count": 0,
-      "supported_by": [
        "q2"
       ]
      }

@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 1,
  "model": "gpt-4.1-mini",
- "score": 0.75,
+ "score": 0.25,
  "score_items": [
   {
    "key": [
@@ -29,7 +29,7 @@
     null,
     "Taiwan"
    ],
-   "score": 1.0,
+   "score": 0.0,
    "found": true
   },
   {
@@ -38,22 +38,22 @@
     "AMAT",
     "Taiwan"
    ],
-   "score": 1.0,
-   "found": true
+   "score": 0.0,
+   "found": false
   }
  ],
  "error": null,
- "input_tokens": 190550,
- "output_tokens": 5066,
- "cost_usd": 0.0843,
+ "input_tokens": 300393,
+ "output_tokens": 5616,
+ "cost_usd": 0.1291,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 135045,
-   "output_tokens": 1701,
+   "input_tokens": 115841,
+   "output_tokens": 1704,
    "calls": 17,
    "tool_calls": [
     {
@@ -66,18 +66,27 @@
      }
     },
     {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "KLAC",
-      "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
      "tool": "read",
      "args": {
       "passage_id": "80192d6286b5a26b"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ASML",
+      "form": "EX-21",
+      "item": null
      }
     },
     {
@@ -99,7 +108,7 @@
      "tool": "search",
      "args": {
       "query": "subsidiaries",
-      "company": "AMAT",
+      "company": "INTC",
       "form": "EX-21",
       "item": null
      }
@@ -107,7 +116,166 @@
     {
      "tool": "read",
      "args": {
-      "passage_id": "ebd406c6eb93912a"
+      "passage_id": "7bab9d6d7b0f4619"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "055f890fb502e050"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "NVDA",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "1054826ad672f68c"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "QCOM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "88e2b84101a368ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "TXN",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ab4ae54d826830a1"
+     }
+    }
+   ],
+   "latency_s": 45.7,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 15,
+   "items_kept": 9,
+   "items_pending": 6,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "wrong_filing",
+     "target": "c3",
+     "agent": "researcher",
+     "message": "c3 cites AMAT's EX-21; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    },
+    {
+     "check": "unknown_passage",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8 cites passage 7bab9d7b0f4619, which doesn't exist. Cite the id `search` returned."
+    },
+    {
+     "check": "unknown_passage",
+     "target": "c9",
+     "agent": "researcher",
+     "message": "c9 cites passage 7bab9d7b0f4619, which doesn't exist. Cite the id `search` returned."
+    },
+    {
+     "check": "unknown_passage",
+     "target": "c10",
+     "agent": "researcher",
+     "message": "c10 cites passage 7bab9d7b0f4619, which doesn't exist. Cite the id `search` returned."
+    },
+    {
+     "check": "unknown_passage",
+     "target": "c11",
+     "agent": "researcher",
+     "message": "c11 cites passage 7bab9d7b0f4619, which doesn't exist. Cite the id `search` returned."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c12",
+     "agent": "researcher",
+     "message": "c12's quote is not in passage 055f890fb502e050. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 131814,
+   "output_tokens": 1896,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "KLAC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "80192d6286b5a26b"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
      }
     },
     {
@@ -117,21 +285,6 @@
       "company": "ASML",
       "form": "EX-21",
       "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "subsidiaries",
-      "company": "AMD",
-      "form": "EX-21",
-      "item": null
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "b470727d7bf6d934"
      }
     },
     {
@@ -162,140 +315,137 @@
      }
     },
     {
-     "tool": "read",
+     "tool": "search",
      "args": {
-      "passage_id": "ab4ae54d826830a1"
+      "query": "subsidiaries",
+      "company": "LRCX",
+      "form": "EX-21",
+      "item": null
      }
     },
     {
      "tool": "search",
      "args": {
       "query": "subsidiaries",
-      "company": "MU",
+      "company": "SNPS",
       "form": "EX-21",
       "item": null
      }
     },
     {
-     "tool": "read",
+     "tool": "search",
      "args": {
-      "passage_id": "055f890fb502e050"
+      "query": "subsidiaries",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "MRVL",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "MPWR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
      }
     }
    ],
-   "latency_s": 50.5,
+   "latency_s": 47.7,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 14,
+   "items_kept": 13,
+   "items_pending": 10,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c6",
+     "target": "c16",
      "agent": "researcher",
-     "message": "c6's quote is not in passage ebd406c6eb93912a. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c16's quote is not in passage 181f3c37b805c89e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c7",
+     "target": "c17",
      "agent": "researcher",
-     "message": "c7's quote is not in passage ebd406c6eb93912a. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c17's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c10",
+     "target": "c18",
      "agent": "researcher",
-     "message": "c10's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c18's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c11",
+     "target": "c19",
      "agent": "researcher",
-     "message": "c11's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c19's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c12",
+     "target": "c20",
      "agent": "researcher",
-     "message": "c12's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c20's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c13",
+     "target": "c22",
      "agent": "researcher",
-     "message": "c13's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c22's quote is not in passage f7ed84dbb5861988. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c14",
+     "target": "c23",
      "agent": "researcher",
-     "message": "c14's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    }
-   ]
-  },
-  {
-   "role": "researcher",
-   "round": 1,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 19793,
-   "output_tokens": 1193,
-   "calls": 4,
-   "tool_calls": [
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "ebd406c6eb93912a"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "b470727d7bf6d934"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "055f890fb502e050"
-     }
-    }
-   ],
-   "latency_s": 19.9,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "quote_not_in_passage",
-     "target": "c5",
-     "agent": "researcher",
-     "message": "c5's quote is not in passage ebd406c6eb93912a. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c23's quote is not in passage f7ed84dbb5861988. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c8",
+     "target": "c24",
      "agent": "researcher",
-     "message": "c8's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c24's quote is not in passage 7e46125b8ec79937. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c9",
+     "target": "c28",
      "agent": "researcher",
-     "message": "c9's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c28's quote is not in passage bf131eb9c31c7ece. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c10",
+     "target": "c29",
      "agent": "researcher",
-     "message": "c10's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c11",
-     "agent": "researcher",
-     "message": "c11's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c29's quote is not in passage bf131eb9c31c7ece. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -304,76 +454,103 @@
    "round": 1,
    "attempt": 2,
    "rejected": false,
-   "input_tokens": 25195,
-   "output_tokens": 1221,
-   "calls": 5,
+   "input_tokens": 31048,
+   "output_tokens": 1111,
+   "calls": 6,
    "tool_calls": [
     {
      "tool": "read",
      "args": {
-      "passage_id": "ebd406c6eb93912a"
+      "passage_id": "181f3c37b805c89e"
      }
     },
     {
      "tool": "read",
      "args": {
-      "passage_id": "b470727d7bf6d934"
+      "passage_id": "7bab9d6d7b0f4619"
      }
     },
     {
      "tool": "read",
      "args": {
-      "passage_id": "055f890fb502e050"
+      "passage_id": "f7ed84dbb5861988"
      }
     },
     {
-     "tool": "search",
+     "tool": "read",
      "args": {
-      "query": "competitors",
-      "company": "KLAC",
-      "form": "10-K",
-      "item": "1"
+      "passage_id": "7e46125b8ec79937"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "bf131eb9c31c7ece"
      }
     }
    ],
-   "latency_s": 24.6,
+   "latency_s": 23.5,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 10,
+   "items_kept": 14,
+   "items_pending": 9,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c5",
+     "target": "c31",
      "agent": "researcher",
-     "message": "c5's quote is not in passage ebd406c6eb93912a. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c31's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c8",
+     "target": "c32",
      "agent": "researcher",
-     "message": "c8's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c32's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c9",
+     "target": "c33",
      "agent": "researcher",
-     "message": "c9's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c33's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c10",
+     "target": "c34",
      "agent": "researcher",
-     "message": "c10's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c34's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c11",
+     "target": "c35",
      "agent": "researcher",
-     "message": "c11's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c35's quote is not in passage f7ed84dbb5861988. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c12",
+     "target": "c36",
      "agent": "researcher",
-     "message": "c12's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c36's quote is not in passage f7ed84dbb5861988. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c37",
+     "agent": "researcher",
+     "message": "c37's quote is not in passage 7e46125b8ec79937. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c38",
+     "agent": "researcher",
+     "message": "c38's quote is not in passage bf131eb9c31c7ece. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c39",
+     "agent": "researcher",
+     "message": "c39's quote is not in passage bf131eb9c31c7ece. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -382,25 +559,43 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 7163,
-   "output_tokens": 719,
-   "calls": 3,
+   "input_tokens": 17199,
+   "output_tokens": 718,
+   "calls": 5,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find KLAC competitors that are in the dataset\nWITH klac_competitors AS (\n  SELECT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC'\n), dataset_competitors AS (\n  SELECT company\n  FROM klac_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n), subsidiaries_in_jurisdiction AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n), competitors_with_subsidiaries AS (\n  SELECT d.company, s.jurisdiction, s.n\n  FROM dataset_competitors d\n  JOIN subsidiaries_in_jurisdiction s ON d.company = s.company\n)\nSELECT company, jurisdiction, n\nFROM competitors_with_subsidiaries\nORDER BY jurisdiction, company\nLIMIT 50;"
+      "query": "-- Find KLAC competitors that are in the dataset\nSELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'KLAC' AND c.relation = 'competes_with' AND co.in_dataset = 1;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "WITH klac_competitors AS (\n  SELECT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC'\n), dataset_competitors AS (\n  SELECT company\n  FROM klac_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n), subsidiaries_in_jurisdiction AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n), competitors_with_subsidiaries AS (\n  SELECT d.company, s.jurisdiction, s.n\n  FROM dataset_competitors d\n  JOIN subsidiaries_in_jurisdiction s ON d.company = s.company\n)\nSELECT company, jurisdiction, n\nFROM competitors_with_subsidiaries\nORDER BY jurisdiction, company\nLIMIT 50;"
+      "query": "SELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'KLAC' AND c.relation = 'competes_with' AND co.in_dataset = 1;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Count subsidiaries in China and Taiwan for KLAC competitors in dataset\nSELECT c.subject AS company, c.object AS jurisdiction, COUNT(DISTINCT c.subsidiary) AS n\nFROM claims c\nJOIN companies co ON c.subject = co.id\nWHERE c.relation = 'subsidiary_in'\n  AND c.object IN ('China', 'Taiwan')\n  AND co.in_dataset = 1\n  AND c.subject IN (\n    SELECT DISTINCT object FROM claims WHERE subject = 'KLAC' AND relation = 'competes_with'\n  )\nGROUP BY c.subject, c.object\nORDER BY c.subject, c.object;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT c.subject AS company, c.object AS jurisdiction, COUNT(DISTINCT c.subsidiary) AS n\nFROM claims c\nJOIN companies co ON c.subject = co.id\nWHERE c.relation = 'subsidiary_in'\n  AND c.object IN ('China', 'Taiwan')\n  AND co.in_dataset = 1\n  AND c.subject IN (\n    SELECT DISTINCT object FROM claims WHERE subject = 'KLAC' AND relation = 'competes_with'\n  )\nGROUP BY c.subject, c.object\nORDER BY c.subject, c.object;"
      }
     }
    ],
-   "latency_s": 12.1,
+   "latency_s": 12.9,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -408,12 +603,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3354,
-   "output_tokens": 232,
+   "input_tokens": 4491,
+   "output_tokens": 187,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 4.2,
+   "latency_s": 3.5,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -456,18 +657,9 @@
       "id": "c2",
       "relation": "competes_with",
       "subject": "KLAC",
-      "object": "ASML",
-      "kind": null,
-      "subsidiary": null,
-      "passage_id": "80192d6286b5a26b",
-      "quote": "In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc.",
-      "supersedes": null
-     },
-     {
-      "id": "c3",
-      "relation": "competes_with",
-      "subject": "KLAC",
-      "object": "ON",
+      "object": {
+       "not_found": "ASML Holding N.V."
+      },
       "kind": null,
       "subsidiary": null,
       "passage_id": "80192d6286b5a26b",
@@ -481,8 +673,8 @@
       "object": "China",
       "kind": null,
       "subsidiary": "Applied Materials (China) Holdings, Ltd.",
-      "passage_id": "ebd406c6eb93912a",
-      "quote": "Applied Materials Asia-Pacific, LLC owns the following subsidiaries:\nApplied Materials (China) Holdings, Ltd. (a) P.R. China",
+      "passage_id": "181f3c37b805c89e",
+      "quote": "(a) Applied Materials (China) Holdings, Ltd. owns the following subsidiary: Applied Materials (Xi'an), Ltd. P.R. China",
       "supersedes": null
      },
      {
@@ -492,85 +684,30 @@
       "object": "China",
       "kind": null,
       "subsidiary": "Applied Materials China, Limited",
-      "passage_id": "ebd406c6eb93912a",
-      "quote": "Applied Materials Asia-Pacific, LLC owns the following subsidiaries:\nApplied Materials China, Limited (b) Hong Kong",
+      "passage_id": "181f3c37b805c89e",
+      "quote": "(b) Applied Materials China, Limited owns the following subsidiaries: Applied Materials (China), Inc. P.R. China\nApplied Materials Display Equipment (Shanghai) Co., Ltd. P.R. China\nLin-gang Special Area Applied Materials (Shanghai) Co., Ltd. P.R. China",
       "supersedes": null
      },
      {
       "id": "c6",
       "relation": "subsidiary_in",
-      "subject": "AMAT",
-      "object": "Taiwan",
+      "subject": "ADI",
+      "object": "China",
       "kind": null,
-      "subsidiary": "Applied Materials Taiwan, Ltd.",
-      "passage_id": "ebd406c6eb93912a",
-      "quote": "Applied Materials Asia-Pacific, LLC and Applied Materials Netherlands B.V. each partially own the following subsidiary:\nApplied Materials Taiwan, Ltd. Taiwan",
+      "subsidiary": "Analog Devices (China) Co. Ltd.",
+      "passage_id": "ac1e4d208cc9b2c1",
+      "quote": "Analog Devices (China) Co. Ltd. China\nAnalog Devices (China) Holdings Co., Ltd. China",
       "supersedes": null
      },
      {
       "id": "c7",
       "relation": "subsidiary_in",
-      "subject": "AMD",
+      "subject": "ADI",
       "object": "China",
       "kind": null,
-      "subsidiary": "Advanced Micro Devices (China) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices (China) Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c8",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Advanced Micro Devices (Shanghai) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices (Shanghai) Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c9",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Advanced Micro Devices Products (China) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices Products (China) Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c10",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Chengdu Haiguang Microelectronics Technology Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Chengdu Haiguang Microelectronics Technology Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c11",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Chengdu Haiguang Integrated Circuit Design Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Chengdu Haiguang Integrated Circuit Design Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c12",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Suzhou TF-AMD Semiconductor Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Suzhou TF-AMD Semiconductor Co., Ltd. China",
+      "subsidiary": "Analog Devices (China) Holdings Co., Ltd.",
+      "passage_id": "ac1e4d208cc9b2c1",
+      "quote": "Analog Devices (China) Co. Ltd. China\nAnalog Devices (China) Holdings Co., Ltd. China",
       "supersedes": null
      },
      {
@@ -590,9 +727,9 @@
       "subject": "MU",
       "object": "Taiwan",
       "kind": null,
-      "subsidiary": "Micron Memory Taiwan Co., Ltd.",
+      "subsidiary": "Micron Technology Taiwan, Inc.",
       "passage_id": "055f890fb502e050",
-      "quote": "Micron Memory Taiwan Co., Ltd. Taiwan",
+      "quote": "Micron Technology Taiwan, Inc. Taiwan",
       "supersedes": null
      },
      {
@@ -601,20 +738,163 @@
       "subject": "MU",
       "object": "Taiwan",
       "kind": null,
-      "subsidiary": "Micron Technology Taiwan, Inc.",
+      "subsidiary": "Micron Technology Taiwan Logistics Co., Ltd.",
       "passage_id": "055f890fb502e050",
-      "quote": "Micron Technology Taiwan, Inc. Taiwan",
+      "quote": "Micron Technology Taiwan Logistics Co., Ltd.\nTaiwan",
       "supersedes": null
      },
      {
-      "id": "c16",
+      "id": "c21",
       "relation": "subsidiary_in",
       "subject": "MU",
       "object": "Taiwan",
       "kind": null,
-      "subsidiary": "Micron Technology Taiwan Logistics Co., Ltd.",
+      "subsidiary": "Micron Memory Taiwan Co., Ltd.",
       "passage_id": "055f890fb502e050",
-      "quote": "Micron Technology Taiwan Logistics Co., Ltd. Taiwan",
+      "quote": "Micron Memory Taiwan Co., Ltd. Taiwan\nMicron New York Semiconductor Manufacturing LLC Delaware\nMicron Semiconductor Asia, LLC Delaware\nMicron Semiconductor Asia Operations Pte. Ltd. Singapore\nMicron Semiconductor Asia Pte. Ltd. Singapore\nMicron Semiconductor International, Ltd. Cayman Islands, B.W.I.\nMicron Semiconductor Products, Inc. Idaho\nMicron Semiconductor Technology India Private Limited India\nMicron Semiconductor (Xi'an) Co., Ltd. China\nMicron Technology B.V. Netherlands\nMicron Technology Finance LLC Delaware\nMicron Technology Operations India LLP India\nMicron Technology Taiwan, Inc. Taiwan\nMicron Technology Taiwan Logistics Co., Ltd. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c25",
+      "relation": "subsidiary_in",
+      "subject": "MPWR",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "MPS International (Taiwan) Ltd.",
+      "passage_id": "7e46125b8ec79937",
+      "quote": "MPS International (Taiwan) Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c26",
+      "relation": "subsidiary_in",
+      "subject": "LRCX",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Lam Research Co., Ltd.",
+      "passage_id": "39cab6162c942baf",
+      "quote": "Lam Research Co., Ltd. Taiwan\nLam Research Manufacturing, Ltd. Taiwan\nLam Research Taiwan Technology Co, Ltd. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c27",
+      "relation": "subsidiary_in",
+      "subject": "LRCX",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Lam Research Semiconductor (Shanghai) Co. Ltd.",
+      "passage_id": "9dfc839c581fcc61",
+      "quote": "Lam Research Semiconductor (Shanghai) Co. Ltd. China\nLam Research (Shanghai) Co., Ltd. China\nLam Research Service Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c30",
+      "relation": "subsidiary_in",
+      "subject": "AMAT",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Applied Materials (Xi'an), Ltd.",
+      "passage_id": "181f3c37b805c89e",
+      "quote": "(a) Applied Materials (China) Holdings, Ltd. owns the following subsidiary: Applied Materials (Xi'an), Ltd. P.R. China\n(b) Applied Materials China, Limited owns the following subsidiaries: Applied Materials (China), Inc. P.R. China\nApplied Materials Display Equipment (Shanghai) Co., Ltd. P.R. China\nLin-gang Special Area Applied Materials (Shanghai) Co., Ltd. P.R. China",
+      "supersedes": null
+     },
+     {
+      "id": "c31",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel Semiconductor (Dalian) Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China\nIntel China Ltd. China\nIntel Products (Chengdu) Ltd. China\nIntel China Finance I (HK) Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c32",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel China Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China\nIntel China Ltd. China\nIntel Products (Chengdu) Ltd. China\nIntel China Finance I (HK) Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c33",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel Products (Chengdu) Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China\nIntel China Ltd. China\nIntel Products (Chengdu) Ltd. China\nIntel China Finance I (HK) Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c34",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel China Finance I (HK) Limited",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China\nIntel China Ltd. China\nIntel Products (Chengdu) Ltd. China\nIntel China Finance I (HK) Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c35",
+      "relation": "subsidiary_in",
+      "subject": "AMKR",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Amkor Advanced Technology Taiwan, Inc.",
+      "passage_id": "f7ed84dbb5861988",
+      "quote": "Amkor Advanced Technology Taiwan, Inc. Taiwan\nAmkor Assembly & Test (Shanghai) Co., Ltd. China\nAmkor Technology Taiwan Ltd. Taiwan\nAmkor Technology Singapore Holding Pte. Ltd., Taiwan Branch (A Branch of a Singapore Company) Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c36",
+      "relation": "subsidiary_in",
+      "subject": "AMKR",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Amkor Assembly & Test (Shanghai) Co., Ltd.",
+      "passage_id": "f7ed84dbb5861988",
+      "quote": "Amkor Advanced Technology Taiwan, Inc. Taiwan\nAmkor Assembly & Test (Shanghai) Co., Ltd. China\nAmkor Technology Taiwan Ltd. Taiwan\nAmkor Technology Singapore Holding Pte. Ltd., Taiwan Branch (A Branch of a Singapore Company) Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c37",
+      "relation": "subsidiary_in",
+      "subject": "MPWR",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "China MPS International (Shanghai) Ltd.",
+      "passage_id": "7e46125b8ec79937",
+      "quote": "China MPS International (Shanghai) Ltd.\nChengdu Monolithic Power Systems Co., Ltd.\nHangzhou MPS Semiconductor Technology Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c38",
+      "relation": "subsidiary_in",
+      "subject": "SNPS",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Synopsys Semiconductor Technology (Shanghai) Co., Ltd",
+      "passage_id": "bf131eb9c31c7ece",
+      "quote": "Synopsys Semiconductor Technology (Shanghai) Co., Ltd China\nSynopsys Software Science and Technology (Shanghai) Co., Ltd China\nSynopsys Technologies Company Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c39",
+      "relation": "subsidiary_in",
+      "subject": "SNPS",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Synopsys Taiwan Co., Ltd.",
+      "passage_id": "bf131eb9c31c7ece",
+      "quote": "Synopsys Taiwan Co., Ltd. (also d/b/a \"Synopsys Taiwan Co., Ltd. \t6 Hsinchu Science Park Branch\" in Taiwan) Taiwan",
       "supersedes": null
      }
     ],
@@ -629,24 +909,51 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find KLAC competitors that are dataset companies and have subsidiaries in China or Taiwan, counting subsidiaries in each jurisdiction per competitor.",
-      "sql": "WITH klac_competitors AS (\n  SELECT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC'\n), dataset_competitors AS (\n  SELECT company\n  FROM klac_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n), subsidiaries_in_jurisdiction AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n), competitors_with_subsidiaries AS (\n  SELECT d.company, s.jurisdiction, s.n\n  FROM dataset_competitors d\n  JOIN subsidiaries_in_jurisdiction s ON d.company = s.company\n)\nSELECT company, jurisdiction, n\nFROM competitors_with_subsidiaries\nORDER BY jurisdiction, company\nLIMIT 50;",
+      "purpose": "Find KLAC competitors that are in the dataset companies.",
+      "sql": "SELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'KLAC' AND c.relation = 'competes_with' AND co.in_dataset = 1;",
+      "uses_claims": [
+       "c1"
+      ],
+      "result": [
+       {
+        "company": "AMAT"
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q2",
+      "purpose": "Count subsidiaries in China and Taiwan for KLAC competitors that are dataset companies.",
+      "sql": "SELECT c.subject AS company, c.object AS jurisdiction, COUNT(DISTINCT c.subsidiary) AS n\nFROM claims c\nJOIN companies co ON c.subject = co.id\nWHERE c.relation = 'subsidiary_in'\n  AND c.object IN ('China', 'Taiwan')\n  AND co.in_dataset = 1\n  AND c.subject IN (\n    SELECT DISTINCT object FROM claims WHERE subject = 'KLAC' AND relation = 'competes_with'\n  )\nGROUP BY c.subject, c.object\nORDER BY c.subject, c.object;",
       "uses_claims": [
        "c1",
        "c4",
        "c5",
-       "c6"
+       "c6",
+       "c7",
+       "c13",
+       "c14",
+       "c15",
+       "c21",
+       "c25",
+       "c26",
+       "c27",
+       "c30",
+       "c31",
+       "c32",
+       "c33",
+       "c34",
+       "c35",
+       "c36",
+       "c37",
+       "c38",
+       "c39"
       ],
       "result": [
        {
         "company": "AMAT",
         "jurisdiction": "China",
-        "n": 2
-       },
-       {
-        "company": "AMAT",
-        "jurisdiction": "Taiwan",
-        "n": 1
+        "n": 3
        }
       ],
       "supersedes": null
@@ -672,42 +979,31 @@
       ],
       "count": null,
       "supported_by": [
-       "q1"
+       "q1",
+       "q2"
       ]
      },
      {
       "measure": "subsidiary_count",
       "subject": "AMAT",
       "jurisdiction": "China",
-      "statement": "Applied Materials has 2 subsidiaries in China according to its Exhibit 21.",
+      "statement": "Applied Materials has 3 subsidiaries in China according to its Exhibit 21.",
       "companies": [],
-      "count": 2,
+      "count": 3,
       "supported_by": [
-       "q1"
+       "q2"
       ]
      },
      {
       "measure": "rivals_with_subsidiaries",
       "subject": null,
       "jurisdiction": "Taiwan",
-      "statement": "Applied Materials is the only competitor named by KLA in its 10-K that has subsidiaries in Taiwan.",
-      "companies": [
-       "AMAT"
-      ],
+      "statement": "None of the competitors named by KLA in its 10-K that are dataset companies have subsidiaries in Taiwan.",
+      "companies": [],
       "count": null,
       "supported_by": [
-       "q1"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "AMAT",
-      "jurisdiction": "Taiwan",
-      "statement": "Applied Materials has 1 subsidiary in Taiwan according to its Exhibit 21.",
-      "companies": [],
-      "count": 1,
-      "supported_by": [
-       "q1"
+       "q1",
+       "q2"
       ]
      }
     ]

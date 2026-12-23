@@ -86,7 +86,7 @@ ROLE = {
 }
 
 TYPED = {
-    "researcher": ("Return your facts as claims. Every company is an id from the list in the schema (tickers for "
+    "researcher": ("Return your facts as claims, each fact once. Every company is an id from the list in the schema (tickers for "
                    "the 26; short names such as 'TSMC', 'Samsung Electronics', 'Hon Hai' for others); a company "
                    "not on the list is {\"not_found\": \"<its name>\"}. passage_id is the id `search` returned; "
                    "quote is copied from that passage ('...' may cut words). To fix a claim, return a new one "

@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 2,
  "model": "gpt-4.1-mini",
- "score": 0.5,
+ "score": 0.625,
  "score_items": [
   {
    "key": [
@@ -20,31 +20,52 @@
     null,
     null
    ],
-   "score": 0.0,
+   "score": 0.25,
    "found": true
   }
  ],
  "error": null,
- "input_tokens": 235511,
- "output_tokens": 2611,
- "cost_usd": 0.0984,
+ "input_tokens": 275853,
+ "output_tokens": 5035,
+ "cost_usd": 0.1184,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 221805,
-   "output_tokens": 1187,
+   "input_tokens": 158925,
+   "output_tokens": 1356,
    "calls": 17,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "query": "suppliers",
       "company": "LSCC",
       "form": "10-K",
       "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
      }
     },
     {
@@ -54,6 +75,12 @@
       "company": null,
       "form": "10-K",
       "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
      }
     },
     {
@@ -95,6 +122,24 @@
     {
      "tool": "search",
      "args": {
+      "query": "UMC customers",
+      "company": "UMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "UMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
       "query": "TSMC customers",
       "company": null,
       "form": "10-K",
@@ -122,75 +167,51 @@
     {
      "tool": "search",
      "args": {
-      "query": "TSMC customers",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
       "query": "foundry customers",
       "company": "UMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "UMC customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
-      "company": null,
       "form": "10-K",
       "item": "1"
      }
     }
    ],
-   "latency_s": 35.9,
+   "latency_s": 40.8,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 8,
+   "items_kept": 3,
+   "items_pending": 5,
+   "dropped_on_check": 0,
    "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c1",
+     "agent": "researcher",
+     "message": "c1's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
     {
      "check": "quote_not_in_passage",
      "target": "c3",
      "agent": "researcher",
-     "message": "c3's quote is not in passage b3716c195d22f5a5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c3's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c5",
+     "agent": "researcher",
+     "message": "c5's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c6",
+     "agent": "researcher",
+     "message": "c6's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -199,39 +220,196 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 7180,
-   "output_tokens": 755,
-   "calls": 2,
+   "input_tokens": 17046,
+   "output_tokens": 741,
+   "calls": 4,
    "tool_calls": [
     {
      "tool": "read",
      "args": {
-      "passage_id": "b3716c195d22f5a5"
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
      }
     }
    ],
-   "latency_s": 15.5,
+   "latency_s": 31.9,
+   "trailing_text": true,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 3,
+   "items_pending": 1,
+   "dropped_on_check": 4,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c9",
+     "agent": "researcher",
+     "message": "c9's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 81116,
+   "output_tokens": 1984,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC foundry customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "UMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "UMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 36.7,
    "trailing_text": false,
-   "issues": []
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 9,
+   "items_kept": 10,
+   "items_pending": 2,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c10",
+     "agent": "researcher",
+     "message": "c10's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c18",
+     "agent": "researcher",
+     "message": "c18's quote is not in passage b3716c195d22f5a5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
   },
   {
    "role": "coder",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3518,
-   "output_tokens": 483,
-   "calls": 2,
+   "input_tokens": 15211,
+   "output_tokens": 766,
+   "calls": 6,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- (1) Suppliers of LSCC (Lattice) from claims\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC'\n\nUNION\n\n-- (2) Other dataset companies that buy from LSCC's foundries\nSELECT DISTINCT c2.object AS company, NULL AS jurisdiction, NULL AS n\nFROM claims c1\nJOIN claims c2 ON c1.subject = c2.subject\nJOIN companies ON c2.object = companies.id\nWHERE c1.relation = 'supplier_of' AND c1.object = 'LSCC' AND c1.kind = 'foundry'\n  AND c2.relation = 'supplier_of' AND c2.subject = c1.subject\n  AND c2.object != 'LSCC' AND companies.in_dataset = 1\nORDER BY company\nLIMIT 50;"
+      "query": "-- (1) Find all suppliers of LSCC (Lattice) from claims where LSCC is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC'\n\nUNION\n\n-- Also find companies that name LSCC as their customer (supplier_of relation reversed)\nSELECT DISTINCT object AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND subject = 'LSCC'\n\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (1) Find all suppliers of LSCC (Lattice) from claims where LSCC is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC'\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC'\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (2) Find dataset companies that buy from LSCC's foundries\n-- LSCC's foundries are: UMC, USJC, Seiko Epson, Samsung Electronics, TSMC\n-- Find companies in dataset that have supplier_of relation with these foundries\nSELECT DISTINCT c.id AS company, NULL AS jurisdiction, NULL AS n\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN ('UMC', 'USJC', 'Seiko Epson', 'Samsung Electronics', 'TSMC')\n  AND c.in_dataset = 1\nORDER BY c.id;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT cl.object AS company, NULL AS jurisdiction, NULL AS n\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN ('UMC', 'USJC', 'Seiko Epson', 'Samsung Electronics', 'TSMC')\n  AND c.in_dataset = 1\nORDER BY cl.object;"
      }
     }
    ],
-   "latency_s": 7.6,
+   "latency_s": 14.0,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -239,12 +417,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3008,
-   "output_tokens": 186,
+   "input_tokens": 3555,
+   "output_tokens": 188,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 3.2,
+   "latency_s": 3.7,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -274,17 +458,6 @@
     "round": 1,
     "claims": [
      {
-      "id": "c1",
-      "relation": "supplier_of",
-      "subject": "ASE",
-      "object": "LSCC",
-      "kind": "assembly_test",
-      "subsidiary": null,
-      "passage_id": "a618173300dbc122",
-      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). We perform certain test operations as well as reliability and quality assurance processes internally during the development process.",
-      "supersedes": null
-     },
-     {
       "id": "c2",
       "relation": "supplier_of",
       "subject": "AMKR",
@@ -292,33 +465,11 @@
       "kind": "assembly_test",
       "subsidiary": null,
       "passage_id": "a618173300dbc122",
-      "quote": "We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary. All ASE and Amkor manufacturing of our products is in Asia.",
-      "supersedes": null
-     },
-     {
-      "id": "c3",
-      "relation": "supplier_of",
-      "subject": "KYEC",
-      "object": "LSCC",
-      "kind": "assembly_test",
-      "subsidiary": null,
-      "passage_id": "b3716c195d22f5a5",
-      "quote": "Wafer sort testing is primarily performed by ASE in Taiwan and Malaysia, and by our second source King Yuan Electronics Company (\"KYEC\") in Taiwan.",
+      "quote": "We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
       "supersedes": null
      },
      {
       "id": "c4",
-      "relation": "supplier_of",
-      "subject": "UMC",
-      "object": "LSCC",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "dbc57238c938fe0e",
-      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes.",
-      "supersedes": null
-     },
-     {
-      "id": "c5",
       "relation": "supplier_of",
       "subject": "USJC",
       "object": "LSCC",
@@ -329,7 +480,40 @@
       "supersedes": null
      },
      {
-      "id": "c6",
+      "id": "c7",
+      "relation": "supplier_of",
+      "subject": "Seiko Epson",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products. We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "supplier_of",
+      "subject": "UMC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes.",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
+      "relation": "supplier_of",
+      "subject": "USJC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes.",
+      "supersedes": null
+     },
+     {
+      "id": "c13",
       "relation": "supplier_of",
       "subject": "Samsung Electronics",
       "object": "LSCC",
@@ -340,7 +524,7 @@
       "supersedes": null
      },
      {
-      "id": "c7",
+      "id": "c14",
       "relation": "supplier_of",
       "subject": "TSMC",
       "object": "LSCC",
@@ -351,7 +535,7 @@
       "supersedes": null
      },
      {
-      "id": "c8",
+      "id": "c15",
       "relation": "supplier_of",
       "subject": "Seiko Epson",
       "object": "LSCC",
@@ -359,6 +543,50 @@
       "subsidiary": null,
       "passage_id": "dbc57238c938fe0e",
       "quote": "We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "a618173300dbc122",
+      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). We perform certain test operations as well as reliability and quality assurance processes internally during the development process. ... We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "a618173300dbc122",
+      "quote": "We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
+      "supersedes": null
+     },
+     {
+      "id": "c10",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "AVGO",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\u00147SMC\u00148). We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c18",
+      "relation": "supplier_of",
+      "subject": "KYEC",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "b3716c195d22f5a5",
+      "quote": "Wafer sort testing is primarily performed by ASE in Taiwan and Malaysia, and by our second source King Yuan Electronics Company (\u001cKYEC\u001d) in Taiwan.",
       "supersedes": null
      }
     ],
@@ -373,31 +601,49 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find all suppliers of LSCC (Lattice) from the claims, regardless of kind, to measure LSCC's suppliers.",
-      "sql": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC'",
+      "purpose": "Find all suppliers of LSCC (Lattice) from claims where LSCC is the object, to measure LSCC's suppliers.",
+      "sql": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'LSCC'\nORDER BY company;",
       "uses_claims": [
-       "c1",
        "c2",
-       "c3",
        "c4",
-       "c5",
-       "c6",
        "c7",
-       "c8"
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c17",
+       "c18"
       ],
       "result": [
-       {
-        "company": "ASE",
-        "jurisdiction": null,
-        "n": null
-       },
        {
         "company": "AMKR",
         "jurisdiction": null,
         "n": null
        },
        {
+        "company": "ASE",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
         "company": "KYEC",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "Samsung Electronics",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "Seiko Epson",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "TSMC",
         "jurisdiction": null,
         "n": null
        },
@@ -410,37 +656,36 @@
         "company": "USJC",
         "jurisdiction": null,
         "n": null
-       },
-       {
-        "company": "Samsung Electronics",
-        "jurisdiction": null,
-        "n": null
-       },
-       {
-        "company": "TSMC",
-        "jurisdiction": null,
-        "n": null
-       },
-       {
-        "company": "Seiko Epson",
-        "jurisdiction": null,
-        "n": null
        }
       ],
       "supersedes": null
      },
      {
       "id": "q2",
-      "purpose": "Find other dataset companies that buy from any of LSCC's foundries, by finding claims where the foundry supplies another dataset company.",
-      "sql": "SELECT DISTINCT c2.object AS company, NULL AS jurisdiction, NULL AS n\nFROM claims c1\nJOIN claims c2 ON c1.subject = c2.subject\nJOIN companies ON c2.object = companies.id\nWHERE c1.relation = 'supplier_of' AND c1.object = 'LSCC' AND c1.kind = 'foundry'\n  AND c2.relation = 'supplier_of' AND c2.subject = c1.subject\n  AND c2.object != 'LSCC' AND companies.in_dataset = 1\nORDER BY company\nLIMIT 50;",
+      "purpose": "Find dataset companies that buy from LSCC's foundries (UMC, USJC, Seiko Epson, Samsung Electronics, TSMC) to measure foundry peers.",
+      "sql": "SELECT DISTINCT cl.object AS company, NULL AS jurisdiction, NULL AS n\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN ('UMC', 'USJC', 'Seiko Epson', 'Samsung Electronics', 'TSMC')\n  AND c.in_dataset = 1\nORDER BY cl.object;",
       "uses_claims": [
        "c4",
-       "c5",
-       "c6",
        "c7",
-       "c8"
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c10"
       ],
-      "result": [],
+      "result": [
+       {
+        "company": "AVGO",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "LSCC",
+        "jurisdiction": null,
+        "n": null
+       }
+      ],
       "supersedes": null
      }
     ],
@@ -458,18 +703,18 @@
       "measure": "suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Lattice Semiconductor (LSCC) depends on suppliers ASE, AMKR, KYEC, UMC, USJC, Samsung Electronics, TSMC, and Seiko Epson according to the filings.",
+      "statement": "Lattice Semiconductor (LSCC) depends on the suppliers AMKR, ASE, KYEC, Samsung Electronics, Seiko Epson, TSMC, UMC, and USJC according to the filings.",
       "companies": [
-       "ASE",
        "AMKR",
+       "ASE",
        "KYEC",
-       "UMC",
-       "USJC",
        "Samsung Electronics",
+       "Seiko Epson",
        "TSMC",
-       "Seiko Epson"
+       "UMC",
+       "USJC"
       ],
-      "count": null,
+      "count": 8,
       "supported_by": [
        "q1"
       ]
@@ -478,9 +723,12 @@
       "measure": "foundry_peers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "No other dataset companies besides Lattice Semiconductor (LSCC) are reported to buy from LSCC's foundries UMC, USJC, Samsung Electronics, TSMC, or Seiko Epson according to the filings.",
-      "companies": [],
-      "count": 0,
+      "statement": "The other dataset companies that buy from Lattice Semiconductor's foundries (UMC, USJC, Seiko Epson, Samsung Electronics, TSMC) are AVGO and LSCC itself.",
+      "companies": [
+       "AVGO",
+       "LSCC"
+      ],
+      "count": 2,
       "supported_by": [
        "q2"
       ]

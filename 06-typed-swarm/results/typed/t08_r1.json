@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 1,
  "model": "gpt-4.1-mini",
- "score": 0.625,
+ "score": 0.5,
  "score_items": [
   {
    "key": [
@@ -20,28 +20,28 @@
     null,
     null
    ],
-   "score": 0.25,
+   "score": 0.0,
    "found": true
   }
  ],
  "error": null,
- "input_tokens": 468993,
- "output_tokens": 5318,
- "cost_usd": 0.1961,
+ "input_tokens": 251682,
+ "output_tokens": 2362,
+ "cost_usd": 0.1045,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 173732,
-   "output_tokens": 1419,
+   "input_tokens": 161305,
+   "output_tokens": 1130,
    "calls": 17,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "query": "foundry suppliers",
       "company": "QCOM",
       "form": "10-K",
       "item": "1"
@@ -104,7 +104,25 @@
     {
      "tool": "search",
      "args": {
-      "query": "Amkor Technology",
+      "query": "contract manufacturers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry customers",
+      "company": "TSMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
       "company": null,
       "form": "10-K",
       "item": "1"
@@ -113,25 +131,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "Amkor Technology customer Qualcomm",
-      "company": "AMKR",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Amkor Technology customer Qualcomm",
-      "company": "AMKR",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customer Qualcomm",
+      "query": "TSMC customers",
       "company": "TSMC",
       "form": "10-K",
       "item": "1"
@@ -140,8 +140,8 @@
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "LSCC",
+      "query": "TSMC customers",
+      "company": null,
       "form": "10-K",
       "item": "1"
      }
@@ -149,94 +149,16 @@
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "AMKR",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "MU",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
+      "query": "TSMC customers",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
      }
-    }
-   ],
-   "latency_s": 57.4,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "quote_not_in_passage",
-     "target": "c10",
-     "agent": "researcher",
-     "message": "c10's quote is not in passage 977b8e67642abcf2. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "wrong_filing",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12 cites LSCC's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
-    }
-   ]
-  },
-  {
-   "role": "researcher",
-   "round": 1,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 141889,
-   "output_tokens": 1400,
-   "calls": 17,
-   "tool_calls": [
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "977b8e67642abcf2"
-     }
     },
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
+      "query": "TSMC customers",
       "company": "QCOM",
       "form": "10-K",
       "item": "1"
@@ -245,16 +167,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "TSMC",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
+      "query": "foundry customers",
       "company": "TSMC",
       "form": "10-K",
       "item": "1"
@@ -263,148 +176,89 @@
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
+      "query": "TSMC customers",
       "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "AMKR",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "ASE",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "SPIL",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "STATS ChipPAC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "AMKR",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "AMKR",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "AMKR",
-      "form": null,
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "AMKR",
       "form": "10-K",
       "item": "1"
      }
     }
    ],
-   "latency_s": 39.0,
+   "latency_s": 35.6,
    "trailing_text": false,
-   "issues": [
-    {
-     "check": "wrong_filing",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12 cites LSCC's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
-    }
-   ]
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 9,
+   "items_kept": 9,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
   },
   {
-   "role": "researcher",
+   "role": "coder",
    "round": 1,
-   "attempt": 2,
+   "attempt": 0,
    "rejected": false,
-   "input_tokens": 135563,
-   "output_tokens": 1406,
-   "calls": 17,
+   "input_tokens": 11984,
+   "output_tokens": 814,
+   "calls": 6,
    "tool_calls": [
     {
-     "tool": "search",
+     "tool": "sql",
      "args": {
-      "query": "Qualcomm",
-      "company": "LSCC",
-      "form": "10-K",
-      "item": "1"
+      "query": "-- (1) Find all suppliers of QCOM (subject = supplier, object = QCOM)\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'QCOM'\n\nUNION\n\n-- Also include suppliers that name QCOM as customer (object = supplier, subject = QCOM)\nSELECT DISTINCT object AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND subject = 'QCOM'\n;"
      }
     },
     {
-     "tool": "search",
+     "tool": "sql",
      "args": {
-      "query": "foundry",
-      "company": "QCOM",
-      "form": "10-K",
-      "item": "1"
+      "query": "-- (1) Find all suppliers of QCOM (subject = supplier, object = QCOM)\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'QCOM';"
      }
     },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'QCOM'"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (2) Find dataset companies that buy from QCOM's foundries\n-- First find QCOM's foundries\nWITH qcom_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'QCOM' AND kind = 'foundry'\n),\n-- Find dataset companies that buy from these foundries\nfoundry_peers AS (\n  SELECT DISTINCT c.id AS company\n  FROM claims cl\n  JOIN companies c ON cl.object = c.id\n  JOIN qcom_foundries qf ON cl.subject = qf.foundry\n  WHERE cl.relation = 'supplier_of' AND c.in_dataset = 1 AND cl.object != 'QCOM'\n)\nSELECT company, NULL AS jurisdiction, NULL AS count\nFROM foundry_peers;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH qcom_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'QCOM' AND kind = 'foundry'\n)\nSELECT DISTINCT cl.object AS company, NULL AS jurisdiction, NULL AS count\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nJOIN qcom_foundries qf ON cl.subject = qf.foundry\nWHERE cl.relation = 'supplier_of' AND c.in_dataset = 1 AND cl.object != 'QCOM';"
+     }
+    }
+   ],
+   "latency_s": 16.3,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 78393,
+   "output_tokens": 418,
+   "calls": 9,
+   "tool_calls": [
     {
      "tool": "search",
      "args": {
       "query": "TSMC",
       "company": null,
       "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": "QCOM",
-      "form": "10-K",
-      "item": "1"
+      "item": null
      }
     },
     {
@@ -413,175 +267,72 @@
       "query": "Samsung Electronics",
       "company": null,
       "form": "10-K",
-      "item": "1"
+      "item": null
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "AMD",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Qualcomm",
+      "query": "Samsung Electronics",
       "company": "AMKR",
       "form": "10-K",
-      "item": "1"
+      "item": null
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "ASE",
+      "query": "TSMC",
+      "company": null,
       "form": "10-K",
-      "item": "1"
+      "item": null
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "SPIL",
+      "query": "Samsung Electronics",
+      "company": null,
       "form": "10-K",
-      "item": "1"
+      "item": null
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "STATS ChipPAC",
+      "query": "TSMC",
+      "company": "ADI",
       "form": "10-K",
-      "item": "1"
+      "item": null
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "TSMC",
+      "query": "TSMC",
+      "company": "AMAT",
       "form": "10-K",
-      "item": "1"
+      "item": null
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "Qualcomm",
-      "company": "QCOM",
+      "query": "TSMC",
+      "company": "AMKR",
       "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "QCOM",
-      "form": "10-K",
-      "item": "1"
+      "item": null
      }
     }
    ],
-   "latency_s": 42.6,
+   "latency_s": 14.4,
    "trailing_text": false,
-   "issues": [
-    {
-     "check": "wrong_filing",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12 cites LSCC's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
-    }
-   ]
-  },
-  {
-   "role": "coder",
-   "round": 1,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 14431,
-   "output_tokens": 921,
-   "calls": 6,
-   "tool_calls": [
-    {
-     "tool": "sql",
-     "args": {
-      "query": "-- (1) Find all suppliers of QCOM from claims where QCOM is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT LIKE '%JV%' -- exclude joint ventures\n\nUNION\n\n-- Also include companies that mention QCOM as a customer (QCOM is object in supplier_of, so reverse: subject is QCOM, object is supplier)\nSELECT DISTINCT c.subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims c\nJOIN claims c2 ON c.subject = c2.object\nWHERE c.relation = 'supplier_of' AND c2.relation = 'supplier_of' AND c.object = 'QCOM' AND c2.subject = 'QCOM' AND c.subject NOT LIKE '%JV%'\n;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "-- (1) Find all suppliers of QCOM from claims where QCOM is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT LIKE '%JV%' -- exclude joint ventures\n;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT LIKE '%JV%'"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "-- (2) Find dataset companies that buy from any of QCOM's foundries\nWITH qcom_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'QCOM' AND kind = 'foundry'\n), foundry_customers AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND subject IN (SELECT foundry FROM qcom_foundries)\n)\nSELECT c.id AS company, NULL AS jurisdiction, NULL AS count\nFROM companies c\nJOIN foundry_customers fc ON c.id = fc.company\nWHERE c.in_dataset = 1 AND c.id != 'QCOM'\n;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "WITH qcom_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'QCOM' AND kind = 'foundry'\n), foundry_customers AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND subject IN (SELECT foundry FROM qcom_foundries)\n)\nSELECT company AS company, NULL AS jurisdiction, NULL AS count\nFROM foundry_customers\nWHERE company IN (SELECT id FROM companies WHERE in_dataset = 1) AND company != 'QCOM'\n;"
-     }
-    }
-   ],
-   "latency_s": 19.3,
-   "trailing_text": false,
-   "issues": []
-  },
-  {
-   "role": "reviewer",
-   "round": 1,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 3378,
-   "output_tokens": 172,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 3.8,
-   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -708,39 +459,6 @@
       "passage_id": "8c169834e9b6f8d1",
       "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
       "supersedes": null
-     },
-     {
-      "id": "c10",
-      "relation": "supplier_of",
-      "subject": "AMKR",
-      "object": "QCOM",
-      "kind": "assembly_test",
-      "subsidiary": null,
-      "passage_id": "f0ebae44eb11ffd1",
-      "quote": "Direct sales to Apple and Qualcomm accounted for 29.8% and 11.1% of our net sales, respectively, for the year ended December 31, 2025.",
-      "supersedes": null
-     },
-     {
-      "id": "c11",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "AMD",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "d41ced4edefe84b6",
-      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes.",
-      "supersedes": null
-     },
-     {
-      "id": "c12",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "NXPI",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "dbc57238c938fe0e",
-      "quote": "We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products.",
-      "supersedes": null
      }
     ],
     "computations": [],
@@ -754,8 +472,8 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find all suppliers of Qualcomm (QCOM) according to the filings, excluding joint ventures, with subject, jurisdiction, and count null as requested.",
-      "sql": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT LIKE '%JV%'",
+      "purpose": "Find all suppliers of Qualcomm (QCOM) according to the filings, including any kind of supplier.",
+      "sql": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'QCOM'",
       "uses_claims": [
        "c1",
        "c2",
@@ -765,8 +483,7 @@
        "c6",
        "c7",
        "c8",
-       "c9",
-       "c10"
+       "c9"
       ],
       "result": [
        {
@@ -814,27 +531,14 @@
      },
      {
       "id": "q2",
-      "purpose": "Find dataset companies other than QCOM that buy from any of Qualcomm's foundries, according to the filings.",
-      "sql": "WITH qcom_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'QCOM' AND kind = 'foundry'\n), foundry_customers AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND subject IN (SELECT foundry FROM qcom_foundries)\n)\nSELECT company AS company, NULL AS jurisdiction, NULL AS count\nFROM foundry_customers\nWHERE company IN (SELECT id FROM companies WHERE in_dataset = 1) AND company != 'QCOM'",
+      "purpose": "Find dataset companies (among the 26 dataset companies) that buy from any of Qualcomm's foundries, according to the filings.",
+      "sql": "WITH qcom_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'QCOM' AND kind = 'foundry'\n)\nSELECT DISTINCT cl.object AS company, NULL AS jurisdiction, NULL AS count\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nJOIN qcom_foundries qf ON cl.subject = qf.foundry\nWHERE cl.relation = 'supplier_of' AND c.in_dataset = 1 AND cl.object != 'QCOM'",
       "uses_claims": [
        "c1",
        "c2",
-       "c3",
-       "c11",
-       "c12"
+       "c3"
       ],
-      "result": [
-       {
-        "company": "AMD",
-        "jurisdiction": null,
-        "count": null
-       },
-       {
-        "company": "NXPI",
-        "jurisdiction": null,
-        "count": null
-       }
-      ],
+      "result": [],
       "supersedes": null
      }
     ],
@@ -852,7 +556,7 @@
       "measure": "suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Qualcomm depends on the following suppliers according to the filings: TSMC, Samsung Electronics, GlobalFoundries, Micron Technology, Amkor Technology, ASE, SPIL, and STATS ChipPAC.",
+      "statement": "Qualcomm depends on suppliers including TSMC, Samsung Electronics, GlobalFoundries, Micron Technology, Amkor Technology, ASE, SPIL, and STATS ChipPAC, according to its 10-K filings.",
       "companies": [
        "TSMC",
        "Samsung Electronics",
@@ -865,6 +569,15 @@
       ],
       "count": null,
       "supported_by": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7",
+       "c8",
+       "c9",
        "q1"
       ]
      },
@@ -872,11 +585,8 @@
       "measure": "foundry_peers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Other dataset companies that buy from Qualcomm's foundries, according to the filings, include AMD and NXPI.",
-      "companies": [
-       "AMD",
-       "NXPI"
-      ],
+      "statement": "No other dataset companies besides Qualcomm are identified as buying from Qualcomm's foundries TSMC, Samsung Electronics, or GlobalFoundries in the filings.",
+      "companies": [],
       "count": null,
       "supported_by": [
        "q2"

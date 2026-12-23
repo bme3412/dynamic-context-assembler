@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 1,
  "model": "gpt-4.1-mini",
- "score": 1.0,
+ "score": 0.8,
  "score_items": [
   {
    "key": [
@@ -11,24 +11,33 @@
     null,
     null
    ],
-   "score": 1.0,
+   "score": 0.8,
    "found": true
   }
  ],
  "error": null,
- "input_tokens": 57570,
- "output_tokens": 4130,
- "cost_usd": 0.0296,
+ "input_tokens": 72186,
+ "output_tokens": 2332,
+ "cost_usd": 0.0326,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 23155,
-   "output_tokens": 1320,
-   "calls": 6,
+   "input_tokens": 26036,
+   "output_tokens": 1303,
+   "calls": 7,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
     {
      "tool": "search",
      "args": {
@@ -66,8 +75,14 @@
      }
     }
    ],
-   "latency_s": 28.5,
+   "latency_s": 23.1,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 12,
+   "items_kept": 10,
+   "items_pending": 2,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
@@ -80,12 +95,6 @@
      "target": "c11",
      "agent": "researcher",
      "message": "c11's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -94,14 +103,32 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 12598,
-   "output_tokens": 1227,
-   "calls": 3,
+   "input_tokens": 20423,
+   "output_tokens": 350,
+   "calls": 5,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
     {
      "tool": "read",
      "args": {
       "passage_id": "5749c5902bc424dc"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
      }
     },
     {
@@ -111,20 +138,26 @@
      }
     }
    ],
-   "latency_s": 21.6,
+   "latency_s": 9.2,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 10,
+   "items_pending": 2,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c11",
+     "target": "c13",
      "agent": "researcher",
-     "message": "c11's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c13's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c12",
+     "target": "c14",
      "agent": "researcher",
-     "message": "c12's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c14's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -133,10 +166,25 @@
    "round": 1,
    "attempt": 2,
    "rejected": false,
-   "input_tokens": 8003,
-   "output_tokens": 1127,
-   "calls": 2,
+   "input_tokens": 15626,
+   "output_tokens": 331,
+   "calls": 4,
    "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
     {
      "tool": "read",
      "args": {
@@ -144,28 +192,47 @@
      }
     }
    ],
-   "latency_s": 21.7,
+   "latency_s": 8.9,
    "trailing_text": false,
-   "issues": []
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 10,
+   "items_pending": 1,
+   "dropped_on_check": 1,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c15",
+     "agent": "researcher",
+     "message": "c15's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
   },
   {
    "role": "coder",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 4073,
-   "output_tokens": 258,
+   "input_tokens": 3850,
+   "output_tokens": 247,
    "calls": 2,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of'\n  AND object IN ('AVGO', 'LSCC')\n  AND subject NOT IN ('AVGO', 'LSCC')\n  AND kind != 'joint_venture'\nGROUP BY subject\nHAVING COUNT(DISTINCT object) = 2\nORDER BY company;"
+      "query": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AVGO' AND subject NOT IN ('AVGO', 'LSCC')\nINTERSECT\nSELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND subject NOT IN ('AVGO', 'LSCC')"
      }
     }
    ],
-   "latency_s": 5.3,
+   "latency_s": 4.4,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -173,8 +240,8 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 6491,
-   "output_tokens": 113,
+   "input_tokens": 6251,
+   "output_tokens": 101,
    "calls": 2,
    "tool_calls": [
     {
@@ -184,34 +251,14 @@
      }
     }
    ],
-   "latency_s": 3.6,
+   "latency_s": 3.0,
    "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding shared_suppliers",
-     "agent": "reviewer",
-     "message": "finding shared_suppliers names ['AVGO', 'LSCC'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding shared_suppliers",
-     "agent": "reviewer",
-     "message": "finding shared_suppliers gives the count 3, which none of its sources shows."
-    }
-   ]
-  },
-  {
-   "role": "reviewer",
-   "round": 1,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 3250,
-   "output_tokens": 85,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 1.9,
-   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -237,17 +284,6 @@
     "agent": "researcher",
     "round": 1,
     "claims": [
-     {
-      "id": "c1",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "AVGO",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "5749c5902bc424dc",
-      "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\"TSMC\"). We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
-      "supersedes": null
-     },
      {
       "id": "c2",
       "relation": "supplier_of",
@@ -286,9 +322,7 @@
      {
       "id": "c5",
       "relation": "supplier_of",
-      "subject": {
-       "not_found": "Siliconware Precision Industries Co., Ltd."
-      },
+      "subject": "SPIL",
       "object": "AVGO",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -310,7 +344,9 @@
      {
       "id": "c7",
       "relation": "supplier_of",
-      "subject": "USJC",
+      "subject": {
+       "not_found": "USJC"
+      },
       "object": "LSCC",
       "kind": "foundry",
       "subsidiary": null,
@@ -352,17 +388,6 @@
       "supersedes": null
      },
      {
-      "id": "c11",
-      "relation": "supplier_of",
-      "subject": "ASE",
-      "object": "LSCC",
-      "kind": "assembly_test",
-      "subsidiary": null,
-      "passage_id": "a618173300dbc122",
-      "quote": "We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
-      "supersedes": null
-     },
-     {
       "id": "c12",
       "relation": "supplier_of",
       "subject": "AMKR",
@@ -371,6 +396,17 @@
       "subsidiary": null,
       "passage_id": "a618173300dbc122",
       "quote": "We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "a618173300dbc122",
+      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
       "supersedes": null
      }
     ],
@@ -385,10 +421,9 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find suppliers that supply both Broadcom (AVGO) and Lattice (LSCC), excluding the companies themselves and joint ventures, to measure shared suppliers.",
-      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of'\n  AND object IN ('AVGO', 'LSCC')\n  AND subject NOT IN ('AVGO', 'LSCC')\n  AND kind != 'joint_venture'\nGROUP BY subject\nHAVING COUNT(DISTINCT object) = 2\nORDER BY company;",
+      "purpose": "Find companies that supply both Broadcom (AVGO) and Lattice (LSCC), excluding AVGO and LSCC themselves, to identify shared suppliers.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AVGO' AND subject NOT IN ('AVGO', 'LSCC')\nINTERSECT\nSELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND subject NOT IN ('AVGO', 'LSCC')",
       "uses_claims": [
-       "c1",
        "c2",
        "c3",
        "c4",
@@ -398,8 +433,8 @@
        "c8",
        "c9",
        "c10",
-       "c11",
-       "c12"
+       "c12",
+       "c15"
       ],
       "result": [
        {
@@ -407,9 +442,6 @@
        },
        {
         "company": "ASE"
-       },
-       {
-        "company": "TSMC"
        }
       ],
       "supersedes": null
@@ -429,13 +461,12 @@
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Broadcom and Lattice both buy from the suppliers AMKR, ASE, and TSMC according to their filings, excluding themselves and joint ventures.",
+      "statement": "Broadcom (AVGO) and Lattice (LSCC) both buy from AMKR and ASE as shared suppliers, excluding themselves.",
       "companies": [
        "AMKR",
-       "ASE",
-       "TSMC"
+       "ASE"
       ],
-      "count": 3,
+      "count": 2,
       "supported_by": [
        "q1"
       ]

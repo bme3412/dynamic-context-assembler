@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 2,
  "model": "gpt-4.1-mini",
- "score": 0.4666666666666667,
+ "score": 0.9212121212121211,
  "score_items": [
   {
    "key": [
@@ -20,28 +20,154 @@
     null,
     null
    ],
-   "score": 0.0,
+   "score": 0.9090909090909091,
    "found": true
   }
  ],
  "error": null,
- "input_tokens": 397161,
- "output_tokens": 4693,
- "cost_usd": 0.1664,
+ "input_tokens": 404777,
+ "output_tokens": 3456,
+ "cost_usd": 0.1674,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 128685,
-   "output_tokens": 1328,
+   "input_tokens": 235851,
+   "output_tokens": 1458,
    "calls": 17,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "suppliers",
+      "query": "foundry suppliers memory assembly and test contract manufacturers customers accounted for",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Samsung customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Samsung Electronics customers",
+      "company": "Samsung Electronics",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Samsung Electronics customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -55,127 +181,28 @@
       "form": "10-K",
       "item": "1"
      }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "contract manufacturers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "e5b683400bed1b04"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "dbc57238c938fe0e"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "5749c5902bc424dc"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "d41ced4edefe84b6"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Samsung Electronics",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": "AMD",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": "AVGO",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": "QCOM",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": "MU",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": "NXPI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "6fa949e6f38d7b6b"
-     }
     }
    ],
-   "latency_s": 37.8,
+   "latency_s": 49.3,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 12,
+   "items_kept": 10,
+   "items_pending": 2,
+   "dropped_on_check": 0,
    "issues": [
     {
-     "check": "quote_not_in_passage",
-     "target": "c10",
+     "check": "wrong_filing",
+     "target": "c8",
      "agent": "researcher",
-     "message": "c10's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c8 cites ENTG's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c11",
+     "agent": "researcher",
+     "message": "c11's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -184,77 +211,14 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 7585,
-   "output_tokens": 933,
-   "calls": 2,
+   "input_tokens": 21091,
+   "output_tokens": 248,
+   "calls": 5,
    "tool_calls": [
     {
      "tool": "read",
      "args": {
-      "passage_id": "5749c5902bc424dc"
-     }
-    }
-   ],
-   "latency_s": 11.2,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "quote_not_in_passage",
-     "target": "c10",
-     "agent": "researcher",
-     "message": "c10's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    }
-   ]
-  },
-  {
-   "role": "researcher",
-   "round": 1,
-   "attempt": 2,
-   "rejected": false,
-   "input_tokens": 182661,
-   "output_tokens": 1348,
-   "calls": 17,
-   "tool_calls": [
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "5749c5902bc424dc"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Samsung Electronics",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
+      "passage_id": "d58d3f49e99d046a"
      }
     },
     {
@@ -264,6 +228,60 @@
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
+     }
+    }
+   ],
+   "latency_s": 8.6,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 10,
+   "items_pending": 2,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "wrong_filing",
+     "target": "c13",
+     "agent": "researcher",
+     "message": "c13 cites ENTG's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c14",
+     "agent": "researcher",
+     "message": "c14's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 130116,
+   "output_tokens": 724,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "d58d3f49e99d046a"
      }
     },
     {
@@ -287,25 +305,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "TSMC customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
+      "query": "foundry",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -314,123 +314,22 @@
     {
      "tool": "search",
      "args": {
-      "query": "TSMC customers",
-      "company": null,
+      "query": "foundry",
+      "company": "NVDA",
       "form": "10-K",
-      "item": "1"
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a8ec7c869101b75d"
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "TSMC customers",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    }
-   ],
-   "latency_s": 37.5,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "quote_not_in_passage",
-     "target": "c10",
-     "agent": "researcher",
-     "message": "c10's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    }
-   ]
-  },
-  {
-   "role": "coder",
-   "round": 1,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 8475,
-   "output_tokens": 655,
-   "calls": 4,
-   "tool_calls": [
-    {
-     "tool": "sql",
-     "args": {
-      "query": "-- (1) Suppliers of NVDA: all companies that supply NVDA according to claims\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'NVDA' AND subject IS NOT NULL\n\nUNION\n\n-- Also include companies that name NVDA as customer (reverse relation) to catch suppliers from their filings\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'NVDA' AND subject IS NOT NULL\nORDER BY company;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "-- (1) Suppliers of NVDA: all companies that supply NVDA according to claims\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'NVDA' AND subject IS NOT NULL\nORDER BY company;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "-- (2) Find dataset companies that buy from any of NVDA's foundries\n-- First find NVDA's foundries\nWITH nvda_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'NVDA' AND kind = 'foundry'\n),\n-- Find dataset companies that buy from these foundries\nfoundry_peers AS (\n  SELECT DISTINCT c.id AS company\n  FROM claims cl\n  JOIN nvda_foundries nf ON cl.subject = nf.foundry\n  JOIN companies c ON c.id = cl.object\n  WHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1\n)\nSELECT company\nFROM foundry_peers\nORDER BY company;"
-     }
-    }
-   ],
-   "latency_s": 11.2,
-   "trailing_text": false,
-   "issues": []
-  },
-  {
-   "role": "reviewer",
-   "round": 1,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 69755,
-   "output_tokens": 429,
-   "calls": 9,
-   "tool_calls": [
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC",
-      "company": null,
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Samsung Electronics",
-      "company": null,
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Samsung",
+      "query": "foundry",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -439,8 +338,38 @@
     {
      "tool": "search",
      "args": {
-      "query": "TSMC",
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "042794e4c9b05da0"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
       "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8c169834e9b6f8d1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "NVDA",
       "form": "10-K",
       "item": "1"
      }
@@ -448,8 +377,8 @@
     {
      "tool": "search",
      "args": {
-      "query": "TSMC",
-      "company": null,
+      "query": "foundry",
+      "company": "NVDA",
       "form": "10-K",
       "item": "1A"
      }
@@ -457,19 +386,19 @@
     {
      "tool": "search",
      "args": {
-      "query": "Samsung Electronics",
-      "company": null,
+      "query": "foundry",
+      "company": "NVDA",
       "form": "10-K",
-      "item": "1A"
+      "item": "7"
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "TSMC",
+      "query": "foundry",
       "company": "NVDA",
       "form": "10-K",
-      "item": "1"
+      "item": "7A"
      }
     },
     {
@@ -482,8 +411,90 @@
      }
     }
    ],
-   "latency_s": 16.0,
+   "latency_s": 30.7,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 11,
+   "items_pending": 1,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "wrong_filing",
+     "target": "c15",
+     "agent": "researcher",
+     "message": "c15 cites ENTG's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 14256,
+   "output_tokens": 844,
+   "calls": 6,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (1) Find all suppliers of NVDA (NVIDIA) from claims where NVDA is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'NVDA'\n\nUNION\n\n-- Also include suppliers that name NVDA as their customer (object = NVDA) in their filings\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'NVDA'\n;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (1) Find all suppliers of NVDA (NVIDIA) from claims where NVDA is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'NVDA';"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'NVDA';"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (2) Find dataset companies that buy from NVDA's foundries\n-- First find NVDA's foundries\nWITH nvda_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'NVDA' AND kind = 'foundry'\n),\n-- Find dataset companies that buy from these foundries\nfoundry_peers AS (\n  SELECT DISTINCT c.id AS company\n  FROM claims cl\n  JOIN companies c ON cl.object = c.id\n  JOIN nvda_foundries nf ON cl.subject = nf.foundry\n  WHERE cl.relation = 'supplier_of'\n)\nSELECT company, NULL AS jurisdiction, NULL AS n\nFROM foundry_peers;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH nvda_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'NVDA' AND kind = 'foundry'\n),\nfoundry_peers AS (\n  SELECT DISTINCT cl.object AS company\n  FROM claims cl\n  JOIN companies c ON cl.object = c.id\n  JOIN nvda_foundries nf ON cl.subject = nf.foundry\n  WHERE cl.relation = 'supplier_of'\n)\nSELECT company, NULL AS jurisdiction, NULL AS n\nFROM foundry_peers;"
+     }
+    }
+   ],
+   "latency_s": 16.6,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 3463,
+   "output_tokens": 182,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 3.3,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -559,20 +570,20 @@
      {
       "id": "c5",
       "relation": "supplier_of",
-      "subject": "Samsung Electronics",
+      "subject": "Hon Hai",
       "object": "NVDA",
-      "kind": "memory",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
-      "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+      "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
       "supersedes": null
      },
      {
       "id": "c6",
       "relation": "supplier_of",
-      "subject": "Hon Hai",
+      "subject": "Wistron",
       "object": "NVDA",
-      "kind": "assembly_test",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
       "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
@@ -581,20 +592,9 @@
      {
       "id": "c7",
       "relation": "supplier_of",
-      "subject": "Wistron",
-      "object": "NVDA",
-      "kind": "assembly_test",
-      "subsidiary": null,
-      "passage_id": "e5b683400bed1b04",
-      "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
-      "supersedes": null
-     },
-     {
-      "id": "c8",
-      "relation": "supplier_of",
       "subject": "Fabrinet",
       "object": "NVDA",
-      "kind": "assembly_test",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
       "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
@@ -603,8 +603,8 @@
      {
       "id": "c9",
       "relation": "supplier_of",
-      "subject": "LSCC",
-      "object": "TSMC",
+      "subject": "TSMC",
+      "object": "LSCC",
       "kind": "foundry",
       "subsidiary": null,
       "passage_id": "dbc57238c938fe0e",
@@ -614,23 +614,45 @@
      {
       "id": "c10",
       "relation": "supplier_of",
-      "subject": "AVGO",
-      "object": "TSMC",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "5749c5902bc424dc",
-      "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\u001cTSMC\u001d).",
-      "supersedes": null
-     },
-     {
-      "id": "c11",
-      "relation": "supplier_of",
-      "subject": "AMD",
-      "object": "TSMC",
+      "subject": "TSMC",
+      "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
       "passage_id": "d41ced4edefe84b6",
       "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "AVGO",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\"TSMC\").",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "ADI",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d58d3f49e99d046a",
+      "quote": "Taiwan Semiconductor Manufacturing Company (TSMC) 16% 16% 11%",
       "supersedes": null
      }
     ],
@@ -645,18 +667,99 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find dataset companies that buy from any of NVIDIA's foundries, i.e., companies in the dataset that have a supplier_of relation from any foundry that supplies NVDA.",
-      "sql": "WITH nvda_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'NVDA' AND kind = 'foundry'\n)\nSELECT DISTINCT c.id AS company\nFROM claims cl\nJOIN nvda_foundries nf ON cl.subject = nf.foundry\nJOIN companies c ON c.id = cl.object\nWHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1\nORDER BY company;",
+      "purpose": "Find all suppliers of NVIDIA (NVDA) from the claims where NVDA is the object, representing companies NVDA buys from of any kind according to the filings.",
+      "sql": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'NVDA';",
+      "uses_claims": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7"
+      ],
+      "result": [
+       {
+        "company": "TSMC",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "Samsung Electronics",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "SK hynix",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "MU",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "Hon Hai",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "Wistron",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "Fabrinet",
+        "jurisdiction": null,
+        "n": null
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q2",
+      "purpose": "Find dataset companies that buy from NVIDIA's foundries. First find NVDA's foundries, then find dataset companies that buy from these foundries according to the claims.",
+      "sql": "WITH nvda_foundries AS (\n  SELECT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'NVDA' AND kind = 'foundry'\n),\nfoundry_peers AS (\n  SELECT DISTINCT cl.object AS company\n  FROM claims cl\n  JOIN companies c ON cl.object = c.id\n  JOIN nvda_foundries nf ON cl.subject = nf.foundry\n  WHERE cl.relation = 'supplier_of'\n)\nSELECT company, NULL AS jurisdiction, NULL AS n\nFROM foundry_peers;",
       "uses_claims": [
        "c1",
        "c2",
        "c9",
        "c10",
-       "c11"
+       "c12",
+       "c15",
+       "c16"
       ],
       "result": [
        {
-        "company": "NVDA"
+        "company": "NVDA",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "LSCC",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "AMD",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "QCOM",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "AVGO",
+        "jurisdiction": null,
+        "n": null
+       },
+       {
+        "company": "ADI",
+        "jurisdiction": null,
+        "n": null
        }
       ],
       "supersedes": null
@@ -676,7 +779,7 @@
       "measure": "suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "NVIDIA depends on suppliers including foundries TSMC and Samsung Electronics, memory suppliers SK hynix, Micron Technology, and Samsung Electronics, and assembly and test subcontractors Hon Hai, Wistron, and Fabrinet, according to NVIDIA's 10-K.",
+      "statement": "NVIDIA depends on suppliers including TSMC, Samsung Electronics, SK hynix, Micron Technology, Hon Hai, Wistron, and Fabrinet according to its filings.",
       "companies": [
        "TSMC",
        "Samsung Electronics",
@@ -688,27 +791,24 @@
       ],
       "count": null,
       "supported_by": [
-       "c1",
-       "c2",
-       "c3",
-       "c4",
-       "c5",
-       "c6",
-       "c7",
-       "c8"
+       "q1"
       ]
      },
      {
       "measure": "foundry_peers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Among the dataset companies, only NVIDIA itself is documented as buying from NVIDIA's foundries TSMC and Samsung Electronics, based on the foundry supplier relations in the filings.",
+      "statement": "Other dataset companies that buy from NVIDIA's foundries TSMC and Samsung Electronics include LSCC, AMD, QCOM, AVGO, and ADI.",
       "companies": [
-       "NVDA"
+       "LSCC",
+       "AMD",
+       "QCOM",
+       "AVGO",
+       "ADI"
       ],
-      "count": null,
+      "count": 5,
       "supported_by": [
-       "q1"
+       "q2"
       ]
      }
     ]

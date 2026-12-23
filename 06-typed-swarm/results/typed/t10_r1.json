@@ -16,17 +16,17 @@
   }
  ],
  "error": null,
- "input_tokens": 122831,
- "output_tokens": 1998,
- "cost_usd": 0.0523,
+ "input_tokens": 413832,
+ "output_tokens": 2667,
+ "cost_usd": 0.1698,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 93162,
-   "output_tokens": 839,
+   "input_tokens": 182813,
+   "output_tokens": 859,
    "calls": 17,
    "tool_calls": [
     {
@@ -53,7 +53,7 @@
       "query": "foundry suppliers",
       "company": "ADI",
       "form": "10-K",
-      "item": "1"
+      "item": "1A"
      }
     },
     {
@@ -62,7 +62,7 @@
       "query": "assembly and test suppliers",
       "company": "ADI",
       "form": "10-K",
-      "item": "1"
+      "item": "1A"
      }
     },
     {
@@ -77,25 +77,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
-      "company": "AMD",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
+      "query": "contract manufacturers",
       "company": "AMD",
       "form": "10-K",
       "item": "1"
@@ -107,25 +89,7 @@
       "query": "foundry suppliers",
       "company": "AMD",
       "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "AMD",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "ADI",
-      "form": "10-K",
-      "item": "1"
+      "item": "1A"
      }
     },
     {
@@ -150,9 +114,18 @@
      "tool": "search",
      "args": {
       "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
       "company": "AMD",
       "form": "10-K",
-      "item": "1"
+      "item": "1A"
      }
     },
     {
@@ -170,36 +143,63 @@
       "query": "foundry suppliers",
       "company": "ADI",
       "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
       "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
      }
     }
    ],
-   "latency_s": 30.9,
+   "latency_s": 33.1,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 5,
+   "items_kept": 2,
+   "items_pending": 3,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
      "target": "c2",
      "agent": "researcher",
-     "message": "c2's quote is not in passage 7320c1152efdf6f5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c3",
-     "agent": "researcher",
-     "message": "c3's quote is not in passage 7320c1152efdf6f5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c2's quote is not in passage 0189b25e86fb0a32. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
      "target": "c4",
      "agent": "researcher",
-     "message": "c4's quote is not in passage 7320c1152efdf6f5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c4's quote is not in passage 0189b25e86fb0a32. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
      "target": "c5",
      "agent": "researcher",
-     "message": "c5's quote is not in passage 7320c1152efdf6f5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c5's quote is not in passage 0189b25e86fb0a32. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -208,9 +208,9 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 23343,
-   "output_tokens": 498,
-   "calls": 5,
+   "input_tokens": 97844,
+   "output_tokens": 574,
+   "calls": 13,
    "tool_calls": [
     {
      "tool": "search",
@@ -241,36 +241,289 @@
      "args": {
       "passage_id": "c0a84255ddf60b5c"
      }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "d41ced4edefe84b6"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ddcbad8453b18959"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
     }
    ],
-   "latency_s": 10.0,
+   "latency_s": 23.1,
    "trailing_text": false,
-   "issues": []
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 4,
+   "items_pending": 1,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c6",
+     "agent": "researcher",
+     "message": "c6's quote is not in passage 0189b25e86fb0a32. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 128067,
+   "output_tokens": 697,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "0189b25e86fb0a32"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier_of",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier_of",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier_of",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier_of",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier_of",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier_of",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 30.8,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 4,
+   "items_pending": 2,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c9",
+     "agent": "researcher",
+     "message": "c9's quote is not in passage 0189b25e86fb0a32. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c10",
+     "agent": "researcher",
+     "message": "c10's quote is not in passage d8a5503ec277ebd0. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
   },
   {
    "role": "coder",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 4080,
-   "output_tokens": 593,
-   "calls": 3,
+   "input_tokens": 2711,
+   "output_tokens": 466,
+   "calls": 2,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find suppliers of ADI\nWITH adi_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\n-- Find suppliers of AMD\namd_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\n-- Find suppliers common to both ADI and AMD\nshared_suppliers AS (\n  SELECT company\n  FROM adi_suppliers\n  INTERSECT\n  SELECT company\n  FROM amd_suppliers\n),\n-- Exclude ADI and AMD themselves and any joint ventures (assuming joint ventures are marked as subsidiaries of either ADI or AMD)\nexcluded AS (\n  SELECT 'ADI' AS company\n  UNION ALL\n  SELECT 'AMD'\n  UNION ALL\n  SELECT subject FROM claims WHERE relation = 'subsidiary_of' AND object IN ('ADI', 'AMD')\n)\nSELECT company\nFROM shared_suppliers\nWHERE company NOT IN (SELECT company FROM excluded)\nORDER BY company\nLIMIT 50;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "WITH adi_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\nshared_suppliers AS (\n  SELECT company\n  FROM adi_suppliers\n  INTERSECT\n  SELECT company\n  FROM amd_suppliers\n)\nSELECT company\nFROM shared_suppliers\nWHERE company NOT IN ('ADI', 'AMD')\nORDER BY company\nLIMIT 50;"
+      "query": "-- Find suppliers of ADI\nWITH adi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\n-- Find suppliers of AMD\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\n-- Find suppliers common to both ADI and AMD\nshared_suppliers AS (\n  SELECT supplier\n  FROM adi_suppliers\n  INTERSECT\n  SELECT supplier\n  FROM amd_suppliers\n),\n-- Exclude ADI and AMD themselves and joint ventures (assuming joint ventures are marked as subsidiaries)\nfiltered_suppliers AS (\n  SELECT supplier\n  FROM shared_suppliers\n  WHERE supplier NOT IN ('ADI', 'AMD')\n  AND supplier NOT IN (SELECT subject FROM claims WHERE subsidiary IS NOT NULL)\n)\nSELECT supplier AS company\nFROM filtered_suppliers\nORDER BY company;"
      }
     }
    ],
-   "latency_s": 8.8,
+   "latency_s": 7.1,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -278,12 +531,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 2246,
-   "output_tokens": 68,
+   "input_tokens": 2397,
+   "output_tokens": 71,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 1.5,
+   "latency_s": 1.6,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -321,47 +580,58 @@
       "supersedes": null
      },
      {
-      "id": "c2",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "AMD",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "d41ced4edefe84b6",
-      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products",
-      "supersedes": null
-     },
-     {
       "id": "c3",
       "relation": "supplier_of",
       "subject": "GlobalFoundries",
       "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
-      "passage_id": "d41ced4edefe84b6",
-      "quote": "GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes.",
+      "passage_id": "0189b25e86fb0a32",
+      "quote": "we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm.",
       "supersedes": null
      },
      {
-      "id": "c4",
+      "id": "c7",
       "relation": "supplier_of",
       "subject": "UMC",
       "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
-      "passage_id": "d41ced4edefe84b6",
-      "quote": "Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
+      "passage_id": "0189b25e86fb0a32",
+      "quote": "We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices.",
       "supersedes": null
      },
      {
-      "id": "c5",
+      "id": "c8",
       "relation": "supplier_of",
       "subject": "Samsung Electronics",
       "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
-      "passage_id": "d41ced4edefe84b6",
-      "quote": "Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
+      "passage_id": "0189b25e86fb0a32",
+      "quote": "We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices.",
+      "supersedes": null
+     },
+     {
+      "id": "c9",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "0189b25e86fb0a32",
+      "quote": "We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes.",
+      "supersedes": null
+     },
+     {
+      "id": "c10",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "ADI",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d8a5503ec277ebd0",
+      "quote": "We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others.",
       "supersedes": null
      }
     ],
@@ -376,14 +646,15 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find suppliers that both Analog Devices (ADI) and AMD buy from, excluding ADI and AMD themselves, and excluding joint ventures.",
-      "sql": "WITH adi_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS company\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\nshared_suppliers AS (\n  SELECT company\n  FROM adi_suppliers\n  INTERSECT\n  SELECT company\n  FROM amd_suppliers\n)\nSELECT company\nFROM shared_suppliers\nWHERE company NOT IN ('ADI', 'AMD')\nORDER BY company\nLIMIT 50;",
+      "purpose": "Find suppliers that both Analog Devices (ADI) and AMD buy from, excluding ADI and AMD themselves and excluding joint ventures (subsidiaries).",
+      "sql": "WITH adi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'ADI'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD'\n),\nshared_suppliers AS (\n  SELECT supplier\n  FROM adi_suppliers\n  INTERSECT\n  SELECT supplier\n  FROM amd_suppliers\n),\nfiltered_suppliers AS (\n  SELECT supplier\n  FROM shared_suppliers\n  WHERE supplier NOT IN ('ADI', 'AMD')\n  AND supplier NOT IN (SELECT subject FROM claims WHERE subsidiary IS NOT NULL)\n)\nSELECT supplier AS company\nFROM filtered_suppliers\nORDER BY company;",
       "uses_claims": [
        "c1",
-       "c2",
        "c3",
-       "c4",
-       "c5"
+       "c7",
+       "c8",
+       "c9",
+       "c10"
       ],
       "result": [
        {
@@ -407,7 +678,7 @@
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Analog Devices and AMD both buy from TSMC as a supplier according to their filings.",
+      "statement": "Analog Devices and AMD both buy from TSMC as a supplier, excluding themselves and any joint ventures.",
       "companies": [
        "TSMC"
       ],

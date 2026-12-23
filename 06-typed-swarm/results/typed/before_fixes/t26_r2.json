@@ -1,0 +1,1700 @@
+{
+ "task": "t26",
+ "arm": "typed",
+ "run": 2,
+ "model": "gpt-4.1-mini",
+ "score": 0.6444444444444444,
+ "score_items": [
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMD",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "INTC",
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "MTSI",
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "NXPI",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "Taiwan"
+   ],
+   "score": 0.8,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMD",
+    "Taiwan"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "MTSI",
+    "Taiwan"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "NXPI",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  }
+ ],
+ "error": null,
+ "input_tokens": 375869,
+ "output_tokens": 12102,
+ "cost_usd": 0.1697,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 125423,
+   "output_tokens": 2324,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MRVL",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "684a02c709761c4d"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c86fd042b31737b8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7bab9d6d7b0f4619"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "MCHP",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "e45df8558004aeab"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "MTSI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "796ecd508319b2a8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "NVDA",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "1054826ad672f68c"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "NXPI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54643439a0beabb3"
+     }
+    }
+   ],
+   "latency_s": 49.8,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8's quote is not in passage c86fd042b31737b8. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c13",
+     "agent": "researcher",
+     "message": "c13's quote is not in passage e45df8558004aeab. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c16",
+     "agent": "researcher",
+     "message": "c16's quote is not in passage 1054826ad672f68c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 18226,
+   "output_tokens": 1513,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c86fd042b31737b8"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "e45df8558004aeab"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "1054826ad672f68c"
+     }
+    }
+   ],
+   "latency_s": 20.8,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8's quote is not in passage c86fd042b31737b8. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c13",
+     "agent": "researcher",
+     "message": "c13's quote is not in passage e45df8558004aeab. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c16",
+     "agent": "researcher",
+     "message": "c16's quote is not in passage 1054826ad672f68c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 18314,
+   "output_tokens": 1513,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c86fd042b31737b8"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "e45df8558004aeab"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "1054826ad672f68c"
+     }
+    }
+   ],
+   "latency_s": 23.3,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8's quote is not in passage c86fd042b31737b8. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c13",
+     "agent": "researcher",
+     "message": "c13's quote is not in passage e45df8558004aeab. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c16",
+     "agent": "researcher",
+     "message": "c16's quote is not in passage 1054826ad672f68c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 8780,
+   "output_tokens": 1179,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- First, find the competitors MRVL names in its 10-K\nWITH mrvl_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MRVL' AND relation = 'competitor'\n),\n-- Filter to those competitors that are in the dataset\ncompetitor_dataset AS (\n  SELECT company\n  FROM mrvl_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\n-- Find subsidiaries of these competitors in China or Taiwan\nsubsidiaries_in_jurisdiction AS (\n  SELECT c.subject AS company, c.object AS jurisdiction, c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset cd ON c.subject = cd.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\n-- Count subsidiaries per company and jurisdiction\nsubsidiary_counts AS (\n  SELECT company, jurisdiction, COUNT(*) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\n-- Count how many competitors have subsidiaries in each jurisdiction\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY jurisdiction\n)\n-- Output the rivals_with_subsidiaries counts\nSELECT NULL AS subject, jurisdiction, rivals_with_subsidiaries AS count, 'rivals_with_subsidiaries' AS measure\nFROM rivals_with_subsidiaries\nUNION ALL\n-- Output the subsidiary counts per competitor and jurisdiction\nSELECT company AS subject, jurisdiction, n AS count, 'subsidiary_count' AS measure\nFROM subsidiary_counts\nORDER BY measure DESC, jurisdiction, subject\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH mrvl_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MRVL' AND relation = 'competitor'\n),\ncompetitor_dataset AS (\n  SELECT company\n  FROM mrvl_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT c.subject AS company, c.object AS jurisdiction, c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset cd ON c.subject = cd.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT company, jurisdiction, COUNT(*) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY jurisdiction\n)\nSELECT 'rivals_with_subsidiaries' AS measure, NULL AS subject, jurisdiction, rivals_with_subsidiaries AS count, NULL AS company\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT 'subsidiary_count' AS measure, company AS subject, jurisdiction, n AS count, NULL AS company\nFROM subsidiary_counts\nORDER BY measure DESC, jurisdiction, subject\nLIMIT 50;"
+     }
+    }
+   ],
+   "latency_s": 17.5,
+   "trailing_text": false,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 53487,
+   "output_tokens": 759,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "MRVL",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MRVL",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54edd4044014b074"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "MCHP",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "MTSI",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 20.3,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count NXPI China gives the count 6, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 68207,
+   "output_tokens": 729,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries in China or Taiwan",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MRVL",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54edd4044014b074"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "684a02c709761c4d"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7bab9d6d7b0f4619"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "796ecd508319b2a8"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54643439a0beabb3"
+     }
+    }
+   ],
+   "latency_s": 19.3,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI China gives the count 2, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count NXPI China gives the count 6, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 4599,
+   "output_tokens": 843,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 11.5,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count NXPI China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MTSI China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MTSI Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count NXPI China, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 6947,
+   "output_tokens": 785,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH mrvl_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MRVL' AND relation = 'competitor'\n),\ncompetitor_dataset AS (\n  SELECT company\n  FROM mrvl_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT c.subject AS company, c.object AS jurisdiction, c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset cd ON c.subject = cd.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT company, jurisdiction, COUNT(*) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY jurisdiction\n)\nSELECT 'rivals_with_subsidiaries' AS measure, NULL AS subject, jurisdiction, rivals_with_subsidiaries AS count, NULL AS company\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT 'subsidiary_count' AS measure, company AS subject, jurisdiction, n AS count, NULL AS company\nFROM subsidiary_counts\nORDER BY measure DESC, jurisdiction, subject\nLIMIT 50;"
+     }
+    }
+   ],
+   "latency_s": 12.1,
+   "trailing_text": false,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 61552,
+   "output_tokens": 1034,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MRVL",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "MCHP",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "MTSI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "NVDA",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "NXPI",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 23.4,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count NXPI China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MTSI China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MTSI Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count NXPI China, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 5299,
+   "output_tokens": 649,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 11.0,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MTSI China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MTSI Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count NXPI China, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 5035,
+   "output_tokens": 774,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 13.1,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MTSI Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count NXPI China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MTSI China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MTSI China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MTSI Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MTSI Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count NXPI China, which doesn't exist."
+    }
+   ]
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t26",
+   "split": "dev",
+   "brief": "rival_geography",
+   "companies": [
+    "MRVL"
+   ],
+   "question": "Which of the companies Marvell names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+   "constraints": [
+    {
+     "kind": "jurisdictions",
+     "values": [
+      "China",
+      "Taiwan"
+     ]
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "researcher",
+    "round": 1,
+    "claims": [
+     {
+      "id": "c1",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Advanced Micro Devices (China) Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Advanced Micro Devices (China) Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c2",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Advanced Micro Devices (Shanghai) Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Advanced Micro Devices (Shanghai) Co., Ltd.(9) China",
+      "supersedes": null
+     },
+     {
+      "id": "c3",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Advanced Micro Devices Products (China) Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Advanced Micro Devices Products (China) Co., Ltd. (9) China",
+      "supersedes": null
+     },
+     {
+      "id": "c4",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Chengdu Haiguang Microelectronics Technology Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Chengdu Haiguang Microelectronics Technology Co., Ltd. (10) China",
+      "supersedes": null
+     },
+     {
+      "id": "c5",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Chengdu Haiguang Integrated Circuit Design Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Chengdu Haiguang Integrated Circuit Design Co., Ltd.(11) China",
+      "supersedes": null
+     },
+     {
+      "id": "c6",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Suzhou TF-AMD Semiconductor Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Suzhou TF-AMD Semiconductor Co., Ltd. (12) China",
+      "supersedes": null
+     },
+     {
+      "id": "c7",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Variscale Services & Engineering Taiwan Inc.",
+      "passage_id": "684a02c709761c4d",
+      "quote": "Variscale Services & Engineering Taiwan Inc. (30) Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c8",
+      "relation": "subsidiary_in",
+      "subject": "AVGO",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "",
+      "passage_id": "c86fd042b31737b8",
+      "quote": "No subsidiaries in China or Taiwan listed in Avago Technologies International Sales Pte. Limited Exhibit 21",
+      "supersedes": null
+     },
+     {
+      "id": "c9",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel Semiconductor (Dalian) Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c10",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel China Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel China Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel Products (Chengdu) Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Products (Chengdu) Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel China Finance I (HK) Limited",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel China Finance I (HK) Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c13",
+      "relation": "subsidiary_in",
+      "subject": "MCHP",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "",
+      "passage_id": "e45df8558004aeab",
+      "quote": "No subsidiaries in China or Taiwan listed in Microchip Technology Inc. Exhibit 21",
+      "supersedes": null
+     },
+     {
+      "id": "c14",
+      "relation": "subsidiary_in",
+      "subject": "MTSI",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "M/A-COM Tech Asia Inc.",
+      "passage_id": "796ecd508319b2a8",
+      "quote": "M/A-COM Tech Asia Inc. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "subsidiary_in",
+      "subject": "MTSI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "M/A-COM Technology Solutions (Shanghai) Company Limited",
+      "passage_id": "796ecd508319b2a8",
+      "quote": "M/A-COM Technology Solutions (Shanghai) Company Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "subsidiary_in",
+      "subject": "NVDA",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "",
+      "passage_id": "1054826ad672f68c",
+      "quote": "No subsidiaries in China or Taiwan listed in NVIDIA Corporation Exhibit 21",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP (China) Management Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "NXP (China) Management Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c18",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP (Chongqing) Semiconductors Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "NXP (Chongqing) Semiconductors Co. Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c19",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Semiconductors (Shanghai) Co., Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "NXP Semiconductors (Shanghai) Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c20",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Datang NXP Semiconductors Co., Ltd",
+      "passage_id": "54643439a0beabb3",
+      "quote": "Datang NXP Semiconductors Co., Ltd (45.41%)* China",
+      "supersedes": null
+     },
+     {
+      "id": "c21",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Qiangxin (Tianjin) IC Design Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China",
+      "supersedes": null
+     },
+     {
+      "id": "c22",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Semiconductors (Tianjin) Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "NXP Semiconductors (Tianjin) Ltd. China",
+      "supersedes": null
+     }
+    ],
+    "computations": [],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find the competitors Marvell names in its 10-K that are in the dataset, and for each such competitor, count their subsidiaries in China or Taiwan from their Exhibit 21. Also count how many such competitors have subsidiaries in each jurisdiction (China, Taiwan).",
+      "sql": "WITH mrvl_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MRVL' AND relation = 'competitor'\n),\ncompetitor_dataset AS (\n  SELECT company\n  FROM mrvl_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT c.subject AS company, c.object AS jurisdiction, c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset cd ON c.subject = cd.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT company, jurisdiction, COUNT(*) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY jurisdiction\n)\nSELECT 'rivals_with_subsidiaries' AS measure, NULL AS subject, jurisdiction, rivals_with_subsidiaries AS count, NULL AS company\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT 'subsidiary_count' AS measure, company AS subject, jurisdiction, n AS count, NULL AS company\nFROM subsidiary_counts\nORDER BY measure DESC, jurisdiction, subject\nLIMIT 50;",
+      "uses_claims": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7",
+       "c8",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c17",
+       "c18",
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding subsidiary_count AMD China",
+      "status": "wrong",
+      "reason": "The sources list 6 subsidiaries of AMD in China, so the count should be 6, but the previous answer incorrectly stated the count was not supported.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count AMD Taiwan",
+      "status": "wrong",
+      "reason": "The source lists 1 subsidiary of AMD in Taiwan, so the count should be 1, but the previous answer incorrectly stated the count was not supported.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count INTC China",
+      "status": "wrong",
+      "reason": "The sources list 4 subsidiaries of INTC in China, so the count should be 4, but the previous answer incorrectly stated the count was not supported.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count MTSI China",
+      "status": "wrong",
+      "reason": "The source lists 1 subsidiary of MTSI in China, so the count should be 1, but the previous answer incorrectly stated the count was not supported.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count MTSI Taiwan",
+      "status": "wrong",
+      "reason": "The source lists 1 subsidiary of MTSI in Taiwan, so the count should be 1, but the previous answer incorrectly stated the count was not supported.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count NXPI China",
+      "status": "wrong",
+      "reason": "The sources list 6 subsidiaries of NXPI in China, so the count should be 6, but the previous answer incorrectly stated the count was not supported.",
+      "fix": null
+     }
+    ],
+    "findings": [
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "China",
+      "statement": "The competitors Marvell names in its 10-K that have subsidiaries in China are AMD, INTC, MTSI, and NXPI.",
+      "companies": [
+       "AMD",
+       "INTC",
+       "MTSI",
+       "NXPI"
+      ],
+      "count": 4,
+      "supported_by": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c15",
+       "c17",
+       "c18",
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ]
+     },
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "Taiwan",
+      "statement": "The competitors Marvell names in its 10-K that have subsidiaries in Taiwan are AMD and MTSI.",
+      "companies": [
+       "AMD",
+       "MTSI"
+      ],
+      "count": 2,
+      "supported_by": [
+       "c7",
+       "c14"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMD",
+      "jurisdiction": "China",
+      "statement": "AMD has 6 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 6,
+      "supported_by": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMD",
+      "jurisdiction": "Taiwan",
+      "statement": "AMD has 1 subsidiary in Taiwan according to its Exhibit 21.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c7"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "INTC",
+      "jurisdiction": "China",
+      "statement": "INTC has 4 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 4,
+      "supported_by": [
+       "c9",
+       "c10",
+       "c11",
+       "c12"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MTSI",
+      "jurisdiction": "China",
+      "statement": "MTSI has 1 subsidiary in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c15"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MTSI",
+      "jurisdiction": "Taiwan",
+      "statement": "MTSI has 1 subsidiary in Taiwan according to its Exhibit 21.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c14"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "NXPI",
+      "jurisdiction": "China",
+      "statement": "NXPI has 6 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 6,
+      "supported_by": [
+       "c17",
+       "c18",
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "coder",
+    "round": 2,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q2",
+      "purpose": "Find the competitors Marvell names in its 10-K that are in the dataset, and for each such competitor, count their subsidiaries in China or Taiwan from their Exhibit 21. Also count how many such competitors have subsidiaries in each jurisdiction (China, Taiwan).",
+      "sql": "WITH mrvl_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MRVL' AND relation = 'competitor'\n),\ncompetitor_dataset AS (\n  SELECT company\n  FROM mrvl_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT c.subject AS company, c.object AS jurisdiction, c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset cd ON c.subject = cd.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT company, jurisdiction, COUNT(*) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY jurisdiction\n)\nSELECT 'rivals_with_subsidiaries' AS measure, NULL AS subject, jurisdiction, rivals_with_subsidiaries AS count, NULL AS company\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT 'subsidiary_count' AS measure, company AS subject, jurisdiction, n AS count, NULL AS company\nFROM subsidiary_counts\nORDER BY measure DESC, jurisdiction, subject\nLIMIT 50;",
+      "uses_claims": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7",
+       "c8",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c17",
+       "c18",
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ],
+      "result": [],
+      "supersedes": "q1"
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 2,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding subsidiary_count AMD China",
+      "status": "ok",
+      "reason": "The claims list 6 distinct subsidiaries of AMD in China, supporting the count of 6.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count AMD Taiwan",
+      "status": "ok",
+      "reason": "The claims list 1 distinct subsidiary of AMD in Taiwan, supporting the count of 1.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count INTC China",
+      "status": "ok",
+      "reason": "The claims list 4 distinct subsidiaries of INTC in China, supporting the count of 4.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count MTSI China",
+      "status": "ok",
+      "reason": "The claims list 1 distinct subsidiary of MTSI in China, supporting the count of 1.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count MTSI Taiwan",
+      "status": "ok",
+      "reason": "The claims list 1 distinct subsidiary of MTSI in Taiwan, supporting the count of 1.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count NXPI China",
+      "status": "ok",
+      "reason": "The claims list 6 distinct subsidiaries of NXPI in China, supporting the count of 6.",
+      "fix": null
+     }
+    ],
+    "findings": [
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "China",
+      "statement": "The competitors Marvell names in its 10-K that have subsidiaries in China are AMD, INTC, MTSI, and NXPI.",
+      "companies": [
+       "AMD",
+       "INTC",
+       "MTSI",
+       "NXPI"
+      ],
+      "count": null,
+      "supported_by": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c15",
+       "c17",
+       "c18",
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ]
+     },
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "Taiwan",
+      "statement": "The competitors Marvell names in its 10-K that have subsidiaries in Taiwan are AMD and MTSI.",
+      "companies": [
+       "AMD",
+       "MTSI"
+      ],
+      "count": null,
+      "supported_by": [
+       "c7",
+       "c14"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMD",
+      "jurisdiction": "China",
+      "statement": "AMD has 6 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 6,
+      "supported_by": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMD",
+      "jurisdiction": "Taiwan",
+      "statement": "AMD has 1 subsidiary in Taiwan according to its Exhibit 21.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c7"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "INTC",
+      "jurisdiction": "China",
+      "statement": "Intel has 4 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 4,
+      "supported_by": [
+       "c9",
+       "c10",
+       "c11",
+       "c12"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MTSI",
+      "jurisdiction": "China",
+      "statement": "MACOM has 1 subsidiary in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c15"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MTSI",
+      "jurisdiction": "Taiwan",
+      "statement": "MACOM has 1 subsidiary in Taiwan according to its Exhibit 21.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c14"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "NXPI",
+      "jurisdiction": "China",
+      "statement": "NXP has 6 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 6,
+      "supported_by": [
+       "c17",
+       "c18",
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

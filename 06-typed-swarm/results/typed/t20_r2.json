@@ -16,17 +16,17 @@
   }
  ],
  "error": null,
- "input_tokens": 107942,
- "output_tokens": 3738,
- "cost_usd": 0.0492,
+ "input_tokens": 125497,
+ "output_tokens": 2138,
+ "cost_usd": 0.0536,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 90977,
-   "output_tokens": 1923,
+   "input_tokens": 101816,
+   "output_tokens": 1632,
    "calls": 17,
    "tool_calls": [
     {
@@ -50,7 +50,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "contract manufacturer",
+      "query": "assembly test",
       "company": "LSCC",
       "form": "10-K",
       "item": "1"
@@ -59,7 +59,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "assembly and test",
+      "query": "contract manufacturer",
       "company": "LSCC",
       "form": "10-K",
       "item": "1"
@@ -86,7 +86,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "assembly and test",
+      "query": "assembly test",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -104,61 +104,16 @@
     {
      "tool": "search",
      "args": {
-      "query": "contract manufacturers",
+      "query": "supplier",
       "company": "NVDA",
       "form": "10-K",
-      "item": "1"
+      "item": "1A"
      }
     },
     {
      "tool": "search",
      "args": {
       "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry partners",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry suppliers",
-      "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry partners",
       "company": "NVDA",
       "form": "10-K",
       "item": "1"
@@ -172,43 +127,61 @@
       "form": "10-K",
       "item": "1A"
      }
-    }
-   ],
-   "latency_s": 44.1,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "quote_not_in_passage",
-     "target": "c8",
-     "agent": "researcher",
-     "message": "c8's quote is not in passage b3716c195d22f5a5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
-     "check": "quote_not_in_passage",
-     "target": "c9",
-     "agent": "researcher",
-     "message": "c9's quote is not in passage b3716c195d22f5a5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    }
-   ]
-  },
-  {
-   "role": "researcher",
-   "round": 1,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 8488,
-   "output_tokens": 1471,
-   "calls": 2,
-   "tool_calls": [
-    {
-     "tool": "read",
+     "tool": "search",
      "args": {
-      "passage_id": "b3716c195d22f5a5"
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
      }
     }
    ],
-   "latency_s": 19.6,
+   "latency_s": 39.4,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 14,
+   "items_kept": 14,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -216,19 +189,25 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 4937,
-   "output_tokens": 266,
+   "input_tokens": 4331,
+   "output_tokens": 332,
    "calls": 2,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND subject NOT IN ('LSCC', 'NVDA')\nINTERSECT\nSELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'NVDA' AND subject NOT IN ('LSCC', 'NVDA')"
+      "query": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of'\n  AND object IN ('LSCC', 'NVDA')\n  AND subject NOT IN ('LSCC', 'NVDA')\n  AND subject IN (\n    SELECT subject FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC'\n  )\n  AND subject IN (\n    SELECT subject FROM claims WHERE relation = 'supplier_of' AND object = 'NVDA'\n  )\nORDER BY company;"
      }
     }
    ],
-   "latency_s": 5.4,
+   "latency_s": 6.5,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -236,12 +215,43 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3540,
-   "output_tokens": 78,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 1.7,
+   "input_tokens": 19350,
+   "output_tokens": 174,
+   "calls": 5,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b3716c195d22f5a5"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "e5b683400bed1b04"
+     }
+    }
+   ],
+   "latency_s": 7.5,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -275,11 +285,22 @@
       "kind": "assembly_test",
       "subsidiary": null,
       "passage_id": "a618173300dbc122",
-      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). ... We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
+      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). We perform certain test operations as well as reliability and quality assurance processes internally during the development process.",
       "supersedes": null
      },
      {
       "id": "c2",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "b3716c195d22f5a5",
+      "quote": "Following assembly, but prior to customer shipment, each product undergoes final testing and quality assurance procedures. Final testing is performed by ASE and Amkor.",
+      "supersedes": null
+     },
+     {
+      "id": "c3",
       "relation": "supplier_of",
       "subject": "AMKR",
       "object": "LSCC",
@@ -290,20 +311,9 @@
       "supersedes": null
      },
      {
-      "id": "c3",
-      "relation": "supplier_of",
-      "subject": "UMC",
-      "object": "LSCC",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "dbc57238c938fe0e",
-      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. ... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
-      "supersedes": null
-     },
-     {
       "id": "c4",
       "relation": "supplier_of",
-      "subject": "USJC",
+      "subject": "UMC",
       "object": "LSCC",
       "kind": "foundry",
       "subsidiary": null,
@@ -314,6 +324,17 @@
      {
       "id": "c5",
       "relation": "supplier_of",
+      "subject": "USJC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes.",
+      "supersedes": null
+     },
+     {
+      "id": "c6",
+      "relation": "supplier_of",
       "subject": "Samsung Electronics",
       "object": "LSCC",
       "kind": "foundry",
@@ -323,7 +344,7 @@
       "supersedes": null
      },
      {
-      "id": "c6",
+      "id": "c7",
       "relation": "supplier_of",
       "subject": "TSMC",
       "object": "LSCC",
@@ -334,7 +355,7 @@
       "supersedes": null
      },
      {
-      "id": "c7",
+      "id": "c8",
       "relation": "supplier_of",
       "subject": "Seiko Epson",
       "object": "LSCC",
@@ -345,51 +366,7 @@
       "supersedes": null
      },
      {
-      "id": "c8",
-      "relation": "supplier_of",
-      "subject": "ASE",
-      "object": "LSCC",
-      "kind": "assembly_test",
-      "subsidiary": null,
-      "passage_id": "b3716c195d22f5a5",
-      "quote": "Wafer sort testing is primarily performed by ASE in Taiwan and Malaysia... Following assembly, but prior to customer shipment, each product undergoes final testing and quality assurance procedures. Final testing is performed by ASE and Amkor.",
-      "supersedes": null
-     },
-     {
       "id": "c9",
-      "relation": "supplier_of",
-      "subject": "KYEC",
-      "object": "LSCC",
-      "kind": "assembly_test",
-      "subsidiary": null,
-      "passage_id": "b3716c195d22f5a5",
-      "quote": "Wafer sort testing is primarily performed by ASE in Taiwan and Malaysia, and by our second source King Yuan Electronics Company (\"KYEC\") in Taiwan.",
-      "supersedes": null
-     },
-     {
-      "id": "c10",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "NVDA",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "e5b683400bed1b04",
-      "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
-      "supersedes": null
-     },
-     {
-      "id": "c11",
-      "relation": "supplier_of",
-      "subject": "Samsung Electronics",
-      "object": "NVDA",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "e5b683400bed1b04",
-      "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
-      "supersedes": null
-     },
-     {
-      "id": "c12",
       "relation": "supplier_of",
       "subject": "SK hynix",
       "object": "NVDA",
@@ -400,29 +377,29 @@
       "supersedes": null
      },
      {
-      "id": "c13",
-      "relation": "supplier_of",
-      "subject": "MU",
-      "object": "NVDA",
-      "kind": "memory",
-      "subsidiary": null,
-      "passage_id": "e5b683400bed1b04",
-      "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
-      "supersedes": null
-     },
-     {
-      "id": "c14",
+      "id": "c10",
       "relation": "supplier_of",
       "subject": "Samsung Electronics",
       "object": "NVDA",
-      "kind": "memory",
+      "kind": "foundry",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
-      "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+      "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
       "supersedes": null
      },
      {
-      "id": "c15",
+      "id": "c11",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "NVDA",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "e5b683400bed1b04",
+      "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
       "relation": "supplier_of",
       "subject": "Hon Hai",
       "object": "NVDA",
@@ -433,7 +410,7 @@
       "supersedes": null
      },
      {
-      "id": "c16",
+      "id": "c13",
       "relation": "supplier_of",
       "subject": "Wistron",
       "object": "NVDA",
@@ -444,7 +421,7 @@
       "supersedes": null
      },
      {
-      "id": "c17",
+      "id": "c14",
       "relation": "supplier_of",
       "subject": "Fabrinet",
       "object": "NVDA",
@@ -466,8 +443,8 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find suppliers that both Lattice (LSCC) and NVIDIA (NVDA) buy from, excluding LSCC and NVDA themselves, to identify shared suppliers.",
-      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND subject NOT IN ('LSCC', 'NVDA')\nINTERSECT\nSELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'NVDA' AND subject NOT IN ('LSCC', 'NVDA')",
+      "purpose": "Find companies that supply both Lattice (LSCC) and NVIDIA (NVDA), excluding LSCC and NVDA themselves, based on supplier_of claims.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of'\n  AND object IN ('LSCC', 'NVDA')\n  AND subject NOT IN ('LSCC', 'NVDA')\n  AND subject IN (\n    SELECT subject FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC'\n  )\n  AND subject IN (\n    SELECT subject FROM claims WHERE relation = 'supplier_of' AND object = 'NVDA'\n  )\nORDER BY company;",
       "uses_claims": [
        "c1",
        "c2",
@@ -482,10 +459,7 @@
        "c11",
        "c12",
        "c13",
-       "c14",
-       "c15",
-       "c16",
-       "c17"
+       "c14"
       ],
       "result": [
        {
@@ -512,7 +486,7 @@
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Lattice Semiconductor (LSCC) and NVIDIA (NVDA) both buy from Samsung Electronics and TSMC as suppliers.",
+      "statement": "Lattice Semiconductor (LSCC) and NVIDIA (NVDA) both share Samsung Electronics and TSMC as suppliers according to their 10-K filings.",
       "companies": [
        "Samsung Electronics",
        "TSMC"

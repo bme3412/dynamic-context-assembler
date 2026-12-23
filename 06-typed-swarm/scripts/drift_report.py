@@ -58,6 +58,15 @@ def main() -> None:
             f"{agg['handed'] / agg['gold']:.0%} ({agg['handed']}/{agg['gold']}) | "
             f"{agg['lost'] / max(agg['handed'], 1):.0%} ({agg['lost']}/{agg['handed']}) | {agg['invented']} | "
             f"{agg['carried_wrong']} | {agg['counts_right']}/{agg['counts']} | ${cost:.3f} |")
+    typed = [json.loads(p.read_text()) for p in sorted((RESULTS / "typed").glob("t*_r*.json"))
+             if p.stem.split("_r")[0] in ids and p.stem.split("_r")[1] != "0"]
+    if typed:
+        turns = [x for r in typed for x in r["log"]]
+        lines += ["", (f"Typed arm only, over {len(typed)} task runs: handoff-check issues raised "
+                      f"{sum(len(x['issues']) for x in turns)}; items dropped by an agent answering a check "
+                      f"{sum(x.get('dropped_on_check', 0) for x in turns)}; answers cut off at the output limit "
+                      f"{sum(bool(x.get('truncated')) for x in turns)} (complete items salvaged "
+                      f"{sum(x.get('salvaged', 0) for x in turns)}).")]
     lines += ["", "Brief score by template (all runs):", "", "| Template | Typed | Text |", "|---|---:|---:|"]
     for b in ("dependence", "shared_suppliers", "rival_geography"):
         cells = [f"{statistics.mean(per_brief[(a, b)]['s']):.2f}" if per_brief[(a, b)].get("s") else "–"

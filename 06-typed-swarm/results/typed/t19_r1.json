@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 1,
  "model": "gpt-4.1-mini",
- "score": 0.8571428571428571,
+ "score": 1.0,
  "score_items": [
   {
    "key": [
@@ -11,33 +11,99 @@
     null,
     null
    ],
-   "score": 0.8571428571428571,
+   "score": 1.0,
    "found": true
   }
  ],
  "error": null,
- "input_tokens": 51538,
- "output_tokens": 7969,
- "cost_usd": 0.0334,
+ "input_tokens": 137989,
+ "output_tokens": 4632,
+ "cost_usd": 0.0626,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 20561,
-   "output_tokens": 2506,
-   "calls": 6,
+   "input_tokens": 25017,
+   "output_tokens": 1330,
+   "calls": 7,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "supplier_of",
+      "query": "supplier",
       "company": "AVGO",
       "form": "10-K",
       "item": "1"
      }
     },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "5749c5902bc424dc"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8c169834e9b6f8d1"
+     }
+    }
+   ],
+   "latency_s": 23.3,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 14,
+   "items_kept": 13,
+   "items_pending": 1,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c1",
+     "agent": "researcher",
+     "message": "c1's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 18820,
+   "output_tokens": 1267,
+   "calls": 5,
+   "tool_calls": [
     {
      "tool": "search",
      "args": {
@@ -69,41 +135,20 @@
      }
     }
    ],
-   "latency_s": 55.2,
-   "trailing_text": true,
+   "latency_s": 20.2,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 14,
+   "items_kept": 26,
+   "items_pending": 1,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c1",
+     "target": "c15",
      "agent": "researcher",
-     "message": "c1's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    }
-   ]
-  },
-  {
-   "role": "researcher",
-   "round": 1,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 9223,
-   "output_tokens": 2394,
-   "calls": 2,
-   "tool_calls": [
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "5749c5902bc424dc"
-     }
-    }
-   ],
-   "latency_s": 34.8,
-   "trailing_text": true,
-   "issues": [
-    {
-     "check": "quote_not_in_passage",
-     "target": "c1",
-     "agent": "researcher",
-     "message": "c1's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c15's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -112,25 +157,118 @@
    "round": 1,
    "attempt": 2,
    "rejected": false,
-   "input_tokens": 9223,
-   "output_tokens": 2394,
-   "calls": 2,
+   "input_tokens": 74471,
+   "output_tokens": 1346,
+   "calls": 12,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry assembly test contract manufacturers suppliers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers",
+      "company": "AVGO",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
     {
      "tool": "read",
      "args": {
       "passage_id": "5749c5902bc424dc"
      }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8c169834e9b6f8d1"
+     }
     }
    ],
-   "latency_s": 34.4,
-   "trailing_text": true,
+   "latency_s": 32.1,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 12,
+   "items_kept": 37,
+   "items_pending": 1,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c1",
+     "target": "c29",
      "agent": "researcher",
-     "message": "c1's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c29's quote is not in passage 5749c5902bc424dc. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -139,31 +277,31 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 9264,
-   "output_tokens": 597,
-   "calls": 4,
+   "input_tokens": 13952,
+   "output_tokens": 583,
+   "calls": 3,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Select suppliers of AVGO\nSELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AVGO' AND subject NOT LIKE '%not_found%' AND subject NOT IN ('AVGO', 'QCOM')\nINTERSECT\n-- Select suppliers of QCOM\nSELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT LIKE '%not_found%' AND subject NOT IN ('AVGO', 'QCOM')\nORDER BY company;"
+      "query": "-- Find suppliers of AVGO\nWITH avgo_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'AVGO' AND relation = 'supplier_of'\n),\n-- Find suppliers of QCOM\nqcom_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n),\n-- Find suppliers that supply both AVGO and QCOM\nshared_suppliers AS (\n  SELECT company\n  FROM avgo_suppliers\n  INTERSECT\n  SELECT company\n  FROM qcom_suppliers\n)\nSELECT company\nFROM shared_suppliers\nWHERE company NOT IN ('AVGO', 'QCOM')\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- Select suppliers of AVGO\nSELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AVGO' AND subject NOT LIKE '%not_found%' AND subject NOT IN ('AVGO', 'QCOM')\nINTERSECT\nSELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT LIKE '%not_found%' AND subject NOT IN ('AVGO', 'QCOM')\nORDER BY company;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "WITH avgo_suppliers AS (\n  SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AVGO' AND subject NOT LIKE '%not_found%' AND subject NOT IN ('AVGO', 'QCOM')\n),\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT LIKE '%not_found%' AND subject NOT IN ('AVGO', 'QCOM')\n)\nSELECT company FROM avgo_suppliers\nINTERSECT\nSELECT company FROM qcom_suppliers\nORDER BY company;"
+      "query": "WITH avgo_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'AVGO' AND relation = 'supplier_of'\n),\nqcom_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n)\nSELECT company\nFROM avgo_suppliers\nINTERSECT\nSELECT company\nFROM qcom_suppliers\nWHERE company NOT IN ('AVGO', 'QCOM')\nORDER BY company;"
      }
     }
    ],
-   "latency_s": 11.0,
+   "latency_s": 12.4,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -171,12 +309,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3267,
-   "output_tokens": 78,
+   "input_tokens": 5729,
+   "output_tokens": 106,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 2.2,
+   "latency_s": 3.1,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -202,17 +346,6 @@
     "agent": "researcher",
     "round": 1,
     "claims": [
-     {
-      "id": "c1",
-      "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "AVGO",
-      "kind": "foundry",
-      "subsidiary": null,
-      "passage_id": "5749c5902bc424dc",
-      "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\u001cTSMC\u001d). We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
-      "supersedes": null
-     },
      {
       "id": "c2",
       "relation": "supplier_of",
@@ -249,9 +382,7 @@
      {
       "id": "c5",
       "relation": "supplier_of",
-      "subject": {
-       "not_found": "Siliconware Precision Industries Co., Ltd."
-      },
+      "subject": "SPIL",
       "object": "AVGO",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -339,9 +470,7 @@
      {
       "id": "c13",
       "relation": "supplier_of",
-      "subject": {
-       "not_found": "Siliconware Precision Industries"
-      },
+      "subject": "SPIL",
       "object": "QCOM",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -361,6 +490,281 @@
       "passage_id": "8c169834e9b6f8d1",
       "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
       "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "AVGO",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "supplier_of",
+      "subject": "Hon Hai",
+      "object": "AVGO",
+      "kind": "contract_manufacturer",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c18",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "AVGO",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c19",
+      "relation": "supplier_of",
+      "subject": "SPIL",
+      "object": "AVGO",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c20",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c21",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c22",
+      "relation": "supplier_of",
+      "subject": "GlobalFoundries",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c23",
+      "relation": "supplier_of",
+      "subject": "MU",
+      "object": "QCOM",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+      "supersedes": null
+     },
+     {
+      "id": "c24",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+      "supersedes": null
+     },
+     {
+      "id": "c25",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c26",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c27",
+      "relation": "supplier_of",
+      "subject": "SPIL",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c28",
+      "relation": "supplier_of",
+      "subject": "STATS ChipPAC",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c30",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c31",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c32",
+      "relation": "supplier_of",
+      "subject": "GlobalFoundries",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c33",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+      "supersedes": null
+     },
+     {
+      "id": "c34",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c35",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c36",
+      "relation": "supplier_of",
+      "subject": "SPIL",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c37",
+      "relation": "supplier_of",
+      "subject": "STATS ChipPAC",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c38",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "AVGO",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c39",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "AVGO",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c40",
+      "relation": "supplier_of",
+      "subject": "SPIL",
+      "object": "AVGO",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c29",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "AVGO",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "5749c5902bc424dc",
+      "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (\u001cTSMC\u001d). We use third-party CMs for a significant majority of our assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+      "supersedes": null
      }
     ],
     "computations": [],
@@ -374,10 +778,9 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find suppliers that both Broadcom (AVGO) and Qualcomm (QCOM) buy from, excluding joint ventures and the companies themselves.",
-      "sql": "WITH avgo_suppliers AS (\n  SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AVGO' AND subject NOT LIKE '%not_found%' AND subject NOT IN ('AVGO', 'QCOM')\n),\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT LIKE '%not_found%' AND subject NOT IN ('AVGO', 'QCOM')\n)\nSELECT company FROM avgo_suppliers\nINTERSECT\nSELECT company FROM qcom_suppliers\nORDER BY company;",
+      "purpose": "Find suppliers that supply both Broadcom (AVGO) and Qualcomm (QCOM), excluding AVGO and QCOM themselves, based on supplier_of claims.",
+      "sql": "WITH avgo_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'AVGO' AND relation = 'supplier_of'\n),\nqcom_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n)\nSELECT company\nFROM avgo_suppliers\nINTERSECT\nSELECT company\nFROM qcom_suppliers\nWHERE company NOT IN ('AVGO', 'QCOM')\nORDER BY company;",
       "uses_claims": [
-       "c1",
        "c2",
        "c3",
        "c4",
@@ -390,7 +793,33 @@
        "c11",
        "c12",
        "c13",
-       "c14"
+       "c14",
+       "c16",
+       "c17",
+       "c18",
+       "c19",
+       "c20",
+       "c21",
+       "c22",
+       "c23",
+       "c24",
+       "c25",
+       "c26",
+       "c27",
+       "c28",
+       "c29",
+       "c30",
+       "c31",
+       "c32",
+       "c33",
+       "c34",
+       "c35",
+       "c36",
+       "c37",
+       "c38",
+       "c39",
+       "c40",
+       "c29"
       ],
       "result": [
        {
@@ -398,6 +827,9 @@
        },
        {
         "company": "ASE"
+       },
+       {
+        "company": "SPIL"
        },
        {
         "company": "TSMC"
@@ -420,13 +852,14 @@
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "Broadcom and Qualcomm both buy from the suppliers AMKR, ASE, and TSMC according to their filings.",
+      "statement": "Broadcom (AVGO) and Qualcomm (QCOM) both buy from the suppliers Amkor Technology (AMKR), Advanced Semiconductor Engineering (ASE), Siliconware Precision Industries (SPIL), and Taiwan Semiconductor Manufacturing Company (TSMC).",
       "companies": [
        "AMKR",
        "ASE",
+       "SPIL",
        "TSMC"
       ],
-      "count": 3,
+      "count": 4,
       "supported_by": [
        "q1"
       ]

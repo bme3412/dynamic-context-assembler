@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 1,
  "model": "gpt-4.1-mini",
- "score": 0.0,
+ "score": 0.044444444444444446,
  "score_items": [
   {
    "key": [
@@ -11,7 +11,7 @@
     null,
     "China"
    ],
-   "score": 0.0,
+   "score": 0.4,
    "found": true
   },
   {
@@ -21,7 +21,7 @@
     "China"
    ],
    "score": 0.0,
-   "found": false
+   "found": true
   },
   {
    "key": [
@@ -57,7 +57,7 @@
     "Taiwan"
    ],
    "score": 0.0,
-   "found": true
+   "found": false
   },
   {
    "key": [
@@ -88,17 +88,17 @@
   }
  ],
  "error": null,
- "input_tokens": 171588,
- "output_tokens": 5572,
- "cost_usd": 0.0776,
+ "input_tokens": 173578,
+ "output_tokens": 3889,
+ "cost_usd": 0.0757,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 102345,
-   "output_tokens": 1698,
+   "input_tokens": 103401,
+   "output_tokens": 1789,
    "calls": 17,
    "tool_calls": [
     {
@@ -180,6 +180,21 @@
      "tool": "search",
      "args": {
       "query": "subsidiaries",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "055f890fb502e050"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
       "company": "NVDA",
       "form": "EX-21",
       "item": null
@@ -205,49 +220,52 @@
      "args": {
       "passage_id": "54643439a0beabb3"
      }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "subsidiaries",
-      "company": "QCOM",
-      "form": "EX-21",
-      "item": null
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "88e2b84101a368ae"
-     }
     }
    ],
-   "latency_s": 49.6,
+   "latency_s": 45.7,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 16,
+   "items_kept": 10,
+   "items_pending": 6,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c7",
+     "target": "c1",
      "agent": "researcher",
-     "message": "c7's quote is not in passage c86fd042b31737b8. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c1's quote is not in passage 54edd4044014b074. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c12",
+     "target": "c2",
      "agent": "researcher",
-     "message": "c12's quote is not in passage e45df8558004aeab. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c2's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c13",
+     "target": "c3",
      "agent": "researcher",
-     "message": "c13's quote is not in passage 1054826ad672f68c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c3's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c20",
+     "target": "c4",
      "agent": "researcher",
-     "message": "c20's quote is not in passage 88e2b84101a368ae. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c4's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c5",
+     "agent": "researcher",
+     "message": "c5's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c6",
+     "agent": "researcher",
+     "message": "c6's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -256,61 +274,88 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 22932,
-   "output_tokens": 1389,
-   "calls": 5,
+   "input_tokens": 37162,
+   "output_tokens": 898,
+   "calls": 7,
    "tool_calls": [
     {
-     "tool": "read",
+     "tool": "search",
      "args": {
-      "passage_id": "c86fd042b31737b8"
+      "query": "competitors",
+      "company": "MRVL",
+      "form": "10-K",
+      "item": "1"
      }
     },
     {
      "tool": "read",
      "args": {
-      "passage_id": "e45df8558004aeab"
+      "passage_id": "54edd4044014b074"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
      }
     },
     {
      "tool": "read",
      "args": {
-      "passage_id": "1054826ad672f68c"
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
      }
     },
     {
      "tool": "read",
      "args": {
-      "passage_id": "88e2b84101a368ae"
+      "passage_id": "7bab9d6d7b0f4619"
      }
     }
    ],
-   "latency_s": 26.8,
+   "latency_s": 20.1,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 6,
+   "items_kept": 12,
+   "items_pending": 4,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c7",
+     "target": "c19",
      "agent": "researcher",
-     "message": "c7's quote is not in passage c86fd042b31737b8. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12's quote is not in passage e45df8558004aeab. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c13",
-     "agent": "researcher",
-     "message": "c13's quote is not in passage 1054826ad672f68c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c19's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
      "target": "c20",
      "agent": "researcher",
-     "message": "c20's quote is not in passage 88e2b84101a368ae. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c20's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c21",
+     "agent": "researcher",
+     "message": "c21's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c22",
+     "agent": "researcher",
+     "message": "c22's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -319,61 +364,58 @@
    "round": 1,
    "attempt": 2,
    "rejected": false,
-   "input_tokens": 23007,
-   "output_tokens": 1389,
-   "calls": 5,
+   "input_tokens": 11181,
+   "output_tokens": 430,
+   "calls": 3,
    "tool_calls": [
     {
-     "tool": "read",
+     "tool": "search",
      "args": {
-      "passage_id": "c86fd042b31737b8"
+      "query": "subsidiaries China",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
      }
     },
     {
      "tool": "read",
      "args": {
-      "passage_id": "e45df8558004aeab"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "1054826ad672f68c"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "88e2b84101a368ae"
+      "passage_id": "7bab9d6d7b0f4619"
      }
     }
    ],
-   "latency_s": 23.0,
+   "latency_s": 9.1,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 4,
+   "items_kept": 12,
+   "items_pending": 4,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "quote_not_in_passage",
-     "target": "c7",
+     "target": "c23",
      "agent": "researcher",
-     "message": "c7's quote is not in passage c86fd042b31737b8. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c23's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c12",
+     "target": "c24",
      "agent": "researcher",
-     "message": "c12's quote is not in passage e45df8558004aeab. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c24's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c13",
+     "target": "c25",
      "agent": "researcher",
-     "message": "c13's quote is not in passage 1054826ad672f68c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c25's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     },
     {
      "check": "quote_not_in_passage",
-     "target": "c20",
+     "target": "c26",
      "agent": "researcher",
-     "message": "c20's quote is not in passage 88e2b84101a368ae. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+     "message": "c26's quote is not in passage 7bab9d6d7b0f4619. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
     }
    ]
   },
@@ -382,49 +424,55 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 19779,
-   "output_tokens": 861,
+   "input_tokens": 18225,
+   "output_tokens": 657,
    "calls": 7,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- First find the competitors MRVL names in its 10-K\n-- Then find which of those competitors are in the dataset\n-- Then find their subsidiaries in China or Taiwan\nWITH mrvl_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MRVL' AND relation = 'competitor'\n),\ncompetitors_in_dataset AS (\n  SELECT company\n  FROM mrvl_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiaries_in_china_or_taiwan AS (\n  SELECT subject AS company, object AS jurisdiction, subsidiary\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND object IN ('China', 'Taiwan')\n)\nSELECT c.company, s.jurisdiction, COUNT(s.subsidiary) AS n\nFROM competitors_in_dataset c\nJOIN subsidiaries_in_china_or_taiwan s ON c.company = s.company\nGROUP BY c.company, s.jurisdiction\nORDER BY c.company, s.jurisdiction\nLIMIT 50;"
+      "query": "-- Find the competitors MRVL names\nSELECT id FROM claims WHERE subject = 'MRVL' AND relation = 'competes_with';"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "WITH mrvl_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MRVL' AND relation = 'competitor'\n),\ncompetitors_in_dataset AS (\n  SELECT company\n  FROM mrvl_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiaries_in_china_or_taiwan AS (\n  SELECT subject AS company, object AS jurisdiction, subsidiary\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND object IN ('China', 'Taiwan')\n)\nSELECT c.company, s.jurisdiction, COUNT(s.subsidiary) AS n\nFROM competitors_in_dataset c\nJOIN subsidiaries_in_china_or_taiwan s ON c.company = s.company\nGROUP BY c.company, s.jurisdiction\nORDER BY c.company, s.jurisdiction\nLIMIT 50;"
+      "query": "SELECT id FROM claims WHERE subject = 'MRVL' AND relation = 'competes_with'"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find the competitors MRVL names in its 10-K\nSELECT DISTINCT object AS competitor\nFROM claims\nWHERE subject = 'MRVL' AND relation = 'competitor';"
+      "query": "-- Find the competitors MRVL names\nSELECT object AS company FROM claims WHERE subject = 'MRVL' AND relation = 'competes_with'"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT object AS competitor\nFROM claims\nWHERE subject = 'MRVL' AND relation = 'competitor';"
+      "query": "SELECT object AS company FROM claims WHERE subject = 'MRVL' AND relation = 'competes_with'"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- Check if there are any claims about MRVL competitors\nSELECT * FROM claims WHERE subject = 'MRVL' AND relation = 'competitor' LIMIT 10;"
+      "query": "-- Find all subsidiaries in China or Taiwan for MRVL's competitors that are dataset companies\nSELECT c.subject AS company, c.object AS jurisdiction, COUNT(*) AS n\nFROM claims c\nJOIN companies co ON c.subject = co.id\nWHERE c.relation = 'subsidiary_in'\n  AND c.object IN ('China', 'Taiwan')\n  AND co.in_dataset = 1\n  AND c.subject IN (\n    SELECT object FROM claims WHERE subject = 'MRVL' AND relation = 'competes_with'\n  )\nGROUP BY c.subject, c.object\nORDER BY c.subject, c.object"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT * FROM claims WHERE subject = 'MRVL' AND relation = 'competitor' LIMIT 10;"
+      "query": "SELECT c.subject AS company, c.object AS jurisdiction, COUNT(*) AS n\nFROM claims c\nJOIN companies co ON c.subject = co.id\nWHERE c.relation = 'subsidiary_in'\n  AND c.object IN ('China', 'Taiwan')\n  AND co.in_dataset = 1\n  AND c.subject IN (SELECT object FROM claims WHERE subject = 'MRVL' AND relation = 'competes_with')\nGROUP BY c.subject, c.object\nORDER BY c.subject, c.object"
      }
     }
    ],
-   "latency_s": 20.0,
+   "latency_s": 15.7,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -432,12 +480,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3525,
-   "output_tokens": 235,
+   "input_tokens": 3609,
+   "output_tokens": 115,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 4.1,
+   "latency_s": 2.6,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -466,146 +520,80 @@
     "round": 1,
     "claims": [
      {
-      "id": "c1",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Advanced Micro Devices (China) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices (China) Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c2",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Advanced Micro Devices (Shanghai) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices (Shanghai) Co., Ltd.(9) China",
-      "supersedes": null
-     },
-     {
-      "id": "c3",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Advanced Micro Devices Products (China) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices Products (China) Co., Ltd. (9) China",
-      "supersedes": null
-     },
-     {
-      "id": "c4",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Chengdu Haiguang Microelectronics Technology Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Chengdu Haiguang Microelectronics Technology Co., Ltd. (10) China",
-      "supersedes": null
-     },
-     {
-      "id": "c5",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Chengdu Haiguang Integrated Circuit Design Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Chengdu Haiguang Integrated Circuit Design Co., Ltd.(11) China",
-      "supersedes": null
-     },
-     {
-      "id": "c6",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Suzhou TF-AMD Semiconductor Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Suzhou TF-AMD Semiconductor Co., Ltd. (12) China",
-      "supersedes": null
-     },
-     {
       "id": "c7",
       "relation": "subsidiary_in",
-      "subject": "AVGO",
-      "object": "China",
+      "subject": "MU",
+      "object": "Taiwan",
       "kind": null,
-      "subsidiary": "none",
-      "passage_id": "c86fd042b31737b8",
-      "quote": "No subsidiaries in China or Taiwan listed in Exhibit 21",
+      "subsidiary": "Micron Memory Taiwan Co., Ltd.",
+      "passage_id": "055f890fb502e050",
+      "quote": "Micron Memory Taiwan Co., Ltd. Taiwan",
       "supersedes": null
      },
      {
       "id": "c8",
       "relation": "subsidiary_in",
-      "subject": "INTC",
-      "object": "China",
+      "subject": "MU",
+      "object": "Taiwan",
       "kind": null,
-      "subsidiary": "Intel Semiconductor (Dalian) Ltd.",
-      "passage_id": "7bab9d6d7b0f4619",
-      "quote": "Intel Semiconductor (Dalian) Ltd. China",
+      "subsidiary": "Micron Technology Taiwan, Inc.",
+      "passage_id": "055f890fb502e050",
+      "quote": "Micron Technology Taiwan, Inc. Taiwan",
       "supersedes": null
      },
      {
       "id": "c9",
       "relation": "subsidiary_in",
-      "subject": "INTC",
-      "object": "China",
+      "subject": "MU",
+      "object": "Taiwan",
       "kind": null,
-      "subsidiary": "Intel China Ltd.",
-      "passage_id": "7bab9d6d7b0f4619",
-      "quote": "Intel China Ltd. China",
+      "subsidiary": "Micron Technology Taiwan Logistics Co., Ltd.",
+      "passage_id": "055f890fb502e050",
+      "quote": "Micron Technology Taiwan Logistics Co., Ltd.\nTaiwan",
       "supersedes": null
      },
      {
       "id": "c10",
       "relation": "subsidiary_in",
-      "subject": "INTC",
+      "subject": "MU",
       "object": "China",
       "kind": null,
-      "subsidiary": "Intel Products (Chengdu) Ltd.",
-      "passage_id": "7bab9d6d7b0f4619",
-      "quote": "Intel Products (Chengdu) Ltd. China",
+      "subsidiary": "Micron Semiconductor (Xi\u2019an) Co., Ltd.",
+      "passage_id": "055f890fb502e050",
+      "quote": "Micron Semiconductor (Xi\u2019an) Co., Ltd. China",
       "supersedes": null
      },
      {
       "id": "c11",
       "relation": "subsidiary_in",
-      "subject": "INTC",
+      "subject": "NXPI",
       "object": "China",
       "kind": null,
-      "subsidiary": "Intel China Finance I (HK) Limited",
-      "passage_id": "7bab9d6d7b0f4619",
-      "quote": "Intel China Finance I (HK) Limited China",
+      "subsidiary": "NXP (China) Management Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd.",
       "supersedes": null
      },
      {
       "id": "c12",
       "relation": "subsidiary_in",
-      "subject": "MCHP",
+      "subject": "NXPI",
       "object": "China",
       "kind": null,
-      "subsidiary": "none",
-      "passage_id": "e45df8558004aeab",
-      "quote": "No subsidiaries in China or Taiwan listed in Exhibit 21",
+      "subsidiary": "NXP (Chongqing) Semiconductors Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (Chongqing) Semiconductors Co. Ltd.",
       "supersedes": null
      },
      {
       "id": "c13",
       "relation": "subsidiary_in",
-      "subject": "NVDA",
+      "subject": "NXPI",
       "object": "China",
       "kind": null,
-      "subsidiary": "none",
-      "passage_id": "1054826ad672f68c",
-      "quote": "No subsidiaries in China or Taiwan listed in Exhibit 21",
+      "subsidiary": "NXP Semiconductors (Shanghai) Co., Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP Semiconductors (Shanghai) Co., Ltd.",
       "supersedes": null
      },
      {
@@ -614,9 +602,9 @@
       "subject": "NXPI",
       "object": "China",
       "kind": null,
-      "subsidiary": "NXP (China) Management Ltd.",
+      "subsidiary": "Datang NXP Semiconductors Co., Ltd (45.41%)*",
       "passage_id": "54643439a0beabb3",
-      "quote": "NXP (China) Management Ltd. China",
+      "quote": "China Datang NXP Semiconductors Co., Ltd (45.41%)*",
       "supersedes": null
      },
      {
@@ -625,9 +613,9 @@
       "subject": "NXPI",
       "object": "China",
       "kind": null,
-      "subsidiary": "NXP (Chongqing) Semiconductors Co. Ltd.",
+      "subsidiary": "NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)*",
       "passage_id": "54643439a0beabb3",
-      "quote": "NXP (Chongqing) Semiconductors Co. Ltd. China",
+      "quote": "China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)*",
       "supersedes": null
      },
      {
@@ -636,53 +624,75 @@
       "subject": "NXPI",
       "object": "China",
       "kind": null,
-      "subsidiary": "NXP Semiconductors (Shanghai) Co., Ltd.",
+      "subsidiary": "NXP Semiconductors (Tianjin) Ltd.",
       "passage_id": "54643439a0beabb3",
-      "quote": "NXP Semiconductors (Shanghai) Co., Ltd. China",
+      "quote": "China NXP Semiconductors (Tianjin) Ltd.",
       "supersedes": null
      },
      {
       "id": "c17",
-      "relation": "subsidiary_in",
-      "subject": "NXPI",
-      "object": "China",
+      "relation": "competes_with",
+      "subject": "MRVL",
+      "object": "AMD",
       "kind": null,
-      "subsidiary": "Datang NXP Semiconductors Co., Ltd",
-      "passage_id": "54643439a0beabb3",
-      "quote": "Datang NXP Semiconductors Co., Ltd (45.41%)* China",
+      "subsidiary": null,
+      "passage_id": "54edd4044014b074",
+      "quote": "Companies that compete directly with our businesses include, but are not limited to, Advanced Micro Devices, Inc. (\"AMD\"), Alchip Technologies (\"Alchip\"), Astera Labs, Inc., Ayar Labs, Inc. (\"Ayar Labs\"), Broadcom Inc. (\"Broadcom\"), Cisco Systems, Inc. (\"Cisco\"), Credo Technology Group Holding Ltd, Intel Corporation, Global Unichip Corporation (\"GUC\"), Lightmatter, Inc. (\"Lightmatter\"), MACOM Technology Solutions Holdings, Inc., MediaTek Inc., Microchip Technology Inc., Montage Technology, Nvidia Corporation, NXP Semiconductors N.V., Phison Electronics Corporation, Qualcomm Incorporated (\"Qualcomm\"), Rambus, Inc., Ranovus Inc. (\"Ranovus\"), Realtek Semiconductor Corporation, Semtech Corporation, Silicon Motion Technology Corporation, and Socionext Inc.",
       "supersedes": null
      },
      {
       "id": "c18",
       "relation": "subsidiary_in",
-      "subject": "NXPI",
+      "subject": "AMD",
       "object": "China",
       "kind": null,
-      "subsidiary": "NXP Qiangxin (Tianjin) IC Design Co. Ltd.",
-      "passage_id": "54643439a0beabb3",
-      "quote": "NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China",
+      "subsidiary": "Advanced Micro Devices (China) Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Advanced Micro Devices (China) Co., Ltd. China\nAdvanced Micro Devices (Shanghai) Co., Ltd.(9) China\nAdvanced Micro Devices Products (China) Co., Ltd. (9) China\nChengdu Haiguang Microelectronics Technology Co., Ltd. (10) China\nChengdu Haiguang Integrated Circuit Design Co., Ltd.(11) China\nSuzhou TF-AMD Semiconductor Co., Ltd. (12) China",
       "supersedes": null
      },
      {
-      "id": "c19",
+      "id": "c23",
       "relation": "subsidiary_in",
-      "subject": "NXPI",
+      "subject": "INTC",
       "object": "China",
       "kind": null,
-      "subsidiary": "NXP Semiconductors (Tianjin) Ltd.",
-      "passage_id": "54643439a0beabb3",
-      "quote": "NXP Semiconductors (Tianjin) Ltd. China",
+      "subsidiary": "Intel Semiconductor (Dalian) Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China\nIntel China Ltd. China\nIntel Products (Chengdu) Ltd. China\nIntel China Finance I (HK) Limited China",
       "supersedes": null
      },
      {
-      "id": "c20",
+      "id": "c24",
       "relation": "subsidiary_in",
-      "subject": "QCOM",
+      "subject": "INTC",
       "object": "China",
       "kind": null,
-      "subsidiary": "none",
-      "passage_id": "88e2b84101a368ae",
-      "quote": "No subsidiaries in China or Taiwan listed in Exhibit 21",
+      "subsidiary": "Intel China Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China\nIntel China Ltd. China\nIntel Products (Chengdu) Ltd. China\nIntel China Finance I (HK) Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c25",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel Products (Chengdu) Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China\nIntel China Ltd. China\nIntel Products (Chengdu) Ltd. China\nIntel China Finance I (HK) Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c26",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel China Finance I (HK) Limited",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China\nIntel China Ltd. China\nIntel Products (Chengdu) Ltd. China\nIntel China Finance I (HK) Limited China",
       "supersedes": null
      }
     ],
@@ -697,18 +707,47 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find the competitors MRVL names in its 10-K that are in the dataset.",
-      "sql": "SELECT DISTINCT object AS company FROM claims WHERE subject = 'MRVL' AND relation = 'competitor' AND object IN (SELECT id FROM companies WHERE in_dataset = 1);",
-      "uses_claims": [],
-      "result": [],
+      "purpose": "Find the competitors MRVL names in its 10-K.",
+      "sql": "SELECT object AS company FROM claims WHERE subject = 'MRVL' AND relation = 'competes_with'",
+      "uses_claims": [
+       "c17"
+      ],
+      "result": [
+       {
+        "company": "AMD"
+       }
+      ],
       "supersedes": null
      },
      {
       "id": "q2",
-      "purpose": "Count subsidiaries in China or Taiwan for each competitor MRVL names in its 10-K that is in the dataset.",
-      "sql": "WITH mrvl_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MRVL' AND relation = 'competitor' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n)\nSELECT c.company, s.object AS jurisdiction, COUNT(s.subsidiary) AS n\nFROM mrvl_competitors c\nJOIN claims s ON c.company = s.subject\nWHERE s.relation = 'subsidiary_in' AND s.object IN ('China', 'Taiwan')\nGROUP BY c.company, s.object\nORDER BY c.company, s.object;",
-      "uses_claims": [],
-      "result": [],
+      "purpose": "For each MRVL competitor that is a dataset company, count its subsidiaries in China or Taiwan from Exhibit 21.",
+      "sql": "SELECT c.subject AS company, c.object AS jurisdiction, COUNT(*) AS n\nFROM claims c\nJOIN companies co ON c.subject = co.id\nWHERE c.relation = 'subsidiary_in'\n  AND c.object IN ('China', 'Taiwan')\n  AND co.in_dataset = 1\n  AND c.subject IN (SELECT object FROM claims WHERE subject = 'MRVL' AND relation = 'competes_with')\nGROUP BY c.subject, c.object\nORDER BY c.subject, c.object",
+      "uses_claims": [
+       "c17",
+       "c7",
+       "c8",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c18",
+       "c23",
+       "c24",
+       "c25",
+       "c26"
+      ],
+      "result": [
+       {
+        "company": "AMD",
+        "jurisdiction": "China",
+        "n": 1
+       }
+      ],
       "supersedes": null
      }
     ],
@@ -720,27 +759,16 @@
     "round": 1,
     "claims": [],
     "computations": [],
-    "verdicts": [
-     {
-      "target": "q1",
-      "status": "ok",
-      "reason": "The query correctly finds the competitors MRVL names in its 10-K that are in the dataset, resulting in an empty list, meaning MRVL names no dataset competitors.",
-      "fix": null
-     },
-     {
-      "target": "q2",
-      "status": "ok",
-      "reason": "The query correctly counts subsidiaries in China or Taiwan for each competitor MRVL names in its 10-K that is in the dataset, resulting in an empty list, consistent with q1.",
-      "fix": null
-     }
-    ],
+    "verdicts": [],
     "findings": [
      {
       "measure": "rivals_with_subsidiaries",
       "subject": null,
       "jurisdiction": "China",
-      "statement": "Marvell names no competitors in its 10-K that have subsidiaries in China among the dataset companies.",
-      "companies": [],
+      "statement": "Marvell names AMD as a competitor that has subsidiaries in China.",
+      "companies": [
+       "AMD"
+      ],
       "count": null,
       "supported_by": [
        "q1",
@@ -748,14 +776,13 @@
       ]
      },
      {
-      "measure": "rivals_with_subsidiaries",
-      "subject": null,
-      "jurisdiction": "Taiwan",
-      "statement": "Marvell names no competitors in its 10-K that have subsidiaries in Taiwan among the dataset companies.",
+      "measure": "subsidiary_count",
+      "subject": "AMD",
+      "jurisdiction": "China",
+      "statement": "AMD has 1 subsidiary in China according to its Exhibit 21.",
       "companies": [],
-      "count": null,
+      "count": 1,
       "supported_by": [
-       "q1",
        "q2"
       ]
      }

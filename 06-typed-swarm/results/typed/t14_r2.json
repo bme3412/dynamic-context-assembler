@@ -16,17 +16,17 @@
   }
  ],
  "error": null,
- "input_tokens": 42593,
- "output_tokens": 1744,
- "cost_usd": 0.0198,
+ "input_tokens": 46434,
+ "output_tokens": 1830,
+ "cost_usd": 0.0215,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 31396,
-   "output_tokens": 1205,
+   "input_tokens": 31428,
+   "output_tokens": 1257,
    "calls": 8,
    "tool_calls": [
     {
@@ -84,8 +84,14 @@
      }
     }
    ],
-   "latency_s": 22.0,
+   "latency_s": 21.2,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 11,
+   "items_kept": 11,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -93,8 +99,8 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 8003,
-   "output_tokens": 453,
+   "input_tokens": 8193,
+   "output_tokens": 455,
    "calls": 4,
    "tool_calls": [
     {
@@ -112,12 +118,18 @@
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AMD' AND subject NOT IN ('AMD', 'LSCC') INTERSECT SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND subject NOT IN ('AMD', 'LSCC')"
+      "query": "SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AMD' AND subject NOT IN ('AMD', 'LSCC') INTERSECT SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND subject NOT IN ('AMD', 'LSCC')"
      }
     }
    ],
-   "latency_s": 9.7,
+   "latency_s": 8.8,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 3,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -125,12 +137,25 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3194,
-   "output_tokens": 86,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 2.2,
+   "input_tokens": 6813,
+   "output_tokens": 118,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "d41ced4edefe84b6"
+     }
+    }
+   ],
+   "latency_s": 3.1,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -208,7 +233,7 @@
       "kind": "assembly_test",
       "subsidiary": null,
       "passage_id": "a618173300dbc122",
-      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). We perform certain test operations as well as reliability and quality assurance processes internally during the development process. We have achieved and maintained ISO9001:2015 Quality Management Systems Certification and released a line of products qualified to the AEC-Q100 Reliability Standard in support of Automotive product offerings in addition to ISO26262 certification on both Automotive products and software.",
+      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). We perform certain test operations as well as reliability and quality assurance processes internally during the development process.",
       "supersedes": null
      },
      {
@@ -267,6 +292,17 @@
       "passage_id": "dbc57238c938fe0e",
       "quote": "We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products.",
       "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "supplier_of",
+      "subject": "Seiko Epson",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.",
+      "supersedes": null
      }
     ],
     "computations": [],
@@ -314,7 +350,8 @@
        "c7",
        "c8",
        "c9",
-       "c10"
+       "c10",
+       "c11"
       ],
       "result": [
        {
@@ -334,6 +371,9 @@
        },
        {
         "company": "TSMC"
+       },
+       {
+        "company": "Seiko Epson"
        }
       ],
       "supersedes": null
@@ -341,7 +381,7 @@
      {
       "id": "q3",
       "purpose": "Find suppliers that both AMD and LSCC share, excluding AMD and LSCC themselves.",
-      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AMD' AND subject NOT IN ('AMD', 'LSCC') INTERSECT SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND subject NOT IN ('AMD', 'LSCC')",
+      "sql": "SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AMD' AND subject NOT IN ('AMD', 'LSCC') INTERSECT SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'LSCC' AND subject NOT IN ('AMD', 'LSCC')",
       "uses_claims": [
        "c1",
        "c2",
@@ -352,7 +392,8 @@
        "c7",
        "c8",
        "c9",
-       "c10"
+       "c10",
+       "c11"
       ],
       "result": [
        {
@@ -382,7 +423,7 @@
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "AMD and Lattice both buy from Samsung Electronics, TSMC, and UMC as suppliers according to their filings.",
+      "statement": "AMD and Lattice Semiconductor (LSCC) both buy from Samsung Electronics, TSMC, and UMC as suppliers according to their latest 10-K filings.",
       "companies": [
        "Samsung Electronics",
        "TSMC",

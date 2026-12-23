@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 1,
  "model": "gpt-4.1-mini",
- "score": 0.5555555555555555,
+ "score": 1.0,
  "score_items": [
   {
    "key": [
@@ -11,7 +11,7 @@
     null,
     "China"
    ],
-   "score": 0.6666666666666666,
+   "score": 1.0,
    "found": true
   },
   {
@@ -29,7 +29,7 @@
     null,
     "Taiwan"
    ],
-   "score": 0.6666666666666666,
+   "score": 1.0,
    "found": true
   },
   {
@@ -40,54 +40,25 @@
    ],
    "score": 1.0,
    "found": true
-  },
-  {
-   "key": [
-    "subsidiary_count",
-    "AMD",
-    "China"
-   ],
-   "score": 0.0,
-   "found": true,
-   "extra": true
-  },
-  {
-   "key": [
-    "subsidiary_count",
-    "AMD",
-    "Taiwan"
-   ],
-   "score": 0.0,
-   "found": true,
-   "extra": true
   }
  ],
  "error": null,
- "input_tokens": 397961,
- "output_tokens": 13212,
- "cost_usd": 0.1803,
+ "input_tokens": 179378,
+ "output_tokens": 2428,
+ "cost_usd": 0.0756,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 96933,
-   "output_tokens": 2380,
+   "input_tokens": 151260,
+   "output_tokens": 1010,
    "calls": 17,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
       "query": "competitors",
       "company": "CDNS",
       "form": "10-K",
@@ -124,7 +95,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "competitors",
+      "query": "competitors Synopsys Synopsys, Inc. Ansys Siemens EDA Keysight Technologies CEVA Altium Zuken Huada Empyrean Xpeedic Technology X-EPIC Primarius Technologies Univista Giga Design Automation",
       "company": "CDNS",
       "form": "10-K",
       "item": "1"
@@ -136,13 +107,13 @@
       "query": "competitors",
       "company": "CDNS",
       "form": "10-K",
-      "item": "1"
+      "item": "7"
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "competitors",
+      "query": "competitors Synopsys Keysight CEVA Altium Zuken Huada Empyrean Xpeedic X-EPIC Primarius Univista Giga Design Automation",
       "company": "CDNS",
       "form": "10-K",
       "item": "1"
@@ -151,7 +122,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "competitors",
+      "query": "competitors Synopsys Keysight CEVA Altium Zuken",
       "company": "CDNS",
       "form": "10-K",
       "item": "1"
@@ -160,22 +131,155 @@
     {
      "tool": "search",
      "args": {
-      "query": "competitors",
+      "query": "competitors Synopsys Keysight CEVA Altium Zuken Huada Empyrean Xpeedic X-EPIC Primarius Univista Giga Design Automation",
       "company": "CDNS",
       "form": "10-K",
       "item": "1"
      }
     },
     {
-     "tool": "read",
+     "tool": "search",
      "args": {
-      "passage_id": "16d7a3bf55419f7c"
+      "query": "competitors Synopsys Keysight CEVA Altium Zuken Huada Empyrean Xpeedic X-EPIC Primarius Univista Giga Design Automation",
+      "company": "CDNS",
+      "form": "10-K",
+      "item": "1"
      }
     },
     {
      "tool": "search",
      "args": {
-      "query": "subsidiaries China",
+      "query": "competitors Synopsys Keysight CEVA Altium Zuken Huada Empyrean Xpeedic X-EPIC Primarius Univista Giga Design Automation",
+      "company": "CDNS",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors Synopsys Keysight CEVA Altium Zuken Huada Empyrean Xpeedic X-EPIC Primarius Univista Giga Design Automation",
+      "company": "CDNS",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competition competitors Synopsys Keysight CEVA Altium Zuken Huada Empyrean Xpeedic X-EPIC Primarius Univista Giga Design Automation",
+      "company": "CDNS",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competition competitors",
+      "company": "CDNS",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competition competitors",
+      "company": "CDNS",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competition competitors",
+      "company": "CDNS",
+      "form": "10-K",
+      "item": "1A"
+     }
+    }
+   ],
+   "latency_s": 33.5,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 3,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 9834,
+   "output_tokens": 619,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find dataset companies that CDNS names as competitors\nSELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'CDNS' AND c.relation = 'competes_with' AND co.in_dataset = 1;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT object AS company FROM claims WHERE subject = 'CDNS' AND relation = 'competes_with' AND object IN (SELECT id FROM companies WHERE in_dataset = 1);"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- For each competitor company, find subsidiaries in China or Taiwan from their Exhibit 21\nSELECT c.object AS company, cl.object AS subsidiary, cl.jurisdiction\nFROM claims c\nJOIN claims cl ON cl.subject = c.object\nWHERE c.subject = 'CDNS' AND c.relation = 'competes_with' AND c.object IN (SELECT id FROM companies WHERE in_dataset = 1)\nAND cl.relation = 'has_subsidiary' AND cl.kind = 'EX-21' AND cl.jurisdiction IN ('China', 'Taiwan');"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT c.object AS company, cl.object AS subsidiary, cl.jurisdiction\nFROM claims c\nJOIN claims cl ON cl.subject = c.object\nWHERE c.subject = 'CDNS' AND c.relation = 'competes_with' AND c.object IN (SELECT id FROM companies WHERE in_dataset = 1)\nAND cl.relation = 'has_subsidiary' AND cl.kind = 'EX-21' AND cl.jurisdiction IN ('China', 'Taiwan');"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT c.object AS company, cl.object AS subsidiary\nFROM claims c\nJOIN claims cl ON cl.subject = c.object\nWHERE c.subject = 'CDNS' AND c.relation = 'competes_with' AND c.object IN (SELECT id FROM companies WHERE in_dataset = 1)\nAND cl.relation = 'has_subsidiary' AND cl.kind = 'EX-21' AND (cl.object LIKE '%China%' OR cl.object LIKE '%Taiwan%');"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Check if jurisdiction is stored in subsidiary claims as a separate relation\nSELECT DISTINCT relation FROM claims WHERE subject IN (SELECT object FROM claims WHERE subject = 'CDNS' AND relation = 'competes_with' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)) LIMIT 20;"
+     }
+    }
+   ],
+   "latency_s": 16.6,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 7658,
+   "output_tokens": 283,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries in China",
       "company": "SNPS",
       "form": "EX-21",
       "item": null
@@ -186,402 +290,22 @@
      "args": {
       "passage_id": "bf131eb9c31c7ece"
      }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "subsidiaries China",
-      "company": "AMD",
-      "form": "EX-21",
-      "item": null
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "b470727d7bf6d934"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "b1201727bc41b008"
-     }
     }
    ],
-   "latency_s": 58.7,
+   "latency_s": 6.4,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": [
     {
-     "check": "quote_not_in_passage",
-     "target": "c3",
-     "agent": "researcher",
-     "message": "c3's quote is not in passage bf131eb9c31c7ece. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c6",
-     "agent": "researcher",
-     "message": "c6's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c7",
-     "agent": "researcher",
-     "message": "c7's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c8",
-     "agent": "researcher",
-     "message": "c8's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c9",
-     "agent": "researcher",
-     "message": "c9's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c10",
-     "agent": "researcher",
-     "message": "c10's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c11",
-     "agent": "researcher",
-     "message": "c11's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c13",
-     "agent": "researcher",
-     "message": "c13's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c14",
-     "agent": "researcher",
-     "message": "c14's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c15",
-     "agent": "researcher",
-     "message": "c15's quote is not in passage 684a02c709761c4d. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    }
-   ]
-  },
-  {
-   "role": "researcher",
-   "round": 1,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 25518,
-   "output_tokens": 1072,
-   "calls": 5,
-   "tool_calls": [
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "bf131eb9c31c7ece"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "b470727d7bf6d934"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "b1201727bc41b008"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "684a02c709761c4d"
-     }
-    }
-   ],
-   "latency_s": 20.2,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "quote_not_in_passage",
-     "target": "c6",
-     "agent": "researcher",
-     "message": "c6's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c7",
-     "agent": "researcher",
-     "message": "c7's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c8",
-     "agent": "researcher",
-     "message": "c8's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c9",
-     "agent": "researcher",
-     "message": "c9's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c10",
-     "agent": "researcher",
-     "message": "c10's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c11",
-     "agent": "researcher",
-     "message": "c11's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c13",
-     "agent": "researcher",
-     "message": "c13's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c14",
-     "agent": "researcher",
-     "message": "c14's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c15",
-     "agent": "researcher",
-     "message": "c15's quote is not in passage 684a02c709761c4d. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    }
-   ]
-  },
-  {
-   "role": "researcher",
-   "round": 1,
-   "attempt": 2,
-   "rejected": false,
-   "input_tokens": 19436,
-   "output_tokens": 1049,
-   "calls": 4,
-   "tool_calls": [
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "b470727d7bf6d934"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "b1201727bc41b008"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "684a02c709761c4d"
-     }
-    }
-   ],
-   "latency_s": 20.0,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "quote_not_in_passage",
-     "target": "c6",
-     "agent": "researcher",
-     "message": "c6's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c7",
-     "agent": "researcher",
-     "message": "c7's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c8",
-     "agent": "researcher",
-     "message": "c8's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c9",
-     "agent": "researcher",
-     "message": "c9's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c10",
-     "agent": "researcher",
-     "message": "c10's quote is not in passage b470727d7bf6d934. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c11",
-     "agent": "researcher",
-     "message": "c11's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c12",
-     "agent": "researcher",
-     "message": "c12's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c13",
-     "agent": "researcher",
-     "message": "c13's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c14",
-     "agent": "researcher",
-     "message": "c14's quote is not in passage b1201727bc41b008. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    },
-    {
-     "check": "quote_not_in_passage",
-     "target": "c15",
-     "agent": "researcher",
-     "message": "c15's quote is not in passage 684a02c709761c4d. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
-    }
-   ]
-  },
-  {
-   "role": "coder",
-   "round": 1,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 4362,
-   "output_tokens": 930,
-   "calls": 2,
-   "tool_calls": [
-    {
-     "tool": "sql",
-     "args": {
-      "query": "-- Find competitors named by CDNS in its 10-K\nWITH cdns_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'CDNS' AND relation = 'competitor'\n),\n-- Filter to dataset companies\ncompetitor_dataset_companies AS (\n  SELECT c.company\n  FROM cdns_competitors c\n  JOIN companies co ON c.company = co.id\n  WHERE co.in_dataset = 1\n),\n-- Subsidiaries of competitors in China or Taiwan\nsubsidiaries_in_jurisdiction AS (\n  SELECT\n    c.subject AS company,\n    c.object AS jurisdiction,\n    c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset_companies comp ON c.subject = comp.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\n-- Count subsidiaries per company and jurisdiction\nsubsidiary_counts AS (\n  SELECT\n    company,\n    jurisdiction,\n    COUNT(DISTINCT subsidiary) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\n-- Count rivals with subsidiaries per jurisdiction\nrivals_with_subsidiaries AS (\n  SELECT\n    jurisdiction,\n    COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\n-- Output rivals_with_subsidiaries for China and Taiwan\nSELECT\n  NULL AS subject,\n  jurisdiction,\n  rivals_with_subsidiaries AS count,\n  'rivals_with_subsidiaries' AS measure,\n  json('[]') AS companies\nFROM rivals_with_subsidiaries\nUNION ALL\n-- Output subsidiary_count per company and jurisdiction\nSELECT\n  company AS subject,\n  jurisdiction,\n  n AS count,\n  'subsidiary_count' AS measure,\n  json('[]') AS companies\nFROM subsidiary_counts\nORDER BY measure, jurisdiction, subject\nLIMIT 50;"
-     }
-    }
-   ],
-   "latency_s": 12.8,
-   "trailing_text": false,
-   "issues": []
-  },
-  {
-   "role": "reviewer",
-   "round": 1,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 38586,
-   "output_tokens": 669,
-   "calls": 9,
-   "tool_calls": [
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Synopsys",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    }
-   ],
-   "latency_s": 19.6,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
+     "check": "unknown_id",
+     "target": "finding subsidiary_count SNPS China",
      "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 8, which none of its sources shows."
+     "message": "finding subsidiary_count SNPS China cites ['bf131eb9c31c7ece'], which aren't in the case file."
     },
     {
      "check": "unsupported_finding",
@@ -590,16 +314,16 @@
      "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
     },
     {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
+     "check": "unknown_id",
+     "target": "finding subsidiary_count SNPS Taiwan",
      "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+     "message": "finding subsidiary_count SNPS Taiwan cites ['bf131eb9c31c7ece'], which aren't in the case file."
     },
     {
      "check": "unsupported_finding",
      "target": "finding subsidiary_count SNPS Taiwan",
      "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
+     "message": "finding subsidiary_count SNPS Taiwan gives the count 2, which none of its sources shows."
     }
    ]
   },
@@ -608,263 +332,88 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 44258,
-   "output_tokens": 669,
-   "calls": 9,
-   "tool_calls": [
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1A"
-     }
-    }
-   ],
-   "latency_s": 20.1,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 8, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
-    }
-   ]
-  },
-  {
-   "role": "reviewer",
-   "round": 1,
-   "attempt": 2,
-   "rejected": false,
-   "input_tokens": 3899,
-   "output_tokens": 450,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 8.0,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
-    }
-   ]
-  },
-  {
-   "role": "coder",
-   "round": 2,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 5488,
-   "output_tokens": 862,
+   "input_tokens": 5313,
+   "output_tokens": 258,
    "calls": 2,
    "tool_calls": [
     {
-     "tool": "sql",
-     "args": {
-      "query": "WITH cdns_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'CDNS' AND relation = 'competitor'\n),\ncompetitor_dataset_companies AS (\n  SELECT c.company\n  FROM cdns_competitors c\n  JOIN companies co ON c.company = co.id\n  WHERE co.in_dataset = 1\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT\n    c.subject AS company,\n    c.object AS jurisdiction,\n    c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset_companies comp ON c.subject = comp.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT\n    company,\n    jurisdiction,\n    COUNT(DISTINCT subsidiary) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT\n    jurisdiction,\n    COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT\n  NULL AS subject,\n  jurisdiction,\n  rivals_with_subsidiaries AS count,\n  'rivals_with_subsidiaries' AS measure,\n  json('[]') AS companies\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT\n  company AS subject,\n  jurisdiction,\n  n AS count,\n  'subsidiary_count' AS measure,\n  json('[]') AS companies\nFROM subsidiary_counts\nORDER BY measure, jurisdiction, subject\nLIMIT 50;"
-     }
-    }
-   ],
-   "latency_s": 12.4,
-   "trailing_text": false,
-   "issues": []
-  },
-  {
-   "role": "reviewer",
-   "round": 2,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 44905,
-   "output_tokens": 673,
-   "calls": 9,
-   "tool_calls": [
-    {
      "tool": "search",
      "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "16d7a3bf55419f7c"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "subsidiary",
+      "query": "subsidiaries",
       "company": "SNPS",
       "form": "EX-21",
       "item": null
      }
+    }
+   ],
+   "latency_s": 4.7,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count SNPS China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count SNPS China cites ['bf131eb9c31c7ece'], which aren't in the case file."
     },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count SNPS China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count SNPS Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count SNPS Taiwan cites ['bf131eb9c31c7ece'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count SNPS Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 5313,
+   "output_tokens": 258,
+   "calls": 2,
+   "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "subsidiary",
-      "company": "AMD",
+      "query": "subsidiaries",
+      "company": "SNPS",
       "form": "EX-21",
       "item": null
      }
     }
    ],
-   "latency_s": 21.4,
+   "latency_s": 5.0,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": [
     {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
+     "check": "unknown_id",
+     "target": "finding subsidiary_count SNPS China",
      "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+     "message": "finding subsidiary_count SNPS China cites ['bf131eb9c31c7ece'], which aren't in the case file."
     },
     {
      "check": "unsupported_finding",
@@ -873,462 +422,16 @@
      "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
     },
     {
-     "check": "unsupported_finding",
+     "check": "unknown_id",
      "target": "finding subsidiary_count SNPS Taiwan",
      "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
-    }
-   ]
-  },
-  {
-   "role": "reviewer",
-   "round": 2,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 4009,
-   "output_tokens": 636,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 9.6,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 5, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
+     "message": "finding subsidiary_count SNPS Taiwan cites ['bf131eb9c31c7ece'], which aren't in the case file."
     },
     {
      "check": "unsupported_finding",
      "target": "finding subsidiary_count SNPS Taiwan",
      "agent": "reviewer",
      "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count SNPS China, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count SNPS Taiwan, which doesn't exist."
-    }
-   ]
-  },
-  {
-   "role": "reviewer",
-   "round": 2,
-   "attempt": 2,
-   "rejected": false,
-   "input_tokens": 4249,
-   "output_tokens": 659,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 10.6,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count SNPS China, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count SNPS Taiwan, which doesn't exist."
-    }
-   ]
-  },
-  {
-   "role": "coder",
-   "round": 3,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 5841,
-   "output_tokens": 935,
-   "calls": 2,
-   "tool_calls": [
-    {
-     "tool": "sql",
-     "args": {
-      "query": "WITH cdns_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'CDNS' AND relation = 'competitor'\n),\ncompetitor_dataset_companies AS (\n  SELECT c.company\n  FROM cdns_competitors c\n  JOIN companies co ON c.company = co.id\n  WHERE co.in_dataset = 1\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT\n    c.subject AS company,\n    c.object AS jurisdiction,\n    c.subsidiary,\n    c.id AS claim_id\n  FROM claims c\n  JOIN competitor_dataset_companies comp ON c.subject = comp.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT\n    company,\n    jurisdiction,\n    COUNT(DISTINCT subsidiary) AS n,\n    GROUP_CONCAT(claim_id) AS claim_ids\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT\n    jurisdiction,\n    COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT\n  NULL AS subject,\n  jurisdiction,\n  rivals_with_subsidiaries AS count,\n  'rivals_with_subsidiaries' AS measure,\n  json('[]') AS companies,\n  NULL AS claim_ids\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT\n  company AS subject,\n  jurisdiction,\n  n AS count,\n  'subsidiary_count' AS measure,\n  json('[]') AS companies,\n  claim_ids\nFROM subsidiary_counts\nORDER BY measure, jurisdiction, subject\nLIMIT 50;"
-     }
-    }
-   ],
-   "latency_s": 14.2,
-   "trailing_text": false,
-   "issues": []
-  },
-  {
-   "role": "reviewer",
-   "round": 3,
-   "attempt": 0,
-   "rejected": false,
-   "input_tokens": 44590,
-   "output_tokens": 685,
-   "calls": 9,
-   "tool_calls": [
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7A"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    }
-   ],
-   "latency_s": 19.1,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
-    }
-   ]
-  },
-  {
-   "role": "reviewer",
-   "round": 3,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 51257,
-   "output_tokens": 893,
-   "calls": 9,
-   "tool_calls": [
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "7"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitors",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "competitor",
-      "company": "CDNS",
-      "form": "10-K",
-      "item": "1"
-     }
-    }
-   ],
-   "latency_s": 20.6,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 8, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count SNPS China, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count SNPS Taiwan, which doesn't exist."
-    }
-   ]
-  },
-  {
-   "role": "reviewer",
-   "round": 3,
-   "attempt": 2,
-   "rejected": false,
-   "input_tokens": 4630,
-   "output_tokens": 650,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 8.8,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD China gives the count 7, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS China gives the count 3, which none of its sources shows."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "finding subsidiary_count SNPS Taiwan gives the count 1, which none of its sources shows."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count AMD China",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count AMD Taiwan",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count SNPS China",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count SNPS China, which doesn't exist."
-    },
-    {
-     "check": "unknown_id",
-     "target": "finding subsidiary_count SNPS Taiwan",
-     "agent": "reviewer",
-     "message": "A verdict targets finding subsidiary_count SNPS Taiwan, which doesn't exist."
     }
    ]
   }
@@ -1359,167 +462,39 @@
     "claims": [
      {
       "id": "c1",
-      "relation": "subsidiary_in",
-      "subject": "SNPS",
-      "object": "China",
+      "relation": "competes_with",
+      "subject": "CDNS",
+      "object": "SNPS",
       "kind": null,
-      "subsidiary": "Synopsys Semiconductor Technology (Shanghai) Co., Ltd",
-      "passage_id": "bf131eb9c31c7ece",
-      "quote": "Synopsys Semiconductor Technology (Shanghai) Co., Ltd China",
+      "subsidiary": null,
+      "passage_id": "16d7a3bf55419f7c",
+      "quote": "Key competitors include Synopsys, Inc., Ansys, Inc. (acquired by Synopsys), Siemens EDA, and a variety of other tool providers, electronics device manufacturers with in-house EDA capabilities, technical and computational software companies, electronics design and consulting firms, and IP companies.",
       "supersedes": null
      },
      {
       "id": "c2",
-      "relation": "subsidiary_in",
-      "subject": "SNPS",
-      "object": "China",
+      "relation": "competes_with",
+      "subject": "CDNS",
+      "object": {
+       "not_found": "Ansys"
+      },
       "kind": null,
-      "subsidiary": "Synopsys Software Science and Technology (Shanghai) Co., Ltd.",
-      "passage_id": "bf131eb9c31c7ece",
-      "quote": "Synopsys Software Science and Technology (Shanghai) Co., Ltd. China",
+      "subsidiary": null,
+      "passage_id": "16d7a3bf55419f7c",
+      "quote": "Key competitors include Synopsys, Inc., Ansys, Inc. (acquired by Synopsys), Siemens EDA, and a variety of other tool providers, electronics device manufacturers with in-house EDA capabilities, technical and computational software companies, electronics design and consulting firms, and IP companies.",
       "supersedes": null
      },
      {
       "id": "c3",
-      "relation": "subsidiary_in",
-      "subject": "SNPS",
-      "object": "Taiwan",
+      "relation": "competes_with",
+      "subject": "CDNS",
+      "object": {
+       "not_found": "Siemens EDA"
+      },
       "kind": null,
-      "subsidiary": "Synopsys Taiwan Co., Ltd.",
-      "passage_id": "bf131eb9c31c7ece",
-      "quote": "Synopsys Taiwan Co., Ltd. (also d/b/a \"Synopsys Taiwan Co., Ltd. \u2013 Hsinchu Science Park Branch\" in Taiwan) Taiwan",
-      "supersedes": null
-     },
-     {
-      "id": "c4",
-      "relation": "subsidiary_in",
-      "subject": "SNPS",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Synopsys Technologies Company Limited",
-      "passage_id": "bf131eb9c31c7ece",
-      "quote": "Synopsys Technologies Company Limited China",
-      "supersedes": null
-     },
-     {
-      "id": "c5",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Advanced Micro Devices (China) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices (China) Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c6",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Advanced Micro Devices (Shanghai) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices (Shanghai) Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c7",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Advanced Micro Devices Products (China) Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Advanced Micro Devices Products (China) Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c8",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Chengdu Haiguang Microelectronics Technology Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Chengdu Haiguang Microelectronics Technology Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c9",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Chengdu Haiguang Integrated Circuit Design Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Chengdu Haiguang Integrated Circuit Design Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c10",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Suzhou TF-AMD Semiconductor Co., Ltd.",
-      "passage_id": "b470727d7bf6d934",
-      "quote": "Suzhou TF-AMD Semiconductor Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c11",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Xilinx Technology Beijing Limited",
-      "passage_id": "b1201727bc41b008",
-      "quote": "Xilinx Technology Beijing Limited China",
-      "supersedes": null
-     },
-     {
-      "id": "c12",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Xilinx Technology Shanghai Limited",
-      "passage_id": "b1201727bc41b008",
-      "quote": "Xilinx Technology Shanghai Limited China",
-      "supersedes": null
-     },
-     {
-      "id": "c13",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "Hong Kong SAR, China",
-      "kind": null,
-      "subsidiary": "Variscale Services & Engineering HK Limited",
-      "passage_id": "b1201727bc41b008",
-      "quote": "Variscale Services & Engineering HK Limited Hong Kong SAR, China",
-      "supersedes": null
-     },
-     {
-      "id": "c14",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "Hong Kong SAR, China",
-      "kind": null,
-      "subsidiary": "Xilinx Hong Kong Limited",
-      "passage_id": "b1201727bc41b008",
-      "quote": "Xilinx Hong Kong Limited Hong Kong SAR, China",
-      "supersedes": null
-     },
-     {
-      "id": "c15",
-      "relation": "subsidiary_in",
-      "subject": "AMD",
-      "object": "Taiwan",
-      "kind": null,
-      "subsidiary": "Variscale Services & Engineering Taiwan Inc.",
-      "passage_id": "684a02c709761c4d",
-      "quote": "Variscale Services & Engineering Taiwan Inc. Taiwan",
+      "subsidiary": null,
+      "passage_id": "16d7a3bf55419f7c",
+      "quote": "Key competitors include Synopsys, Inc., Ansys, Inc. (acquired by Synopsys), Siemens EDA, and a variety of other tool providers, electronics device manufacturers with in-house EDA capabilities, technical and computational software companies, electronics design and consulting firms, and IP companies.",
       "supersedes": null
      }
     ],
@@ -1534,24 +509,16 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find the competitors Cadence names in its 10-K that are in the dataset, and for each competitor, count how many subsidiaries it has in China or Taiwan from its Exhibit 21. Then count how many such competitors have subsidiaries in each jurisdiction (China, Taiwan).",
-      "sql": "WITH cdns_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'CDNS' AND relation = 'competitor'\n),\ncompetitor_dataset_companies AS (\n  SELECT c.company\n  FROM cdns_competitors c\n  JOIN companies co ON c.company = co.id\n  WHERE co.in_dataset = 1\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT\n    c.subject AS company,\n    c.object AS jurisdiction,\n    c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset_companies comp ON c.subject = comp.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT\n    company,\n    jurisdiction,\n    COUNT(DISTINCT subsidiary) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT\n    jurisdiction,\n    COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT\n  NULL AS subject,\n  jurisdiction,\n  rivals_with_subsidiaries AS count,\n  'rivals_with_subsidiaries' AS measure,\n  json('[]') AS companies\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT\n  company AS subject,\n  jurisdiction,\n  n AS count,\n  'subsidiary_count' AS measure,\n  json('[]') AS companies\nFROM subsidiary_counts\nORDER BY measure, jurisdiction, subject\nLIMIT 50;",
+      "purpose": "Find dataset companies that CDNS names as competitors in its 10-K.",
+      "sql": "SELECT DISTINCT object AS company FROM claims WHERE subject = 'CDNS' AND relation = 'competes_with' AND object IN (SELECT id FROM companies WHERE in_dataset = 1);",
       "uses_claims": [
-       "c1",
-       "c2",
-       "c3",
-       "c4",
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12",
-       "c15"
+       "c1"
       ],
-      "result": [],
+      "result": [
+       {
+        "company": "SNPS"
+       }
+      ],
       "supersedes": null
      }
     ],
@@ -1563,417 +530,56 @@
     "round": 1,
     "claims": [],
     "computations": [],
-    "verdicts": [
-     {
-      "target": "q1",
-      "status": "wrong",
-      "reason": "The counts of subsidiaries for AMD and SNPS in China and Taiwan are incorrect; the claims show fewer subsidiaries than the counts given in the findings.",
-      "fix": "Recount the subsidiaries for AMD and SNPS in China and Taiwan based on the claims: AMD has 6 subsidiaries in China, SNPS has 3 in China; AMD has 1 in Taiwan, SNPS has 1 in Taiwan."
-     }
-    ],
-    "findings": [
-     {
-      "measure": "rivals_with_subsidiaries",
-      "subject": null,
-      "jurisdiction": "China",
-      "statement": "Cadence names AMD and SNPS as competitors that have subsidiaries in China.",
-      "companies": [
-       "AMD",
-       "SNPS"
-      ],
-      "count": null,
-      "supported_by": [
-       "c1",
-       "c2",
-       "c4",
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12"
-      ]
-     },
-     {
-      "measure": "rivals_with_subsidiaries",
-      "subject": null,
-      "jurisdiction": "Taiwan",
-      "statement": "Cadence names SNPS and AMD as competitors that have subsidiaries in Taiwan.",
-      "companies": [
-       "SNPS",
-       "AMD"
-      ],
-      "count": null,
-      "supported_by": [
-       "c3",
-       "c15"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "AMD",
-      "jurisdiction": "China",
-      "statement": "AMD has 6 subsidiaries in China.",
-      "companies": [],
-      "count": 6,
-      "supported_by": [
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "SNPS",
-      "jurisdiction": "China",
-      "statement": "Synopsys (SNPS) has 3 subsidiaries in China.",
-      "companies": [],
-      "count": 3,
-      "supported_by": [
-       "c1",
-       "c2",
-       "c4"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "AMD",
-      "jurisdiction": "Taiwan",
-      "statement": "AMD has 1 subsidiary in Taiwan.",
-      "companies": [],
-      "count": 1,
-      "supported_by": [
-       "c15"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "SNPS",
-      "jurisdiction": "Taiwan",
-      "statement": "Synopsys (SNPS) has 1 subsidiary in Taiwan.",
-      "companies": [],
-      "count": 1,
-      "supported_by": [
-       "c3"
-      ]
-     }
-    ]
-   },
-   {
-    "agent": "coder",
-    "round": 2,
-    "claims": [],
-    "computations": [
-     {
-      "id": "q2",
-      "purpose": "Find the competitors Cadence names in its 10-K that are in the dataset, and for each competitor, count how many subsidiaries it has in China or Taiwan from its Exhibit 21. Then count how many such competitors have subsidiaries in each jurisdiction (China, Taiwan).",
-      "sql": "WITH cdns_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'CDNS' AND relation = 'competitor'\n),\ncompetitor_dataset_companies AS (\n  SELECT c.company\n  FROM cdns_competitors c\n  JOIN companies co ON c.company = co.id\n  WHERE co.in_dataset = 1\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT\n    c.subject AS company,\n    c.object AS jurisdiction,\n    c.subsidiary\n  FROM claims c\n  JOIN competitor_dataset_companies comp ON c.subject = comp.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT\n    company,\n    jurisdiction,\n    COUNT(DISTINCT subsidiary) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT\n    jurisdiction,\n    COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT\n  NULL AS subject,\n  jurisdiction,\n  rivals_with_subsidiaries AS count,\n  'rivals_with_subsidiaries' AS measure,\n  json('[]') AS companies\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT\n  company AS subject,\n  jurisdiction,\n  n AS count,\n  'subsidiary_count' AS measure,\n  json('[]') AS companies\nFROM subsidiary_counts\nORDER BY measure, jurisdiction, subject\nLIMIT 50;",
-      "uses_claims": [
-       "c1",
-       "c2",
-       "c3",
-       "c4",
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12",
-       "c15"
-      ],
-      "result": [],
-      "supersedes": "q1"
-     }
-    ],
     "verdicts": [],
-    "findings": []
-   },
-   {
-    "agent": "reviewer",
-    "round": 2,
-    "claims": [],
-    "computations": [],
-    "verdicts": [
-     {
-      "target": "finding subsidiary_count AMD China",
-      "status": "wrong",
-      "reason": "The claims show 6 subsidiaries for AMD in China, excluding Hong Kong SAR, China, which is not counted as China here, so the correct count is 6.",
-      "fix": "Count only the subsidiaries explicitly in 'China' jurisdiction, excluding Hong Kong SAR, China, and update the count to 6."
-     },
-     {
-      "target": "finding subsidiary_count AMD Taiwan",
-      "status": "wrong",
-      "reason": "The claims show only 1 subsidiary for AMD in Taiwan, which is 'Variscale Services & Engineering Taiwan Inc.', so the count is 1 but the claim needs to be explicitly cited.",
-      "fix": "Confirm the count is 1 based on the claim c15 and cite it."
-     },
-     {
-      "target": "finding subsidiary_count SNPS China",
-      "status": "wrong",
-      "reason": "The claims show 3 subsidiaries for SNPS in China, so the count 3 is correct but the claims need to be cited explicitly.",
-      "fix": "Cite claims c1, c2, and c4 to support the count 3."
-     },
-     {
-      "target": "finding subsidiary_count SNPS Taiwan",
-      "status": "wrong",
-      "reason": "The claims show 1 subsidiary for SNPS in Taiwan, so the count 1 is correct but the claim needs to be explicitly cited.",
-      "fix": "Cite claim c3 to support the count 1."
-     }
-    ],
     "findings": [
      {
       "measure": "rivals_with_subsidiaries",
       "subject": null,
       "jurisdiction": "China",
-      "statement": "Cadence names AMD and Synopsys as competitors that have subsidiaries in China.",
+      "statement": "Synopsys is a competitor of Cadence that has subsidiaries in China.",
       "companies": [
-       "AMD",
        "SNPS"
       ],
       "count": null,
       "supported_by": [
-       "c1",
-       "c2",
-       "c4",
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12"
+       "q1",
+       "c1"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "SNPS",
+      "jurisdiction": "China",
+      "statement": "Synopsys has three subsidiaries in China.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "bf131eb9c31c7ece"
       ]
      },
      {
       "measure": "rivals_with_subsidiaries",
       "subject": null,
       "jurisdiction": "Taiwan",
-      "statement": "Cadence names AMD and Synopsys as competitors that have subsidiaries in Taiwan.",
+      "statement": "Synopsys is a competitor of Cadence that has subsidiaries in Taiwan.",
       "companies": [
-       "AMD",
        "SNPS"
       ],
       "count": null,
       "supported_by": [
-       "c3",
-       "c15"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "AMD",
-      "jurisdiction": "China",
-      "statement": "AMD has 6 subsidiaries in China according to its Exhibit 21, excluding Hong Kong SAR.",
-      "companies": [],
-      "count": 6,
-      "supported_by": [
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "AMD",
-      "jurisdiction": "Taiwan",
-      "statement": "AMD has 1 subsidiary in Taiwan according to its Exhibit 21.",
-      "companies": [],
-      "count": 1,
-      "supported_by": [
-       "c15"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "SNPS",
-      "jurisdiction": "China",
-      "statement": "Synopsys has 3 subsidiaries in China according to its Exhibit 21.",
-      "companies": [],
-      "count": 3,
-      "supported_by": [
-       "c1",
-       "c2",
-       "c4"
+       "q1",
+       "c1"
       ]
      },
      {
       "measure": "subsidiary_count",
       "subject": "SNPS",
       "jurisdiction": "Taiwan",
-      "statement": "Synopsys has 1 subsidiary in Taiwan according to its Exhibit 21.",
+      "statement": "Synopsys has one subsidiary in Taiwan.",
       "companies": [],
       "count": 1,
       "supported_by": [
-       "c3"
-      ]
-     }
-    ]
-   },
-   {
-    "agent": "coder",
-    "round": 3,
-    "claims": [],
-    "computations": [
-     {
-      "id": "q3",
-      "purpose": "Find the competitors Cadence names in its 10-K that are in the dataset, and for each competitor, count how many subsidiaries it has in China or Taiwan from its Exhibit 21. Then count how many such competitors have subsidiaries in each jurisdiction (China, Taiwan). Cite claims supporting each subsidiary count finding.",
-      "sql": "WITH cdns_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'CDNS' AND relation = 'competitor'\n),\ncompetitor_dataset_companies AS (\n  SELECT c.company\n  FROM cdns_competitors c\n  JOIN companies co ON c.company = co.id\n  WHERE co.in_dataset = 1\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT\n    c.subject AS company,\n    c.object AS jurisdiction,\n    c.subsidiary,\n    c.id AS claim_id\n  FROM claims c\n  JOIN competitor_dataset_companies comp ON c.subject = comp.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nsubsidiary_counts AS (\n  SELECT\n    company,\n    jurisdiction,\n    COUNT(DISTINCT subsidiary) AS n,\n    GROUP_CONCAT(claim_id) AS claim_ids\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n),\nrivals_with_subsidiaries AS (\n  SELECT\n    jurisdiction,\n    COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT\n  NULL AS subject,\n  jurisdiction,\n  rivals_with_subsidiaries AS count,\n  'rivals_with_subsidiaries' AS measure,\n  json('[]') AS companies,\n  NULL AS claim_ids\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT\n  company AS subject,\n  jurisdiction,\n  n AS count,\n  'subsidiary_count' AS measure,\n  json('[]') AS companies,\n  claim_ids\nFROM subsidiary_counts\nORDER BY measure, jurisdiction, subject\nLIMIT 50;",
-      "uses_claims": [
-       "c1",
-       "c2",
-       "c3",
-       "c4",
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12",
-       "c15"
-      ],
-      "result": [],
-      "supersedes": "q2"
-     }
-    ],
-    "verdicts": [],
-    "findings": []
-   },
-   {
-    "agent": "reviewer",
-    "round": 3,
-    "claims": [],
-    "computations": [],
-    "verdicts": [
-     {
-      "target": "finding subsidiary_count AMD China",
-      "status": "unsupported",
-      "reason": "The claims c5, c6, c7, c8, c9, c10, c11, c12 show 7 subsidiaries for AMD in China, not 8; the count should be 7 based on these claims.",
-      "fix": "Update the count to 7 and cite claims c5, c6, c7, c8, c9, c10, c11, c12."
-     },
-     {
-      "target": "finding subsidiary_count AMD Taiwan",
-      "status": "unsupported",
-      "reason": "The claim c15 shows 1 subsidiary for AMD in Taiwan, but the finding does not cite it explicitly.",
-      "fix": "Cite claim c15 to support the count 1."
-     },
-     {
-      "target": "finding subsidiary_count SNPS China",
-      "status": "unsupported",
-      "reason": "The claims c1, c2, c4 show 3 subsidiaries for SNPS in China, but the finding does not cite them explicitly.",
-      "fix": "Cite claims c1, c2, c4 to support the count 3."
-     },
-     {
-      "target": "finding subsidiary_count SNPS Taiwan",
-      "status": "unsupported",
-      "reason": "The claim c3 shows 1 subsidiary for SNPS in Taiwan, but the finding does not cite it explicitly.",
-      "fix": "Cite claim c3 to support the count 1."
-     }
-    ],
-    "findings": [
-     {
-      "measure": "rivals_with_subsidiaries",
-      "subject": null,
-      "jurisdiction": "China",
-      "statement": "Cadence names AMD and Synopsys as competitors that have subsidiaries in China.",
-      "companies": [
-       "AMD",
-       "SNPS"
-      ],
-      "count": 2,
-      "supported_by": [
-       "c1",
-       "c2",
-       "c4",
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12"
-      ]
-     },
-     {
-      "measure": "rivals_with_subsidiaries",
-      "subject": null,
-      "jurisdiction": "Taiwan",
-      "statement": "Cadence names AMD and Synopsys as competitors that have subsidiaries in Taiwan.",
-      "companies": [
-       "AMD",
-       "SNPS"
-      ],
-      "count": 2,
-      "supported_by": [
-       "c3",
-       "c15"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "AMD",
-      "jurisdiction": "China",
-      "statement": "AMD has 7 subsidiaries in China according to its Exhibit 21.",
-      "companies": [],
-      "count": 7,
-      "supported_by": [
-       "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "AMD",
-      "jurisdiction": "Taiwan",
-      "statement": "AMD has 1 subsidiary in Taiwan according to its Exhibit 21.",
-      "companies": [],
-      "count": 1,
-      "supported_by": [
-       "c15"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "SNPS",
-      "jurisdiction": "China",
-      "statement": "Synopsys has 3 subsidiaries in China according to its Exhibit 21.",
-      "companies": [],
-      "count": 3,
-      "supported_by": [
-       "c1",
-       "c2",
-       "c4"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "SNPS",
-      "jurisdiction": "Taiwan",
-      "statement": "Synopsys has 1 subsidiary in Taiwan according to its Exhibit 21.",
-      "companies": [],
-      "count": 1,
-      "supported_by": [
-       "c3"
+       "bf131eb9c31c7ece"
       ]
      }
     ]

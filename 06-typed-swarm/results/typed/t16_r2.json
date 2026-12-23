@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 2,
  "model": "gpt-4.1-mini",
- "score": 0.0,
+ "score": 0.8571428571428571,
  "score_items": [
   {
    "key": [
@@ -11,23 +11,23 @@
     null,
     null
    ],
-   "score": 0.0,
+   "score": 0.8571428571428571,
    "found": true
   }
  ],
  "error": null,
- "input_tokens": 55897,
- "output_tokens": 1890,
- "cost_usd": 0.0254,
+ "input_tokens": 39262,
+ "output_tokens": 1905,
+ "cost_usd": 0.0188,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 37241,
-   "output_tokens": 1297,
-   "calls": 8,
+   "input_tokens": 26963,
+   "output_tokens": 1351,
+   "calls": 7,
    "tool_calls": [
     {
      "tool": "search",
@@ -56,17 +56,8 @@
     {
      "tool": "search",
      "args": {
-      "query": "assembly and test",
-      "company": "AMD",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "contract manufacturers",
-      "company": "AMD",
+      "query": "supplier",
+      "company": "QCOM",
       "form": "10-K",
       "item": "1"
      }
@@ -87,8 +78,14 @@
      }
     }
    ],
-   "latency_s": 24.0,
+   "latency_s": 24.8,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 14,
+   "items_kept": 14,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -96,19 +93,37 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 4075,
-   "output_tokens": 373,
-   "calls": 2,
+   "input_tokens": 8854,
+   "output_tokens": 473,
+   "calls": 4,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT id FROM claims WHERE (object = 'AMD' OR object = 'QCOM') AND relation = 'supplier_of'"
+      "query": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AMD' AND subject NOT IN ('AMD', 'QCOM')"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT IN ('AMD', 'QCOM')"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AMD' AND subject NOT IN ('AMD', 'QCOM') INTERSECT SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT IN ('AMD', 'QCOM')"
      }
     }
    ],
-   "latency_s": 7.2,
+   "latency_s": 8.4,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 3,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -116,45 +131,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 11072,
-   "output_tokens": 135,
-   "calls": 3,
-   "tool_calls": [
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "d41ced4edefe84b6"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "8c169834e9b6f8d1"
-     }
-    }
-   ],
-   "latency_s": 4.4,
-   "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding shared_suppliers",
-     "agent": "reviewer",
-     "message": "finding shared_suppliers names ['AMD', 'QCOM'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
-    }
-   ]
-  },
-  {
-   "role": "reviewer",
-   "round": 1,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 3509,
-   "output_tokens": 85,
+   "input_tokens": 3445,
+   "output_tokens": 81,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 1.9,
+   "latency_s": 1.7,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -205,7 +193,7 @@
      {
       "id": "c3",
       "relation": "supplier_of",
-      "subject": "UMC",
+      "subject": "TSMC",
       "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
@@ -216,7 +204,7 @@
      {
       "id": "c4",
       "relation": "supplier_of",
-      "subject": "Samsung Electronics",
+      "subject": "UMC",
       "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
@@ -227,18 +215,18 @@
      {
       "id": "c5",
       "relation": "supplier_of",
-      "subject": "TSMC",
-      "object": "QCOM",
+      "subject": "Samsung Electronics",
+      "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
-      "passage_id": "8c169834e9b6f8d1",
-      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
       "supersedes": null
      },
      {
       "id": "c6",
       "relation": "supplier_of",
-      "subject": "Samsung Electronics",
+      "subject": "TSMC",
       "object": "QCOM",
       "kind": "foundry",
       "subsidiary": null,
@@ -249,7 +237,7 @@
      {
       "id": "c7",
       "relation": "supplier_of",
-      "subject": "GlobalFoundries",
+      "subject": "Samsung Electronics",
       "object": "QCOM",
       "kind": "foundry",
       "subsidiary": null,
@@ -260,18 +248,18 @@
      {
       "id": "c8",
       "relation": "supplier_of",
-      "subject": "Samsung Electronics",
+      "subject": "GlobalFoundries",
       "object": "QCOM",
-      "kind": "memory",
+      "kind": "foundry",
       "subsidiary": null,
       "passage_id": "8c169834e9b6f8d1",
-      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
       "supersedes": null
      },
      {
       "id": "c9",
       "relation": "supplier_of",
-      "subject": "MU",
+      "subject": "Samsung Electronics",
       "object": "QCOM",
       "kind": "memory",
       "subsidiary": null,
@@ -282,18 +270,18 @@
      {
       "id": "c10",
       "relation": "supplier_of",
-      "subject": "AMKR",
+      "subject": "MU",
       "object": "QCOM",
-      "kind": "assembly_test",
+      "kind": "memory",
       "subsidiary": null,
       "passage_id": "8c169834e9b6f8d1",
-      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
       "supersedes": null
      },
      {
       "id": "c11",
       "relation": "supplier_of",
-      "subject": "ASE",
+      "subject": "AMKR",
       "object": "QCOM",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -304,7 +292,7 @@
      {
       "id": "c12",
       "relation": "supplier_of",
-      "subject": "SPIL",
+      "subject": "ASE",
       "object": "QCOM",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -314,6 +302,17 @@
      },
      {
       "id": "c13",
+      "relation": "supplier_of",
+      "subject": "SPIL",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c14",
       "relation": "supplier_of",
       "subject": "STATS ChipPAC",
       "object": "QCOM",
@@ -335,13 +334,14 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find suppliers of AMD from claims where AMD is the object and relation is 'supplier_of'.",
-      "sql": "SELECT subject AS company FROM claims WHERE object = 'AMD' AND relation = 'supplier_of'",
+      "purpose": "Find suppliers of AMD excluding AMD and QCOM themselves.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AMD' AND subject NOT IN ('AMD', 'QCOM')",
       "uses_claims": [
        "c1",
        "c2",
        "c3",
-       "c4"
+       "c4",
+       "c5"
       ],
       "result": [
        {
@@ -361,10 +361,9 @@
      },
      {
       "id": "q2",
-      "purpose": "Find suppliers of QCOM from claims where QCOM is the object and relation is 'supplier_of'.",
-      "sql": "SELECT subject AS company FROM claims WHERE object = 'QCOM' AND relation = 'supplier_of'",
+      "purpose": "Find suppliers of QCOM excluding AMD and QCOM themselves.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT IN ('AMD', 'QCOM')",
       "uses_claims": [
-       "c5",
        "c6",
        "c7",
        "c8",
@@ -372,7 +371,8 @@
        "c10",
        "c11",
        "c12",
-       "c13"
+       "c13",
+       "c14"
       ],
       "result": [
        {
@@ -383,9 +383,6 @@
        },
        {
         "company": "GlobalFoundries"
-       },
-       {
-        "company": "Samsung Electronics"
        },
        {
         "company": "MU"
@@ -407,8 +404,8 @@
      },
      {
       "id": "q3",
-      "purpose": "Find suppliers that supply both AMD and QCOM, excluding AMD and QCOM themselves and excluding joint ventures (relation 'joint_venture' not present).",
-      "sql": "WITH amd_suppliers AS (SELECT subject FROM claims WHERE object = 'AMD' AND relation = 'supplier_of'),\nqcom_suppliers AS (SELECT subject FROM claims WHERE object = 'QCOM' AND relation = 'supplier_of')\nSELECT DISTINCT a.subject AS company\nFROM amd_suppliers a\nJOIN qcom_suppliers q ON a.subject = q.subject\nWHERE a.subject NOT IN ('AMD', 'QCOM')",
+      "purpose": "Find suppliers that both AMD and QCOM share, excluding AMD and QCOM themselves.",
+      "sql": "SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'AMD' AND subject NOT IN ('AMD', 'QCOM') INTERSECT SELECT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'QCOM' AND subject NOT IN ('AMD', 'QCOM')",
       "uses_claims": [
        "c1",
        "c2",
@@ -422,17 +419,18 @@
        "c10",
        "c11",
        "c12",
-       "c13"
+       "c13",
+       "c14"
       ],
       "result": [
-       {
-        "company": "TSMC"
-       },
        {
         "company": "GlobalFoundries"
        },
        {
         "company": "Samsung Electronics"
+       },
+       {
+        "company": "TSMC"
        }
       ],
       "supersedes": null
@@ -452,12 +450,14 @@
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "The suppliers that both AMD and Qualcomm buy from, according to their latest 10-K filings, are TSMC, GlobalFoundries, and Samsung Electronics.",
-      "companies": [],
-      "count": null,
+      "statement": "AMD and Qualcomm both buy from GlobalFoundries, Samsung Electronics, and TSMC as suppliers according to their filings.",
+      "companies": [
+       "GlobalFoundries",
+       "Samsung Electronics",
+       "TSMC"
+      ],
+      "count": 3,
       "supported_by": [
-       "q1",
-       "q2",
        "q3"
       ]
      }

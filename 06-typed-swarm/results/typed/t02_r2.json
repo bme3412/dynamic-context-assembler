@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 2,
  "model": "gpt-4.1-mini",
- "score": 0.42857142857142855,
+ "score": 0.75,
  "score_items": [
   {
    "key": [
@@ -11,7 +11,7 @@
     null,
     null
    ],
-   "score": 0.8571428571428571,
+   "score": 1.0,
    "found": true
   },
   {
@@ -20,28 +20,418 @@
     null,
     null
    ],
-   "score": 0.0,
+   "score": 0.5,
    "found": true
   }
  ],
  "error": null,
- "input_tokens": 305021,
- "output_tokens": 2480,
- "cost_usd": 0.126,
+ "input_tokens": 746665,
+ "output_tokens": 5575,
+ "cost_usd": 0.3076,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 235625,
-   "output_tokens": 1263,
+   "input_tokens": 249744,
+   "output_tokens": 2336,
    "calls": 17,
    "tool_calls": [
     {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers assembly and test memory contract manufacturers customers accounted for AMD",
+      "query": "foundry suppliers assembly test memory contract manufacturers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "GlobalFoundries customer",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer AMD",
+      "company": "TSMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer AMD",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry customers TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry customers GlobalFoundries",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry customers UMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry customers Samsung Electronics",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry customers AMD",
+      "company": "TSMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 57.1,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 21,
+   "items_kept": 14,
+   "items_pending": 7,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "constraint_broken",
+     "target": "c5",
+     "agent": "researcher",
+     "message": "c5 rests on a joint venture, and this task excludes joint ventures: a joint venture is not a supply link. Drop the claim unless the filing also states a purchase."
+    },
+    {
+     "check": "constraint_broken",
+     "target": "c6",
+     "agent": "researcher",
+     "message": "c6 rests on a joint venture, and this task excludes joint ventures: a joint venture is not a supply link. Drop the claim unless the filing also states a purchase."
+    },
+    {
+     "check": "wrong_filing",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8 cites NVDA's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    },
+    {
+     "check": "wrong_filing",
+     "target": "c9",
+     "agent": "researcher",
+     "message": "c9 cites NVDA's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    },
+    {
+     "check": "wrong_filing",
+     "target": "c10",
+     "agent": "researcher",
+     "message": "c10 cites NVDA's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    },
+    {
+     "check": "unknown_passage",
+     "target": "c20",
+     "agent": "researcher",
+     "message": "c20 cites passage 8c169834e9b6f5, which doesn't exist. Cite the id `search` returned."
+    },
+    {
+     "check": "unknown_passage",
+     "target": "c21",
+     "agent": "researcher",
+     "message": "c21 cites passage 8c169834e9b6f5, which doesn't exist. Cite the id `search` returned."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 201627,
+   "output_tokens": 722,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly test joint venture AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers AMD",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 33.1,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 3,
+   "items_kept": 14,
+   "items_pending": 3,
+   "dropped_on_check": 4,
+   "issues": [
+    {
+     "check": "wrong_filing",
+     "target": "c22",
+     "agent": "researcher",
+     "message": "c22 cites NVDA's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    },
+    {
+     "check": "wrong_filing",
+     "target": "c23",
+     "agent": "researcher",
+     "message": "c23 cites NVDA's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    },
+    {
+     "check": "wrong_filing",
+     "target": "c24",
+     "agent": "researcher",
+     "message": "c24 cites NVDA's 10-K; a supplier_of claim must cite the 10-K of the supplier or the customer."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 198418,
+   "output_tokens": 1210,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers assembly testing packaging AMD",
       "company": "AMD",
       "form": "10-K",
       "item": "1"
@@ -54,9 +444,15 @@
      }
     },
     {
+     "tool": "read",
+     "args": {
+      "passage_id": "7320c1152efdf6f5"
+     }
+    },
+    {
      "tool": "search",
      "args": {
-      "query": "TSMC customers",
+      "query": "TSMC customer",
       "company": null,
       "form": "10-K",
       "item": "1"
@@ -65,7 +461,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "GLOBALFOUNDRIES customers",
+      "query": "TSMC customer",
       "company": null,
       "form": "10-K",
       "item": "1"
@@ -74,34 +470,7 @@
     {
      "tool": "search",
      "args": {
-      "query": "UMC customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "Samsung Electronics customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers AMD",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers",
+      "query": "foundry customers TSMC",
       "company": "TSMC",
       "form": "10-K",
       "item": "1"
@@ -119,113 +488,144 @@
     {
      "tool": "search",
      "args": {
-      "query": "TSMC customers",
+      "query": "TSMC customer",
+      "company": "NXPI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer",
+      "company": "NXPI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer",
+      "company": "TSMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "AMD suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "d41ced4edefe84b6"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7320c1152efdf6f5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customer",
       "company": "NVDA",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "GLOBALFOUNDRIES customers",
-      "company": "GLOBALFoundries",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "GLOBALFOUNDRIES customers",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers AMD",
-      "company": "TSMC",
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "TSMC customers AMD",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers AMD",
-      "company": null,
-      "form": "10-K",
-      "item": "1"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "foundry customers AMD",
-      "company": "TSMC",
       "form": "10-K",
       "item": "1"
      }
     }
    ],
-   "latency_s": 38.1,
+   "latency_s": 39.0,
    "trailing_text": false,
-   "issues": []
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 6,
+   "items_kept": 18,
+   "items_pending": 2,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "constraint_broken",
+     "target": "c29",
+     "agent": "researcher",
+     "message": "c29 rests on a joint venture, and this task excludes joint ventures: a joint venture is not a supply link. Drop the claim unless the filing also states a purchase."
+    },
+    {
+     "check": "constraint_broken",
+     "target": "c30",
+     "agent": "researcher",
+     "message": "c30 rests on a joint venture, and this task excludes joint ventures: a joint venture is not a supply link. Drop the claim unless the filing also states a purchase."
+    }
+   ]
   },
   {
    "role": "coder",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 12295,
-   "output_tokens": 829,
-   "calls": 6,
+   "input_tokens": 17410,
+   "output_tokens": 920,
+   "calls": 5,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- (1) Suppliers AMD depends on, from claims where AMD is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'AMD'\n\nUNION\n\n-- Also include companies that name AMD as customer (reverse relation)\nSELECT DISTINCT object AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'customer_of' AND subject = 'AMD'\n;"
+      "query": "-- (1) Find all suppliers of AMD (any kind) from claims where AMD is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE object = 'AMD' AND relation = 'supplier_of' AND subject NOT LIKE '%joint venture%' AND subject NOT LIKE '%JV%';"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- (1) Suppliers AMD depends on, from claims where AMD is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'AMD'"
+      "query": "-- (1) Find all suppliers of AMD (any kind) from claims where AMD is the object\nSELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE object = 'AMD' AND relation = 'supplier_of';"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'AMD'"
+      "query": "-- (2) Find other dataset companies that buy from any of AMD's foundries\n-- First find AMD's foundries\nWITH amd_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE object = 'AMD' AND relation = 'supplier_of' AND kind = 'foundry'\n),\n-- Find dataset companies that buy from these foundries\nfoundry_peers AS (\n  SELECT DISTINCT c.id AS company_id, cl.subject AS foundry\n  FROM claims cl\n  JOIN companies c ON cl.object = c.id\n  JOIN amd_foundries af ON cl.subject = af.foundry\n  WHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1\n)\nSELECT DISTINCT c.id AS company, NULL AS jurisdiction, NULL AS count\nFROM foundry_peers fp\nJOIN companies c ON fp.company_id = c.id\nWHERE c.id != 'AMD';"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- (2) Other dataset companies that buy from AMD's foundries\n-- First find AMD's foundries\nWITH amd_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD' AND kind = 'foundry'\n),\n-- Find dataset companies that buy from these foundries\nfoundry_peers AS (\n  SELECT DISTINCT c.id AS company_id, c.in_dataset\n  FROM claims cl\n  JOIN amd_foundries af ON cl.subject = af.foundry\n  JOIN companies c ON c.id = cl.object\n  WHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry'\n)\nSELECT c.id AS company, NULL AS jurisdiction, NULL AS n\nFROM foundry_peers fp\nJOIN companies c ON c.id = fp.company_id\nWHERE c.in_dataset = 1 AND c.id != 'AMD'\n;"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "WITH amd_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD' AND kind = 'foundry'\n)\nSELECT DISTINCT cl.object AS company, NULL AS jurisdiction, NULL AS n\nFROM claims cl\nJOIN amd_foundries af ON cl.subject = af.foundry\nJOIN companies c ON c.id = cl.object\nWHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1 AND cl.object != 'AMD'\n;"
+      "query": "-- (2) Find other dataset companies that buy from any of AMD's foundries\nWITH amd_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE object = 'AMD' AND relation = 'supplier_of' AND kind = 'foundry'\n)\nSELECT DISTINCT cl.object AS company, NULL AS jurisdiction, NULL AS count\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nJOIN amd_foundries af ON cl.subject = af.foundry\nWHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1 AND cl.object != 'AMD';"
      }
     }
    ],
    "latency_s": 16.2,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -233,10 +633,19 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 57101,
-   "output_tokens": 388,
+   "input_tokens": 79466,
+   "output_tokens": 387,
    "calls": 9,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": null
+     }
+    },
     {
      "tool": "search",
      "args": {
@@ -295,23 +704,20 @@
      "tool": "search",
      "args": {
       "query": "TSMC",
-      "company": "SPIL",
-      "form": "10-K",
-      "item": null
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "GlobalFoundries",
-      "company": null,
-      "form": "10-K",
+      "company": "AMAT",
+      "form": "EX-21",
       "item": null
      }
     }
    ],
-   "latency_s": 13.0,
+   "latency_s": 14.6,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -359,7 +765,7 @@
       "kind": "foundry",
       "subsidiary": null,
       "passage_id": "d41ced4edefe84b6",
-      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
+      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes.",
       "supersedes": null
      },
      {
@@ -370,7 +776,7 @@
       "kind": "foundry",
       "subsidiary": null,
       "passage_id": "d41ced4edefe84b6",
-      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
+      "quote": "Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
       "supersedes": null
      },
      {
@@ -381,40 +787,183 @@
       "kind": "foundry",
       "subsidiary": null,
       "passage_id": "d41ced4edefe84b6",
+      "quote": "Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
+      "supersedes": null
+     },
+     {
+      "id": "c7",
+      "relation": "supplier_of",
+      "subject": "Sanmina",
+      "object": "AMD",
+      "kind": "contract_manufacturer",
+      "subsidiary": null,
+      "passage_id": "02341e14c91a1bfc",
+      "quote": "In October 2025, we sold the ZT data center infrastructure manufacturing business (ZT Manufacturing Business) to Sanmina Corporation (Sanmina). We made other strategic acquisitions during the year to advance our software capabilities and enable highly optimized solutions across the stack, support co-packaged optics solutions for next-generation AI systems, and bring deep expertise in high-speed inference and reasoning-based AI technologies for large-scale deployments.",
+      "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "supplier_of",
+      "subject": "Sanmina",
+      "object": "AMD",
+      "kind": "contract_manufacturer",
+      "subsidiary": null,
+      "passage_id": "02341e14c91a1bfc",
+      "quote": "In October 2025, we sold the ZT data center infrastructure manufacturing business (ZT Manufacturing Business) to Sanmina Corporation (Sanmina). We made other strategic acquisitions during the year to advance our software capabilities and enable highly optimized solutions across the stack, support co-packaged optics solutions for next-generation AI systems, and bring deep expertise in high-speed inference and reasoning-based AI technologies for large-scale deployments.",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "NVDA",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "e5b683400bed1b04",
+      "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
+      "supersedes": null
+     },
+     {
+      "id": "c13",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "NVDA",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "e5b683400bed1b04",
+      "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
+      "supersedes": null
+     },
+     {
+      "id": "c14",
+      "relation": "supplier_of",
+      "subject": "SK hynix",
+      "object": "NVDA",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "e5b683400bed1b04",
+      "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "supplier_of",
+      "subject": "MU",
+      "object": "NVDA",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "e5b683400bed1b04",
+      "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c18",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c19",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c25",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d41ced4edefe84b6",
       "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
       "supersedes": null
      },
      {
-      "id": "c5",
+      "id": "c26",
       "relation": "supplier_of",
-      "subject": "AMKR",
+      "subject": "GlobalFoundries",
       "object": "AMD",
-      "kind": "assembly_test",
+      "kind": "foundry",
       "subsidiary": null,
-      "passage_id": "7320c1152efdf6f5",
-      "quote": "The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
       "supersedes": null
      },
      {
-      "id": "c6",
+      "id": "c27",
+      "relation": "supplier_of",
+      "subject": "UMC",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
+      "supersedes": null
+     },
+     {
+      "id": "c28",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes. Additionally, we utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices.",
+      "supersedes": null
+     },
+     {
+      "id": "c29",
       "relation": "supplier_of",
       "subject": "SPIL",
       "object": "AMD",
       "kind": "assembly_test",
       "subsidiary": null,
       "passage_id": "7320c1152efdf6f5",
-      "quote": "The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
+      "quote": "We are party to two ATMP joint ventures (collectively, the ATMP JVs) with Tongfu Microelectronics Co., Ltd. The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
       "supersedes": null
      },
      {
-      "id": "c7",
+      "id": "c30",
       "relation": "supplier_of",
       "subject": "KYEC",
       "object": "AMD",
       "kind": "assembly_test",
       "subsidiary": null,
       "passage_id": "7320c1152efdf6f5",
-      "quote": "The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
+      "quote": "We are party to two ATMP joint ventures (collectively, the ATMP JVs) with Tongfu Microelectronics Co., Ltd. The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
       "supersedes": null
      }
     ],
@@ -429,67 +978,91 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find all companies that AMD depends on as suppliers, from claims where AMD is the object of supplier_of relation.",
-      "sql": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS n\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'AMD'",
+      "purpose": "Find all suppliers of AMD (any kind) according to the filings, counting every company (subject), with null jurisdiction and count as per task.",
+      "sql": "SELECT DISTINCT subject AS company, NULL AS jurisdiction, NULL AS count\nFROM claims\nWHERE object = 'AMD' AND relation = 'supplier_of';",
       "uses_claims": [
        "c1",
        "c2",
        "c3",
        "c4",
-       "c5",
-       "c6",
-       "c7"
+       "c7",
+       "c11",
+       "c25",
+       "c26",
+       "c27",
+       "c28",
+       "c29",
+       "c30"
       ],
       "result": [
        {
         "company": "TSMC",
         "jurisdiction": null,
-        "n": null
+        "count": null
        },
        {
         "company": "GlobalFoundries",
         "jurisdiction": null,
-        "n": null
+        "count": null
        },
        {
         "company": "UMC",
         "jurisdiction": null,
-        "n": null
+        "count": null
        },
        {
         "company": "Samsung Electronics",
         "jurisdiction": null,
-        "n": null
+        "count": null
        },
        {
-        "company": "AMKR",
+        "company": "Sanmina",
         "jurisdiction": null,
-        "n": null
+        "count": null
        },
        {
         "company": "SPIL",
         "jurisdiction": null,
-        "n": null
+        "count": null
        },
        {
         "company": "KYEC",
         "jurisdiction": null,
-        "n": null
+        "count": null
        }
       ],
       "supersedes": null
      },
      {
       "id": "q2",
-      "purpose": "Find other dataset companies that buy from AMD's foundries, by finding dataset companies that have supplier_of relation from AMD's foundries, excluding AMD itself.",
-      "sql": "WITH amd_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'AMD' AND kind = 'foundry'\n)\nSELECT DISTINCT cl.object AS company, NULL AS jurisdiction, NULL AS n\nFROM claims cl\nJOIN amd_foundries af ON cl.subject = af.foundry\nJOIN companies c ON c.id = cl.object\nWHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND c.in_dataset = 1 AND cl.object != 'AMD'",
+      "purpose": "Find other dataset companies that buy from any of AMD's foundries (foundries are suppliers of AMD with kind 'foundry').",
+      "sql": "SELECT DISTINCT cl.object AS company, NULL AS jurisdiction, NULL AS count\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of' AND cl.kind = 'foundry' AND cl.subject IN (\n  SELECT DISTINCT subject FROM claims WHERE object = 'AMD' AND relation = 'supplier_of' AND kind = 'foundry'\n) AND c.in_dataset = 1 AND cl.object != 'AMD';",
       "uses_claims": [
        "c1",
        "c2",
        "c3",
-       "c4"
+       "c4",
+       "c12",
+       "c13",
+       "c16",
+       "c17",
+       "c25",
+       "c26",
+       "c27",
+       "c28"
       ],
-      "result": [],
+      "result": [
+       {
+        "company": "NVDA",
+        "jurisdiction": null,
+        "count": null
+       },
+       {
+        "company": "QCOM",
+        "jurisdiction": null,
+        "count": null
+       }
+      ],
       "supersedes": null
      }
     ],
@@ -507,13 +1080,13 @@
       "measure": "suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "AMD depends on the suppliers TSMC, GlobalFoundries, UMC, Samsung Electronics, AMKR, SPIL, and KYEC according to its 10-K filings.",
+      "statement": "AMD depends on the suppliers TSMC, GlobalFoundries, UMC, Samsung Electronics, Sanmina, SPIL, and KYEC according to the filings.",
       "companies": [
        "TSMC",
        "GlobalFoundries",
        "UMC",
        "Samsung Electronics",
-       "AMKR",
+       "Sanmina",
        "SPIL",
        "KYEC"
       ],
@@ -526,9 +1099,12 @@
       "measure": "foundry_peers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "No other dataset companies besides AMD are found to buy from AMD's foundries TSMC, GlobalFoundries, UMC, or Samsung Electronics according to the claims data.",
-      "companies": [],
-      "count": 0,
+      "statement": "Other dataset companies that buy from AMD's foundries TSMC, GlobalFoundries, UMC, and Samsung Electronics include NVDA and QCOM.",
+      "companies": [
+       "NVDA",
+       "QCOM"
+      ],
+      "count": null,
       "supported_by": [
        "q2"
       ]

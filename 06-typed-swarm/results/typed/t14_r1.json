@@ -16,19 +16,28 @@
   }
  ],
  "error": null,
- "input_tokens": 73470,
- "output_tokens": 3625,
- "cost_usd": 0.0352,
+ "input_tokens": 52069,
+ "output_tokens": 1621,
+ "cost_usd": 0.0234,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 61779,
-   "output_tokens": 3105,
-   "calls": 11,
+   "input_tokens": 45166,
+   "output_tokens": 1271,
+   "calls": 10,
    "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
     {
      "tool": "search",
      "args": {
@@ -47,16 +56,22 @@
     {
      "tool": "search",
      "args": {
-      "query": "assembly and test",
-      "company": "AMD",
+      "query": "supplier",
+      "company": "LSCC",
       "form": "10-K",
       "item": "1"
      }
     },
     {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
      "tool": "search",
      "args": {
-      "query": "foundry suppliers",
+      "query": "foundry",
       "company": "LSCC",
       "form": "10-K",
       "item": "1"
@@ -69,15 +84,9 @@
      }
     },
     {
-     "tool": "read",
-     "args": {
-      "passage_id": "a618173300dbc122"
-     }
-    },
-    {
      "tool": "search",
      "args": {
-      "query": "assembly and test",
+      "query": "contract manufacturers",
       "company": "AMD",
       "form": "10-K",
       "item": "1"
@@ -86,30 +95,21 @@
     {
      "tool": "search",
      "args": {
-      "query": "assembly and test",
-      "company": "AMD",
-      "form": "10-K",
-      "item": "1A"
-     }
-    },
-    {
-     "tool": "read",
-     "args": {
-      "passage_id": "0189b25e86fb0a32"
-     }
-    },
-    {
-     "tool": "search",
-     "args": {
-      "query": "joint venture",
-      "company": "AMD",
+      "query": "contract manufacturers",
+      "company": "LSCC",
       "form": "10-K",
       "item": "1"
      }
     }
    ],
-   "latency_s": 55.3,
-   "trailing_text": true,
+   "latency_s": 28.9,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 11,
+   "items_kept": 11,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -117,25 +117,25 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 5714,
-   "output_tokens": 360,
-   "calls": 3,
+   "input_tokens": 3899,
+   "output_tokens": 265,
+   "calls": 2,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT id FROM claims WHERE (object = 'AMD' OR object = 'LSCC') AND relation = 'supplier_of'"
-     }
-    },
-    {
-     "tool": "sql",
-     "args": {
-      "query": "WITH amd_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'AMD' AND relation = 'supplier_of'\n), lscc_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'LSCC' AND relation = 'supplier_of'\n), shared_suppliers AS (\n  SELECT company FROM amd_suppliers\n  INTERSECT\n  SELECT company FROM lscc_suppliers\n  WHERE company NOT IN ('AMD', 'LSCC')\n)\nSELECT company FROM shared_suppliers ORDER BY company"
+      "query": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of'\n  AND object = 'AMD'\n  AND subject NOT IN ('AMD', 'LSCC')\nINTERSECT\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of'\n  AND object = 'LSCC'\n  AND subject NOT IN ('AMD', 'LSCC')"
      }
     }
    ],
-   "latency_s": 6.5,
+   "latency_s": 5.6,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -143,38 +143,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 2917,
-   "output_tokens": 76,
+   "input_tokens": 3004,
+   "output_tokens": 85,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 2.1,
+   "latency_s": 1.7,
    "trailing_text": false,
-   "issues": [
-    {
-     "check": "unsupported_finding",
-     "target": "finding shared_suppliers",
-     "agent": "reviewer",
-     "message": "finding shared_suppliers names ['AMD', 'LSCC'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
-    },
-    {
-     "check": "unsupported_finding",
-     "target": "finding shared_suppliers",
-     "agent": "reviewer",
-     "message": "finding shared_suppliers gives the count 3, which none of its sources shows."
-    }
-   ]
-  },
-  {
-   "role": "reviewer",
-   "round": 1,
-   "attempt": 1,
-   "rejected": false,
-   "input_tokens": 3060,
-   "output_tokens": 84,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 1.8,
-   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -218,8 +198,8 @@
       "object": "AMD",
       "kind": "foundry",
       "subsidiary": null,
-      "passage_id": "0189b25e86fb0a32",
-      "quote": "We rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm.",
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products and GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes.",
       "supersedes": null
      },
      {
@@ -280,9 +260,7 @@
      {
       "id": "c8",
       "relation": "supplier_of",
-      "subject": {
-       "not_found": "United Semiconductor Japan Corporation"
-      },
+      "subject": "USJC",
       "object": "LSCC",
       "kind": "foundry",
       "subsidiary": null,
@@ -311,6 +289,17 @@
       "passage_id": "dbc57238c938fe0e",
       "quote": "We partner with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology, which is used in our Avant and Nexus 2 platforms of FPGA products, and to manufacture our 350nm, 130nm, 55nm and 40nm products.",
       "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "supplier_of",
+      "subject": "Seiko Epson",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products.",
+      "supersedes": null
      }
     ],
     "computations": [],
@@ -324,8 +313,8 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Find the suppliers that both AMD and Lattice (LSCC) buy from, excluding AMD and LSCC themselves, based on the supplier_of claims.",
-      "sql": "WITH amd_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'AMD' AND relation = 'supplier_of'\n), lscc_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'LSCC' AND relation = 'supplier_of'\n), shared_suppliers AS (\n  SELECT company FROM amd_suppliers\n  INTERSECT\n  SELECT company FROM lscc_suppliers\n  WHERE company NOT IN ('AMD', 'LSCC')\n)\nSELECT company FROM shared_suppliers ORDER BY company",
+      "purpose": "Find suppliers that both AMD and Lattice (LSCC) buy from, excluding AMD and LSCC themselves, to identify shared suppliers according to the filings.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of'\n  AND object = 'AMD'\n  AND subject NOT IN ('AMD', 'LSCC')\nINTERSECT\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of'\n  AND object = 'LSCC'\n  AND subject NOT IN ('AMD', 'LSCC')",
       "uses_claims": [
        "c1",
        "c2",
@@ -336,7 +325,8 @@
        "c7",
        "c8",
        "c9",
-       "c10"
+       "c10",
+       "c11"
       ],
       "result": [
        {
@@ -366,7 +356,7 @@
       "measure": "shared_suppliers",
       "subject": null,
       "jurisdiction": null,
-      "statement": "The suppliers that both AMD and Lattice buy from, according to their filings, are Samsung Electronics, TSMC, and UMC.",
+      "statement": "According to the filings, AMD and Lattice (LSCC) both buy from Samsung Electronics, TSMC, and UMC as suppliers.",
       "companies": [
        "Samsung Electronics",
        "TSMC",

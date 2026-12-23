@@ -83,3 +83,10 @@ def test_first_json_recovers_a_complete_answer():
     assert first_json('{"claims": []}\n{"claims"') == ('{"claims": []}', True)
     assert first_json('{"a": 1}') == ('{"a": 1}', False)
     assert first_json('not json')[1] is False
+
+
+def test_salvage_items_from_a_cut_off_answer():
+    from swarm.llm import salvage_items
+    cut = '{"claims": [{"a": 1}, {"a": 2}, {"a": 1}, {"a": 3, "b": "unfinish'
+    assert salvage_items(cut, "claims") == [{"a": 1}, {"a": 2}, {"a": 1}]
+    assert salvage_items('{"other": []}', "claims") == []

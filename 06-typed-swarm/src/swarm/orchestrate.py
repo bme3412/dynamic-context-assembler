@@ -9,15 +9,25 @@ reviews again. Nothing is ever overwritten: every hop's delta stays in the case 
 
 from __future__ import annotations
 
+import json
 import time
 from pathlib import Path
 
-from pydantic import ValidationError
+from pydantic import TypeAdapter, ValidationError
 
 from . import db, sandbox
-from .agents import CoderOut, ResearcherOut, ReviewerOut, ask, search_tools, sql_tool
+from .agents import (
+    ClaimDraft,
+    CoderOut,
+    ComputationDraft,
+    ResearcherOut,
+    ReviewerOut,
+    ask,
+    search_tools,
+    sql_tool,
+)
 from .checks import Issue, check
-from .llm import first_json
+from .llm import first_json, salvage_items
 from .search import Search
 from .state import CaseFile, Claim, Computation, Delta, Task
 
@@ -82,9 +92,26 @@ class Run:
             issues: list[Issue] = []
             n_new = n_dropped = 0
             trailing = False
+            truncated = bool(turn.calls) and turn.calls[-1]["finish"] == "length"
+            salvaged = 0
             try:
                 body, trailing = first_json(turn.text)
-                out = output.model_validate_json(body)
+                if truncated and itemised:          # cut off at the limit: keep every complete, distinct item
+                    key, draft = ("claims", ClaimDraft) if role == "researcher" else ("computations", ComputationDraft)
+                    seen, items = set(), []
+                    for obj in salvage_items(turn.text, key):
+                        sig = json.dumps(obj, sort_keys=True)
+                        if sig in seen:
+                            continue
+                        seen.add(sig)
+                        try:
+                            items.append(TypeAdapter(draft).validate_python(obj))
+                        except ValidationError:
+                            continue
+                    salvaged = len(items)
+                    out = output.model_validate({key: [x.model_dump() for x in items]})
+                else:
+                    out = output.model_validate_json(body)
                 if role == "researcher":
                     delta = self._claims(out, rnd)
                 elif role == "coder":
@@ -112,7 +139,7 @@ class Run:
                              "input_tokens": turn.input_tokens, "output_tokens": turn.output_tokens,
                              "calls": len(turn.calls), "tool_calls": turn.tool_calls,
                              "latency_s": round(time.perf_counter() - t0, 1), "trailing_text": trailing,
-                             "items_returned": n_new, "items_kept": len(kept), "items_pending": len(pending),
+                             "truncated": truncated, "salvaged": salvaged, "items_returned": n_new, "items_kept": len(kept), "items_pending": len(pending),
                              "dropped_on_check": n_dropped, "issues": [i.__dict__ for i in issues]})
             if not issues or attempt == MAX_CHECK_RETRIES:
                 break

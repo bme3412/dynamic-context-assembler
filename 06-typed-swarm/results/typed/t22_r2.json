@@ -16,18 +16,18 @@
   }
  ],
  "error": null,
- "input_tokens": 45475,
- "output_tokens": 3468,
- "cost_usd": 0.0237,
+ "input_tokens": 74737,
+ "output_tokens": 2198,
+ "cost_usd": 0.0334,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 34559,
-   "output_tokens": 2745,
-   "calls": 7,
+   "input_tokens": 61261,
+   "output_tokens": 1541,
+   "calls": 10,
    "tool_calls": [
     {
      "tool": "search",
@@ -52,6 +52,24 @@
      "args": {
       "query": "foundry suppliers assembly test memory contract manufacturers",
       "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers",
+      "company": "NVDA",
       "form": "10-K",
       "item": "1"
      }
@@ -74,12 +92,24 @@
     {
      "tool": "read",
      "args": {
+      "passage_id": "92fb3ad510451dfd"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
       "passage_id": "8c169834e9b6f8d1"
      }
     }
    ],
-   "latency_s": 38.1,
-   "trailing_text": true,
+   "latency_s": 28.9,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 17,
+   "items_kept": 17,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -87,25 +117,37 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 7444,
-   "output_tokens": 640,
-   "calls": 3,
+   "input_tokens": 10106,
+   "output_tokens": 574,
+   "calls": 4,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find suppliers of NVDA\nWITH nvda_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'NVDA' AND relation = 'supplier_of'\n),\n-- Find suppliers of QCOM\nqcom_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n),\n-- Find joint ventures (exclude these)\njoint_ventures AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'joint_venture'\n)\n-- Find suppliers common to both NVDA and QCOM, excluding NVDA and QCOM themselves and joint ventures\nSELECT company\nFROM nvda_suppliers\nINTERSECT\nSELECT company\nFROM qcom_suppliers\nWHERE company NOT IN ('NVDA', 'QCOM')\nAND company NOT IN (SELECT company FROM joint_ventures)\nORDER BY company;"
+      "query": "-- Find suppliers of NVDA\nWITH nvda_suppliers AS (\n  SELECT subject AS company FROM claims\n  WHERE object = 'NVDA' AND relation = 'supplier_of'\n),\n-- Find suppliers of QCOM\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n),\n-- Find intersection of suppliers\nshared_suppliers AS (\n  SELECT company FROM nvda_suppliers\n  INTERSECT\n  SELECT company FROM qcom_suppliers\n),\n-- Exclude NVDA and QCOM themselves and joint ventures (assuming joint ventures are marked as subsidiaries)\nfiltered_shared_suppliers AS (\n  SELECT s.company FROM shared_suppliers s\n  LEFT JOIN claims c ON c.subject = s.company AND c.subsidiary IS NOT NULL\n  WHERE s.company NOT IN ('NVDA', 'QCOM') AND c.subsidiary IS NULL\n)\nSELECT company FROM filtered_shared_suppliers\nORDER BY company;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "WITH nvda_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'NVDA' AND relation = 'supplier_of'\n),\nqcom_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n),\njoint_ventures AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'joint_venture'\n)\nSELECT company\nFROM nvda_suppliers\nWHERE company IN (SELECT company FROM qcom_suppliers)\nAND company NOT IN ('NVDA', 'QCOM')\nAND company NOT IN (SELECT company FROM joint_ventures)\nORDER BY company;"
+      "query": "-- Find suppliers of NVDA\nSELECT subject AS company FROM claims\nWHERE object = 'NVDA' AND relation = 'supplier_of'\nINTERSECT\n-- Find suppliers of QCOM\nSELECT subject AS company FROM claims\nWHERE object = 'QCOM' AND relation = 'supplier_of'\nAND subject NOT IN ('NVDA', 'QCOM')\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT subject AS company FROM claims\nWHERE object = 'NVDA' AND relation = 'supplier_of'\nINTERSECT\nSELECT subject AS company FROM claims\nWHERE object = 'QCOM' AND relation = 'supplier_of'\nAND subject NOT IN ('NVDA', 'QCOM')\nORDER BY company;"
      }
     }
    ],
-   "latency_s": 9.7,
+   "latency_s": 14.1,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -113,12 +155,18 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 3472,
+   "input_tokens": 3370,
    "output_tokens": 83,
    "calls": 1,
    "tool_calls": [],
-   "latency_s": 2.6,
+   "latency_s": 2.0,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   }
  ],
@@ -204,7 +252,7 @@
       "relation": "supplier_of",
       "subject": "Hon Hai",
       "object": "NVDA",
-      "kind": "assembly_test",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
       "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
@@ -215,7 +263,7 @@
       "relation": "supplier_of",
       "subject": "Wistron",
       "object": "NVDA",
-      "kind": "assembly_test",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
       "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
@@ -226,7 +274,7 @@
       "relation": "supplier_of",
       "subject": "Fabrinet",
       "object": "NVDA",
-      "kind": "assembly_test",
+      "kind": "contract_manufacturer",
       "subsidiary": null,
       "passage_id": "e5b683400bed1b04",
       "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet to perform assembly, testing and packaging of our final products.",
@@ -301,9 +349,7 @@
      {
       "id": "c15",
       "relation": "supplier_of",
-      "subject": {
-       "not_found": "Advanced Semiconductor Engineering"
-      },
+      "subject": "ASE",
       "object": "QCOM",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -327,9 +373,7 @@
      {
       "id": "c17",
       "relation": "supplier_of",
-      "subject": {
-       "not_found": "STATS ChipPAC"
-      },
+      "subject": "STATS ChipPAC",
       "object": "QCOM",
       "kind": "assembly_test",
       "subsidiary": null,
@@ -350,7 +394,7 @@
      {
       "id": "q1",
       "purpose": "Find suppliers that both NVIDIA (NVDA) and Qualcomm (QCOM) buy from, excluding NVDA and QCOM themselves and excluding joint ventures.",
-      "sql": "WITH nvda_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'NVDA' AND relation = 'supplier_of'\n),\nqcom_suppliers AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE object = 'QCOM' AND relation = 'supplier_of'\n),\njoint_ventures AS (\n  SELECT subject AS company\n  FROM claims\n  WHERE relation = 'joint_venture'\n)\nSELECT company\nFROM nvda_suppliers\nWHERE company IN (SELECT company FROM qcom_suppliers)\nAND company NOT IN ('NVDA', 'QCOM')\nAND company NOT IN (SELECT company FROM joint_ventures)\nORDER BY company;",
+      "sql": "SELECT subject AS company FROM claims\nWHERE object = 'NVDA' AND relation = 'supplier_of'\nINTERSECT\nSELECT subject AS company FROM claims\nWHERE object = 'QCOM' AND relation = 'supplier_of'\nAND subject NOT IN ('NVDA', 'QCOM')\nORDER BY company;",
       "uses_claims": [
        "c1",
        "c2",
@@ -373,9 +417,6 @@
       "result": [
        {
         "company": "MU"
-       },
-       {
-        "company": "Samsung Electronics"
        },
        {
         "company": "Samsung Electronics"

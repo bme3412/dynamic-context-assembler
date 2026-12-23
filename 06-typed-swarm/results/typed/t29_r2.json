@@ -3,7 +3,7 @@
  "arm": "typed",
  "run": 2,
  "model": "gpt-4.1-mini",
- "score": 0.14583333333333334,
+ "score": 0.13888888888888887,
  "score_items": [
   {
    "key": [
@@ -11,7 +11,7 @@
     null,
     "China"
    ],
-   "score": 0.75,
+   "score": 0.3333333333333333,
    "found": true
   },
   {
@@ -39,7 +39,7 @@
     "China"
    ],
    "score": 0.0,
-   "found": true
+   "found": false
   },
   {
    "key": [
@@ -48,7 +48,7 @@
     "China"
    ],
    "score": 0.0,
-   "found": true
+   "found": false
   },
   {
    "key": [
@@ -56,7 +56,7 @@
     null,
     "Taiwan"
    ],
-   "score": 0.0,
+   "score": 0.3333333333333333,
    "found": true
   },
   {
@@ -66,7 +66,7 @@
     "Taiwan"
    ],
    "score": 0.0,
-   "found": false
+   "found": true
   },
   {
    "key": [
@@ -117,17 +117,17 @@
   }
  ],
  "error": null,
- "input_tokens": 130517,
- "output_tokens": 4953,
- "cost_usd": 0.0601,
+ "input_tokens": 218431,
+ "output_tokens": 3962,
+ "cost_usd": 0.0937,
  "log": [
   {
    "role": "researcher",
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 93560,
-   "output_tokens": 1989,
+   "input_tokens": 93629,
+   "output_tokens": 1071,
    "calls": 17,
    "tool_calls": [
     {
@@ -248,14 +248,20 @@
      "tool": "search",
      "args": {
       "query": "subsidiaries",
-      "company": "TI",
+      "company": "MACOM",
       "form": "EX-21",
       "item": null
      }
     }
    ],
-   "latency_s": 49.1,
+   "latency_s": 33.0,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 6,
+   "items_kept": 6,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -263,49 +269,88 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 22505,
-   "output_tokens": 1452,
+   "input_tokens": 12967,
+   "output_tokens": 848,
    "calls": 7,
    "tool_calls": [
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find the competitors SWKS names that have subsidiaries in China or Taiwan\nSELECT\n  c.object AS company,\n  cl.object AS jurisdiction,\n  COUNT(*) AS n\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object IN ('China', 'Taiwan')\n  AND companies.in_dataset = 1\nGROUP BY c.object, cl.object\nORDER BY cl.object, c.object\nLIMIT 50;"
+      "query": "-- Find the competitors SWKS names in its 10-K that are in the dataset\nSELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'SWKS' AND c.relation = 'competes_with' AND co.in_dataset = 1;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- Find the competitors SWKS names that have subsidiaries in China or Taiwan\nSELECT\n  c.object AS company,\n  cl.object AS jurisdiction,\n  COUNT(*) AS n\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object IN ('China', 'Taiwan')\n  AND companies.in_dataset = 1\nGROUP BY c.object, cl.object\nORDER BY cl.object, c.object;"
+      "query": "SELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'SWKS' AND c.relation = 'competes_with' AND co.in_dataset = 1;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT\n  c.object AS company,\n  cl.object AS jurisdiction,\n  COUNT(*) AS n\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object IN ('China', 'Taiwan')\n  AND companies.in_dataset = 1\nGROUP BY c.object, cl.object\nORDER BY cl.object, c.object\nLIMIT 50;"
+      "query": "-- For each competitor in the dataset, count subsidiaries in China or Taiwan from their Exhibit 21\nSELECT c.object AS company, cl.jurisdiction, COUNT(*) AS n\nFROM claims cl\nJOIN claims c ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'SWKS' AND c.relation = 'competes_with' AND co.in_dataset = 1\n  AND cl.relation = 'subsidiary_of' AND cl.kind = 'EX-21'\n  AND cl.jurisdiction IN ('China', 'Taiwan')\nGROUP BY c.object, cl.jurisdiction\nORDER BY c.object, cl.jurisdiction;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "-- Count how many competitors SWKS names have subsidiaries in China\nSELECT\n  NULL AS subject,\n  'China' AS jurisdiction,\n  NULL AS count,\n  'rivals_with_subsidiaries' AS measure,\n  COUNT(DISTINCT c.object) AS companies\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object = 'China'\n  AND companies.in_dataset = 1;"
+      "query": "SELECT c.object AS company, cl.jurisdiction, COUNT(*) AS n\nFROM claims cl\nJOIN claims c ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'SWKS' AND c.relation = 'competes_with' AND co.in_dataset = 1\n  AND cl.relation = 'subsidiary_of' AND cl.kind = 'EX-21'\n  AND cl.jurisdiction IN ('China', 'Taiwan')\nGROUP BY c.object, cl.jurisdiction\nORDER BY c.object, cl.jurisdiction;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT\n  NULL AS subject,\n  'China' AS jurisdiction,\n  NULL AS count,\n  'rivals_with_subsidiaries' AS measure,\n  COUNT(DISTINCT c.object) AS companies\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object = 'China'\n  AND companies.in_dataset = 1;"
+      "query": "SELECT c.object AS company, cl.object AS subsidiary, cl.passage_id\nFROM claims cl\nJOIN claims c ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'SWKS' AND c.relation = 'competes_with' AND co.in_dataset = 1\n  AND cl.relation = 'subsidiary_of' AND cl.kind = 'EX-21'\nLIMIT 10;"
      }
     },
     {
      "tool": "sql",
      "args": {
-      "query": "SELECT\n  NULL AS subject,\n  'Taiwan' AS jurisdiction,\n  NULL AS count,\n  'rivals_with_subsidiaries' AS measure,\n  COUNT(DISTINCT c.object) AS companies\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object = 'Taiwan'\n  AND companies.in_dataset = 1;"
+      "query": "-- Check if jurisdiction is stored in the claims table for subsidiaries\nSELECT DISTINCT jurisdiction FROM claims WHERE jurisdiction IS NOT NULL;"
      }
     }
    ],
-   "latency_s": 27.0,
+   "latency_s": 17.6,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 2,
+   "items_kept": 1,
+   "items_pending": 1,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "stale_result",
+     "target": "q2",
+     "agent": "coder",
+     "message": "q2's query fails: no such column: cl.jurisdiction. Fix the SQL."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 3570,
+   "output_tokens": 315,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT c.object AS company, cl.object AS jurisdiction, COUNT(*) AS n\nFROM claims cl\nJOIN claims c ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'SWKS' AND c.relation = 'competes_with' AND co.in_dataset = 1\n  AND cl.relation = 'subsidiary_of' AND cl.kind = 'EX-21'\n  AND cl.object IN ('China', 'Taiwan')\nGROUP BY c.object, cl.object\nORDER BY c.object, cl.object;"
+     }
+    }
+   ],
+   "latency_s": 7.3,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 2,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": []
   },
   {
@@ -313,24 +358,100 @@
    "round": 1,
    "attempt": 0,
    "rejected": false,
-   "input_tokens": 4416,
-   "output_tokens": 392,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 6.9,
+   "input_tokens": 35559,
+   "output_tokens": 424,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ac1e4d208cc9b2c1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c86fd042b31737b8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "MPWR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "NXPI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "QCOM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "88e2b84101a368ae"
+     }
+    }
+   ],
+   "latency_s": 13.7,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": [
     {
-     "check": "unsupported_finding",
+     "check": "unknown_id",
      "target": "finding rivals_with_subsidiaries China",
      "agent": "reviewer",
-     "message": "finding rivals_with_subsidiaries China names ['ADI', 'MPWR', 'NXPI', 'TXN'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+     "message": "finding rivals_with_subsidiaries China cites ['ac1e4d208cc9b2c1'], which aren't in the case file."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ADI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI China cites ['ac1e4d208cc9b2c1'], which aren't in the case file."
     },
     {
      "check": "unsupported_finding",
-     "target": "finding rivals_with_subsidiaries Taiwan",
+     "target": "finding subsidiary_count ADI China",
      "agent": "reviewer",
-     "message": "finding rivals_with_subsidiaries Taiwan names ['MPWR'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+     "message": "finding subsidiary_count ADI China gives the count 2, which none of its sources shows."
     }
    ]
   },
@@ -339,24 +460,142 @@
    "round": 1,
    "attempt": 1,
    "rejected": false,
-   "input_tokens": 4903,
-   "output_tokens": 663,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 12.2,
+   "input_tokens": 40098,
+   "output_tokens": 685,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of EX-21 China",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ac1e4d208cc9b2c1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of EX-21 Taiwan",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8916ea99796e5777"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of EX-21 China",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of EX-21 Taiwan",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of EX-21 China",
+      "company": "MPWR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7e46125b8ec79937"
+     }
+    }
+   ],
+   "latency_s": 15.7,
    "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
    "issues": [
     {
      "check": "unknown_id",
-     "target": "rivals_with_subsidiaries China finding companies list",
+     "target": "finding rivals_with_subsidiaries China",
      "agent": "reviewer",
-     "message": "A verdict targets rivals_with_subsidiaries China finding companies list, which doesn't exist."
+     "message": "finding rivals_with_subsidiaries China cites ['ac1e4d208cc9b2c1', '7e46125b8ec79937'], which aren't in the case file."
     },
     {
      "check": "unknown_id",
-     "target": "rivals_with_subsidiaries Taiwan finding companies list",
+     "target": "finding subsidiary_count ADI China",
      "agent": "reviewer",
-     "message": "A verdict targets rivals_with_subsidiaries Taiwan finding companies list, which doesn't exist."
+     "message": "finding subsidiary_count ADI China cites ['ac1e4d208cc9b2c1'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ADI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI China gives the count 2, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MPWR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MPWR China cites ['7e46125b8ec79937'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MPWR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MPWR China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries Taiwan cites ['ac1e4d208cc9b2c1', '7e46125b8ec79937'], which aren't in the case file."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ADI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI Taiwan cites ['8916ea99796e5777'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ADI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MPWR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MPWR Taiwan cites ['7e46125b8ec79937'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MPWR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MPWR Taiwan gives the count 1, which none of its sources shows."
     }
    ]
   },
@@ -365,13 +604,126 @@
    "round": 1,
    "attempt": 2,
    "rejected": false,
-   "input_tokens": 5133,
-   "output_tokens": 457,
-   "calls": 1,
-   "tool_calls": [],
-   "latency_s": 8.1,
+   "input_tokens": 32608,
+   "output_tokens": 619,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of EX-21 China",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ac1e4d208cc9b2c1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of EX-21 Taiwan",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8916ea99796e5777"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary_of EX-21 China",
+      "company": "MPWR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7e46125b8ec79937"
+     }
+    }
+   ],
+   "latency_s": 16.8,
    "trailing_text": false,
-   "issues": []
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China cites ['ac1e4d208cc9b2c1', '7e46125b8ec79937'], which aren't in the case file."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ADI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI China cites ['ac1e4d208cc9b2c1'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ADI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI China gives the count 2, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MPWR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MPWR China cites ['7e46125b8ec79937'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MPWR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MPWR China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries Taiwan cites ['ac1e4d208cc9b2c1', '7e46125b8ec79937'], which aren't in the case file."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ADI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI Taiwan cites ['8916ea99796e5777'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ADI Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI Taiwan gives the count 2, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MPWR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MPWR Taiwan cites ['7e46125b8ec79937'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MPWR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MPWR Taiwan gives the count 1, which none of its sources shows."
+    }
+   ]
   }
  ],
  "case": {
@@ -463,160 +815,6 @@
       "passage_id": "e6509126ab04c2f7",
       "quote": "Our competitors vary by product line and end market and include Analog Devices, Broadcom, Cirrus Logic, Infineon Technologies, MACOM Technology Solutions, Monolithic Power Systems, Murata Manufacturing, NXP Semiconductors, Qualcomm, Renesas Electronics, SiTime, Texas Instruments, and other diversified and specialized semiconductor suppliers.",
       "supersedes": null
-     },
-     {
-      "id": "c7",
-      "relation": "subsidiary_in",
-      "subject": "ADI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Analog Devices (China) Co. Ltd.",
-      "passage_id": "ac1e4d208cc9b2c1",
-      "quote": "Analog Devices (China) Co. Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c8",
-      "relation": "subsidiary_in",
-      "subject": "ADI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Analog Devices (China) Holdings Co., Ltd. China",
-      "passage_id": "ac1e4d208cc9b2c1",
-      "quote": "Analog Devices (China) Holdings Co., Ltd. China",
-      "supersedes": null
-     },
-     {
-      "id": "c9",
-      "relation": "subsidiary_in",
-      "subject": "MPWR",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "China MPS International (Shanghai) Ltd.",
-      "passage_id": "7e46125b8ec79937",
-      "quote": "China MPS International (Shanghai) Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c10",
-      "relation": "subsidiary_in",
-      "subject": "MPWR",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Chengdu Monolithic Power Systems Co., Ltd.",
-      "passage_id": "7e46125b8ec79937",
-      "quote": "Chengdu Monolithic Power Systems Co., Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c11",
-      "relation": "subsidiary_in",
-      "subject": "MPWR",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Hangzhou MPS Semiconductor Technology Ltd.",
-      "passage_id": "7e46125b8ec79937",
-      "quote": "Hangzhou MPS Semiconductor Technology Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c12",
-      "relation": "subsidiary_in",
-      "subject": "MPWR",
-      "object": "Taiwan",
-      "kind": null,
-      "subsidiary": "MPS International (Taiwan) Ltd.",
-      "passage_id": "7e46125b8ec79937",
-      "quote": "MPS International (Taiwan) Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c13",
-      "relation": "subsidiary_in",
-      "subject": "NXPI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "NXP (China) Management Ltd.",
-      "passage_id": "54643439a0beabb3",
-      "quote": "China NXP (China) Management Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c14",
-      "relation": "subsidiary_in",
-      "subject": "NXPI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "NXP (Chongqing) Semiconductors Co. Ltd.",
-      "passage_id": "54643439a0beabb3",
-      "quote": "China NXP (Chongqing) Semiconductors Co. Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c15",
-      "relation": "subsidiary_in",
-      "subject": "NXPI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "NXP Semiconductors (Shanghai) Co., Ltd.",
-      "passage_id": "54643439a0beabb3",
-      "quote": "China NXP Semiconductors (Shanghai) Co., Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c16",
-      "relation": "subsidiary_in",
-      "subject": "NXPI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Datang NXP Semiconductors Co., Ltd (45.41%)*",
-      "passage_id": "54643439a0beabb3",
-      "quote": "China Datang NXP Semiconductors Co., Ltd (45.41%)*",
-      "supersedes": null
-     },
-     {
-      "id": "c17",
-      "relation": "subsidiary_in",
-      "subject": "NXPI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)*",
-      "passage_id": "54643439a0beabb3",
-      "quote": "China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)*",
-      "supersedes": null
-     },
-     {
-      "id": "c18",
-      "relation": "subsidiary_in",
-      "subject": "NXPI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "NXP Semiconductors (Tianjin) Ltd.",
-      "passage_id": "54643439a0beabb3",
-      "quote": "China NXP Semiconductors (Tianjin) Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c19",
-      "relation": "subsidiary_in",
-      "subject": "NXPI",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "TTTech Auto China Co. Ltd.",
-      "passage_id": "54643439a0beabb3",
-      "quote": "China TTTech Auto China Co. Ltd.",
-      "supersedes": null
-     },
-     {
-      "id": "c20",
-      "relation": "subsidiary_in",
-      "subject": "TXN",
-      "object": "China",
-      "kind": null,
-      "subsidiary": "Texas Instruments (Shanghai) Co., Ltd. PRC",
-      "passage_id": "ab4ae54d826830a1",
-      "quote": "Texas Instruments (Shanghai) Co., Ltd. PRC",
-      "supersedes": null
      }
     ],
     "computations": [],
@@ -630,120 +828,51 @@
     "computations": [
      {
       "id": "q1",
-      "purpose": "Count how many competitors Skyworks names have subsidiaries in China.",
-      "sql": "SELECT\n  NULL AS subject,\n  'China' AS jurisdiction,\n  NULL AS count,\n  'rivals_with_subsidiaries' AS measure,\n  COUNT(DISTINCT c.object) AS companies\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object = 'China'\n  AND companies.in_dataset = 1;",
+      "purpose": "Find the dataset competitors that Skyworks names in its 10-K.",
+      "sql": "SELECT DISTINCT c.object AS company\nFROM claims c\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'SWKS' AND c.relation = 'competes_with' AND co.in_dataset = 1;",
       "uses_claims": [
        "c1",
        "c2",
        "c3",
        "c4",
        "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c13",
-       "c14",
-       "c15",
-       "c16",
-       "c17",
-       "c18",
-       "c19",
-       "c20"
+       "c6"
       ],
       "result": [
        {
-        "subject": null,
-        "jurisdiction": "China",
-        "count": null,
-        "measure": "rivals_with_subsidiaries",
-        "companies": 4
-       }
-      ],
-      "supersedes": null
-     },
-     {
-      "id": "q2",
-      "purpose": "Count how many competitors Skyworks names have subsidiaries in Taiwan.",
-      "sql": "SELECT\n  NULL AS subject,\n  'Taiwan' AS jurisdiction,\n  NULL AS count,\n  'rivals_with_subsidiaries' AS measure,\n  COUNT(DISTINCT c.object) AS companies\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object = 'Taiwan'\n  AND companies.in_dataset = 1;",
-      "uses_claims": [
-       "c1",
-       "c2",
-       "c3",
-       "c4",
-       "c5",
-       "c6",
-       "c9",
-       "c10",
-       "c11",
-       "c12"
-      ],
-      "result": [
+        "company": "ADI"
+       },
        {
-        "subject": null,
-        "jurisdiction": "Taiwan",
-        "count": null,
-        "measure": "rivals_with_subsidiaries",
-        "companies": 1
+        "company": "AVGO"
+       },
+       {
+        "company": "MPWR"
+       },
+       {
+        "company": "NXPI"
+       },
+       {
+        "company": "QCOM"
+       },
+       {
+        "company": "TXN"
        }
       ],
       "supersedes": null
      },
      {
       "id": "q3",
-      "purpose": "For each competitor Skyworks names, count how many subsidiaries it has in China or Taiwan.",
-      "sql": "SELECT\n  c.object AS company,\n  cl.object AS jurisdiction,\n  COUNT(*) AS n\nFROM claims c\nJOIN claims cl ON c.object = cl.subject\nJOIN companies ON companies.id = c.object\nWHERE c.subject = 'SWKS'\n  AND c.relation = 'competes_with'\n  AND cl.relation = 'subsidiary_in'\n  AND cl.object IN ('China', 'Taiwan')\n  AND companies.in_dataset = 1\nGROUP BY c.object, cl.object\nORDER BY cl.object, c.object;",
+      "purpose": "Count subsidiaries in China or Taiwan for each dataset competitor Skyworks names, from their Exhibit 21 claims.",
+      "sql": "SELECT c.object AS company, cl.object AS jurisdiction, COUNT(*) AS n\nFROM claims cl\nJOIN claims c ON cl.subject = c.object\nJOIN companies co ON c.object = co.id\nWHERE c.subject = 'SWKS' AND c.relation = 'competes_with' AND co.in_dataset = 1\n  AND cl.relation = 'subsidiary_of' AND cl.kind = 'EX-21'\n  AND cl.object IN ('China', 'Taiwan')\nGROUP BY c.object, cl.object\nORDER BY c.object, cl.object;",
       "uses_claims": [
        "c1",
        "c2",
        "c3",
        "c4",
        "c5",
-       "c6",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c12",
-       "c13",
-       "c14",
-       "c15",
-       "c16",
-       "c17",
-       "c18",
-       "c19",
-       "c20"
+       "c6"
       ],
-      "result": [
-       {
-        "company": "ADI",
-        "jurisdiction": "China",
-        "n": 2
-       },
-       {
-        "company": "MPWR",
-        "jurisdiction": "China",
-        "n": 3
-       },
-       {
-        "company": "NXPI",
-        "jurisdiction": "China",
-        "n": 7
-       },
-       {
-        "company": "TXN",
-        "jurisdiction": "China",
-        "n": 1
-       },
-       {
-        "company": "MPWR",
-        "jurisdiction": "Taiwan",
-        "n": 1
-       }
-      ],
+      "result": [],
       "supersedes": null
      }
     ],
@@ -761,112 +890,76 @@
       "measure": "rivals_with_subsidiaries",
       "subject": null,
       "jurisdiction": "China",
-      "statement": "Four competitors that Skyworks names in its 10-K have subsidiaries in China: Analog Devices, Monolithic Power Systems, NXP Semiconductors, and Texas Instruments.",
+      "statement": "Among Skyworks' named competitors, Analog Devices (ADI) and Monolithic Power (MPWR) have subsidiaries in China according to their Exhibit 21 filings.",
       "companies": [
        "ADI",
-       "MPWR",
-       "NXPI",
-       "TXN"
-      ],
-      "count": null,
-      "supported_by": [
-       "q1",
-       "c7",
-       "c8",
-       "c9",
-       "c10",
-       "c11",
-       "c13",
-       "c14",
-       "c15",
-       "c16",
-       "c17",
-       "c18",
-       "c19",
-       "c20"
-      ]
-     },
-     {
-      "measure": "rivals_with_subsidiaries",
-      "subject": null,
-      "jurisdiction": "Taiwan",
-      "statement": "One competitor that Skyworks names in its 10-K has subsidiaries in Taiwan: Monolithic Power Systems.",
-      "companies": [
        "MPWR"
       ],
       "count": null,
       "supported_by": [
-       "q2",
-       "c12"
+       "q1",
+       "ac1e4d208cc9b2c1",
+       "7e46125b8ec79937"
       ]
      },
      {
       "measure": "subsidiary_count",
       "subject": "ADI",
       "jurisdiction": "China",
-      "statement": "Analog Devices has 2 subsidiaries in China.",
+      "statement": "Analog Devices (ADI) has 2 subsidiaries in China according to its Exhibit 21.",
       "companies": [],
       "count": 2,
       "supported_by": [
-       "c7",
-       "c8",
-       "q3"
+       "ac1e4d208cc9b2c1"
       ]
      },
      {
       "measure": "subsidiary_count",
       "subject": "MPWR",
       "jurisdiction": "China",
-      "statement": "Monolithic Power Systems has 3 subsidiaries in China.",
+      "statement": "Monolithic Power (MPWR) has 3 subsidiaries in China according to its Exhibit 21.",
       "companies": [],
       "count": 3,
       "supported_by": [
-       "c9",
-       "c10",
-       "c11",
-       "q3"
+       "7e46125b8ec79937"
+      ]
+     },
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "Taiwan",
+      "statement": "Among Skyworks' named competitors, Analog Devices (ADI) and Monolithic Power (MPWR) have subsidiaries in Taiwan according to their Exhibit 21 filings.",
+      "companies": [
+       "ADI",
+       "MPWR"
+      ],
+      "count": null,
+      "supported_by": [
+       "q1",
+       "ac1e4d208cc9b2c1",
+       "7e46125b8ec79937"
       ]
      },
      {
       "measure": "subsidiary_count",
-      "subject": "NXPI",
-      "jurisdiction": "China",
-      "statement": "NXP Semiconductors has 7 subsidiaries in China.",
+      "subject": "ADI",
+      "jurisdiction": "Taiwan",
+      "statement": "Analog Devices (ADI) has 2 subsidiaries in Taiwan according to its Exhibit 21.",
       "companies": [],
-      "count": 7,
+      "count": 2,
       "supported_by": [
-       "c13",
-       "c14",
-       "c15",
-       "c16",
-       "c17",
-       "c18",
-       "c19",
-       "q3"
-      ]
-     },
-     {
-      "measure": "subsidiary_count",
-      "subject": "TXN",
-      "jurisdiction": "China",
-      "statement": "Texas Instruments has 1 subsidiary in China.",
-      "companies": [],
-      "count": 1,
-      "supported_by": [
-       "c20",
-       "q3"
+       "8916ea99796e5777"
       ]
      },
      {
       "measure": "subsidiary_count",
       "subject": "MPWR",
       "jurisdiction": "Taiwan",
-      "statement": "Monolithic Power Systems has 1 subsidiary in Taiwan.",
+      "statement": "Monolithic Power (MPWR) has 1 subsidiary in Taiwan according to its Exhibit 21.",
       "companies": [],
       "count": 1,
       "supported_by": [
-       "c12",
-       "q3"
+       "7e46125b8ec79937"
       ]
      }
     ]
