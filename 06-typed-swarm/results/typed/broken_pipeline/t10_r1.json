@@ -1,0 +1,1550 @@
+{
+ "task": "t10",
+ "arm": "typed",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.5,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 0.5,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 718134,
+ "output_tokens": 15019,
+ "cost_usd": 0.3113,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 107051,
+   "output_tokens": 1180,
+   "calls": 11,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    }
+   ],
+   "latency_s": 24.8,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: 1 validation error for ResearcherOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"claims\":[{\"relation\":\"....\",\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 44202,
+   "output_tokens": 948,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 22.2,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: 1 validation error for ResearcherOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"claims\":[{\"relation\":\"....\",\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 100682,
+   "output_tokens": 1103,
+   "calls": 12,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    }
+   ],
+   "latency_s": 26.2,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: 1 validation error for ResearcherOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"claims\":[{\"relation\":\"....\",\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 10204,
+   "output_tokens": 1969,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find suppliers of Analog Devices (ADI) and AMD from claims\n-- Exclude joint ventures\n-- Relation indicating supply: 'supplies', 'supplier_of', or similar (need to check claims)\n-- We assume relation 'supplies' means subject supplies object\n-- So suppliers are subjects supplying the company object\n\nWITH adi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'Analog Devices'\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'AMD'\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n),\nshared_suppliers AS (\n  SELECT supplier\n  FROM adi_suppliers\n  INTERSECT\n  SELECT supplier\n  FROM amd_suppliers\n)\nSELECT supplier AS company\nFROM shared_suppliers\nORDER BY company\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH adi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'Analog Devices'\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'AMD'\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Try to find suppliers by checking relation 'supplier_of' where subject is supplier and object is company\n-- Also check relation 'supplies' where subject is supplier and object is company\n-- Check claims for Analog Devices and AMD\n-- Also check for subsidiaries of ADI and AMD to include their suppliers\n\nWITH adi_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'Analog Devices'\n    AND relation = 'subsidiary'\n),\namd_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'AMD'\n    AND relation = 'subsidiary'\n),\nadi_entities AS (\n  SELECT 'Analog Devices' AS company\n  UNION\n  SELECT subsidiary FROM adi_subsidiaries\n),\namd_entities AS (\n  SELECT 'AMD' AS company\n  UNION\n  SELECT subsidiary FROM amd_subsidiaries\n),\nadi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM adi_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM amd_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH adi_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'Analog Devices'\n    AND relation = 'subsidiary'\n),\namd_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'AMD'\n    AND relation = 'subsidiary'\n),\nadi_entities AS (\n  SELECT 'Analog Devices' AS company\n  UNION\n  SELECT subsidiary FROM adi_subsidiaries\n),\namd_entities AS (\n  SELECT 'AMD' AS company\n  UNION\n  SELECT subsidiary FROM amd_subsidiaries\n),\nadi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM adi_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM amd_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Check if relation 'supplier' is used instead of 'supplies' or 'supplier_of'\n-- Also check if subject is company and object is supplier (reverse direction)\n-- Find suppliers of ADI and AMD\nWITH adi_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'Analog Devices'\n    AND relation = 'subsidiary'\n),\namd_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'AMD'\n    AND relation = 'subsidiary'\n),\nadi_entities AS (\n  SELECT 'Analog Devices' AS company\n  UNION\n  SELECT subsidiary FROM adi_subsidiaries\n),\namd_entities AS (\n  SELECT 'AMD' AS company\n  UNION\n  SELECT subsidiary FROM amd_subsidiaries\n),\nadi_suppliers AS (\n  SELECT DISTINCT object AS supplier\n  FROM claims\n  WHERE subject IN (SELECT company FROM adi_entities)\n    AND relation = 'supplier'\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT object AS supplier\n  FROM claims\n  WHERE subject IN (SELECT company FROM amd_entities)\n    AND relation = 'supplier'\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH adi_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'Analog Devices'\n    AND relation = 'subsidiary'\n),\namd_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'AMD'\n    AND relation = 'subsidiary'\n),\nadi_entities AS (\n  SELECT 'Analog Devices' AS company\n  UNION\n  SELECT subsidiary FROM adi_subsidiaries\n),\namd_entities AS (\n  SELECT 'AMD' AS company\n  UNION\n  SELECT subsidiary FROM amd_subsidiaries\n),\nadi_suppliers AS (\n  SELECT DISTINCT object AS supplier\n  FROM claims\n  WHERE subject IN (SELECT company FROM adi_entities)\n    AND relation = 'supplier'\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT object AS supplier\n  FROM claims\n  WHERE subject IN (SELECT company FROM amd_entities)\n    AND relation = 'supplier'\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company\nLIMIT 50;"
+     }
+    }
+   ],
+   "latency_s": 30.3,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 39970,
+   "output_tokens": 351,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "AMD",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    }
+   ],
+   "latency_s": 14.2,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers cites ['52cbe9f5887d63d9', 'ddcbad8453b18959', 'c0a84255ddf60b5c', '7320c1152efdf6f5', 'd41ced4edefe84b6'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['ADI', 'AMD'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 2122,
+   "output_tokens": 223,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 4.3,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['ADI', 'AMD'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers gives the count 0, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "A verdict targets finding shared_suppliers, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 2162,
+   "output_tokens": 80,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.0,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "computation q1",
+     "agent": "reviewer",
+     "message": "A verdict targets computation q1, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 63078,
+   "output_tokens": 948,
+   "calls": 10,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier foundry assembly test contract manufacturer memory",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7320c1152efdf6f5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test contract manufacturers memory",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "0189b25e86fb0a32"
+     }
+    }
+   ],
+   "latency_s": 24.3,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c2",
+     "agent": "researcher",
+     "message": "c2's quote is not in passage 0189b25e86fb0a32. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 2,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 20464,
+   "output_tokens": 2810,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "0189b25e86fb0a32"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 41.4,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: 1 validation error for ResearcherOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"claims\":[{\"relation\":\"....\",\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 2,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 47983,
+   "output_tokens": 1704,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 31.2,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: 1 validation error for ResearcherOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"claims\":[{\"relation\":\"....\",\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2376,
+   "output_tokens": 619,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH adi_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'Analog Devices'\n    AND relation = 'subsidiary'\n),\namd_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'AMD'\n    AND relation = 'subsidiary'\n),\nadi_entities AS (\n  SELECT 'Analog Devices' AS company\n  UNION\n  SELECT subsidiary FROM adi_subsidiaries\n),\namd_entities AS (\n  SELECT 'AMD' AS company\n  UNION\n  SELECT subsidiary FROM amd_subsidiaries\n),\nadi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM adi_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM amd_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company;"
+     }
+    }
+   ],
+   "latency_s": 12.5,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 43090,
+   "output_tokens": 376,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 13.4,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers cites ['52cbe9f5887d63d9', '7320c1152efdf6f5'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['ADI', 'AMD'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unknown_id",
+     "target": "computation q1",
+     "agent": "reviewer",
+     "message": "A verdict targets computation q1, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 2530,
+   "output_tokens": 80,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 1.6,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "computation q1",
+     "agent": "reviewer",
+     "message": "A verdict targets computation q1, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 2373,
+   "output_tokens": 80,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 1.6,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "computation q2",
+     "agent": "reviewer",
+     "message": "A verdict targets computation q2, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 108812,
+   "output_tokens": 905,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers TSMC Samsung UMC GlobalFoundries",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 37.7,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c2",
+     "agent": "researcher",
+     "message": "c2's quote is not in passage 7320c1152efdf6f5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c3",
+     "agent": "researcher",
+     "message": "c3's quote is not in passage 7320c1152efdf6f5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c4",
+     "agent": "researcher",
+     "message": "c4's quote is not in passage 7320c1152efdf6f5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c5",
+     "agent": "researcher",
+     "message": "c5's quote is not in passage 7320c1152efdf6f5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 3,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 23598,
+   "output_tokens": 476,
+   "calls": 5,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "d41ced4edefe84b6"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    }
+   ],
+   "latency_s": 10.3,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 3804,
+   "output_tokens": 317,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH adi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'ADI'\n    AND relation = 'supplier_of'\n    AND kind != 'joint_venture'\n), amd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'AMD'\n    AND relation = 'supplier_of'\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company;"
+     }
+    }
+   ],
+   "latency_s": 5.6,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 42031,
+   "output_tokens": 446,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c0a84255ddf60b5c"
+     }
+    }
+   ],
+   "latency_s": 14.6,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers cites ['c0a84255ddf60b5c', 'd41ced4edefe84b6'], which aren't in the case file."
+    },
+    {
+     "check": "unknown_id",
+     "target": "computation q1",
+     "agent": "reviewer",
+     "message": "A verdict targets computation q1, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "computation q2",
+     "agent": "reviewer",
+     "message": "A verdict targets computation q2, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 48416,
+   "output_tokens": 310,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "Analog Devices",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "AMD",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 13.5,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers cites ['c0a84255ddf60b5c', 'd41ced4edefe84b6'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['TSMC', 'ADI', 'AMD'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 3186,
+   "output_tokens": 94,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.1,
+   "issues": []
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t10",
+   "split": "dev",
+   "brief": "shared_suppliers",
+   "companies": [
+    "ADI",
+    "AMD"
+   ],
+   "question": "Which suppliers do Analog Devices and AMD both buy from, according to the filings?",
+   "constraints": [
+    {
+     "kind": "exclude_joint_ventures",
+     "values": []
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find suppliers of Analog Devices and AMD excluding joint ventures, including their subsidiaries, and find the intersection (shared suppliers).",
+      "sql": "WITH adi_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'Analog Devices'\n    AND relation = 'subsidiary'\n),\namd_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'AMD'\n    AND relation = 'subsidiary'\n),\nadi_entities AS (\n  SELECT 'Analog Devices' AS company\n  UNION\n  SELECT subsidiary FROM adi_subsidiaries\n),\namd_entities AS (\n  SELECT 'AMD' AS company\n  UNION\n  SELECT subsidiary FROM amd_subsidiaries\n),\nadi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM adi_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM amd_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "computation q1",
+      "status": "unsupported",
+      "reason": "The computation 'q1' references claims data that is not present in the case file, so its result cannot be verified or supported.",
+      "fix": "Provide the claims data or filings passages that list suppliers for Analog Devices and AMD, or remove the computation."
+     }
+    ],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 2,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q2",
+      "purpose": "Find suppliers of Analog Devices and AMD excluding joint ventures, including their subsidiaries, and find the intersection (shared suppliers).",
+      "sql": "WITH adi_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'Analog Devices'\n    AND relation = 'subsidiary'\n),\namd_subsidiaries AS (\n  SELECT object AS subsidiary\n  FROM claims\n  WHERE subject = 'AMD'\n    AND relation = 'subsidiary'\n),\nadi_entities AS (\n  SELECT 'Analog Devices' AS company\n  UNION\n  SELECT subsidiary FROM adi_subsidiaries\n),\namd_entities AS (\n  SELECT 'AMD' AS company\n  UNION\n  SELECT subsidiary FROM amd_subsidiaries\n),\nadi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM adi_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n),\namd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object IN (SELECT company FROM amd_entities)\n    AND relation IN ('supplies', 'supplier_of')\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 2,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "computation q2",
+      "status": "unsupported",
+      "reason": "The computation 'q2' references claims data that is not present in the case file, so its result cannot be verified or supported.",
+      "fix": "Provide the claims data or filings passages that list suppliers for Analog Devices and AMD, or remove the computation."
+     }
+    ],
+    "findings": []
+   },
+   {
+    "agent": "researcher",
+    "round": 3,
+    "claims": [
+     {
+      "id": "c1",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "ADI",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "c0a84255ddf60b5c",
+      "quote": "We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, such as Taiwan Semiconductor Manufacturing Company (TSMC) and others, and the remainder is sourced internally.",
+      "supersedes": null
+     },
+     {
+      "id": "c2",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "We utilize Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of wafers for our HPC, FPGA and adaptive SoC products",
+      "supersedes": null
+     },
+     {
+      "id": "c3",
+      "relation": "supplier_of",
+      "subject": "GlobalFoundries",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "GLOBALFOUNDRIES Inc. (GF), with respect to wafer purchases for our HPC products at the 12 nm and 14 nm technology nodes",
+      "supersedes": null
+     },
+     {
+      "id": "c4",
+      "relation": "supplier_of",
+      "subject": "UMC",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "Additionally, we utilize ... United Microelectronics Corporation (UMC) ... for the production of our ICs in the form of programmable logic devices",
+      "supersedes": null
+     },
+     {
+      "id": "c5",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "AMD",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "d41ced4edefe84b6",
+      "quote": "Additionally, we utilize ... Samsung Electronics Co., Ltd. for the production of our ICs in the form of programmable logic devices",
+      "supersedes": null
+     }
+    ],
+    "computations": [],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 3,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q3",
+      "purpose": "Find suppliers of Analog Devices (ADI) and AMD excluding joint ventures, and find the intersection (shared suppliers).",
+      "sql": "WITH adi_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'ADI'\n    AND relation = 'supplier_of'\n    AND kind != 'joint_venture'\n), amd_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'AMD'\n    AND relation = 'supplier_of'\n    AND kind != 'joint_venture'\n)\nSELECT supplier AS company\nFROM adi_suppliers\nINTERSECT\nSELECT supplier AS company\nFROM amd_suppliers\nORDER BY company;",
+      "uses_claims": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5"
+      ],
+      "result": [
+       {
+        "company": "TSMC"
+       }
+      ],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 3,
+    "claims": [],
+    "computations": [],
+    "verdicts": [],
+    "findings": [
+     {
+      "measure": "shared_suppliers",
+      "subject": null,
+      "jurisdiction": null,
+      "statement": "Analog Devices and AMD both buy from Taiwan Semiconductor Manufacturing Company (TSMC) as a foundry supplier, according to claims c1 and c2 from their latest 10-K filings.",
+      "companies": [
+       "TSMC",
+       "ADI",
+       "AMD"
+      ],
+      "count": null,
+      "supported_by": [
+       "c1",
+       "c2"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

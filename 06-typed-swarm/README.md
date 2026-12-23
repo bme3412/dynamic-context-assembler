@@ -4,7 +4,7 @@ Researcher, Coder and Reviewer agents write a short supply-chain brief on one ch
 twice: once handing on typed state, once handing on prose. Drift is counted at every handoff. The full plan is in
 [PLAN.md](PLAN.md).
 
-**Status:** phases 0–2 done (documents and labels; typed state, tasks and gold case files; handoff checks). No agent or model call yet.
+**Status:** phases 0–3 done: documents and labels; typed state, tasks and gold case files; handoff checks; the typed arm, run once on the 21 dev tasks. The text arm (phase 4) is next.
 
 Standalone: nothing from another project runs here. The answer key is project 03's hand-labelled facts about the
 same filings, copied as static data ([PROVENANCE.md](PROVENANCE.md)).
@@ -59,6 +59,31 @@ fix it:
 **None fires on any of the 30 gold case files, and each fires on a copy broken its way** (`tests/test_checks.py`,
 16 tests in all). The joint-venture case uses NXP's real 10-K sentence about its "internal and joint venture wafer
 manufacturing operations".
+
+## Phase 3: the typed arm
+
+Three `gpt-4.1-mini` agents (temperature 0, strict structured outputs) run by `src/swarm/orchestrate.py`:
+Researcher (tools `search`, `read`) → Coder (tool `sql`, run in a separate read-only process,
+`src/swarm/sandbox.py`) → Reviewer (`search`, `read`), with up to two fix rounds when the Reviewer sends work back.
+Every delta is checked before it merges; problems go back to its author at most twice, and the last answer that
+validated is merged with its remaining problems logged.
+
+**First dev run (21 tasks, one run): mean brief score 0.60, $1.81.** By template: shared suppliers 0.84,
+dependence 0.47, rival geography 0.38. Handoff checks fired 174 times: paraphrased quotes 90, findings naming
+companies or counts no source contains 49, ids that don't exist 28, wrong filings 3, a failing query 1.
+
+What it took to get there, all of it shared by both arms and made on dev questions only:
+- **Task specs that say how to fill each finding**, and a short research recipe per brief: `gpt-4.1-mini` did not
+  plan multi-step research on its own (it searched NVIDIA's 10-K 14 times for foundry customers instead of the
+  other companies' filings).
+- **A search tool that pages instead of repeating**, and refuses filters that aren't tickers.
+- **One claim type per relation**, so strict decoding enforces which fields a claim has. The first version kept
+  that rule in a Python validator, which strict mode can't see; the Researcher broke it and lost every claim
+  (project 04's lesson, met again).
+- **Robust merging**: the first complete JSON object is used when strict mode appends stray text (5 times in this
+  run); the last valid answer is kept when a retry fails; an API rejection (OpenAI's prompt filter, a false
+  positive on these questions) is a failed turn, not a crash. The run before these fixes scored 0.35, mostly from
+  tasks that lost every claim; it is kept in `results/typed/broken_pipeline/`.
 
 ## Setup
 

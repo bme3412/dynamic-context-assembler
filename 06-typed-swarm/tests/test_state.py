@@ -76,3 +76,10 @@ def test_every_gold_case_file_scores_one():
     for tid, key in keys.items():
         case = CaseFile.model_validate_json((root / "gold" / f"{tid}.json").read_text())
         assert score(case.findings, key)["score"] == 1.0, tid
+
+
+def test_first_json_recovers_a_complete_answer():
+    from swarm.llm import first_json
+    assert first_json('{"claims": []}\n{"claims"') == ('{"claims": []}', True)
+    assert first_json('{"a": 1}') == ('{"a": 1}', False)
+    assert first_json('not json')[1] is False

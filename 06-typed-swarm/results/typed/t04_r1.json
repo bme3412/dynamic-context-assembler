@@ -1,0 +1,625 @@
+{
+ "task": "t04",
+ "arm": "typed",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.4,
+ "score_items": [
+  {
+   "key": [
+    "suppliers",
+    null,
+    null
+   ],
+   "score": 0.8,
+   "found": true
+  },
+  {
+   "key": [
+    "foundry_peers",
+    null,
+    null
+   ],
+   "score": 0.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 235678,
+ "output_tokens": 3362,
+ "cost_usd": 0.0997,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 81526,
+   "output_tokens": 804,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "customers accounted for",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel foundry",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1B"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1C"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1D"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1E"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1F"
+     }
+    }
+   ],
+   "latency_s": 30.4,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c4",
+     "agent": "researcher",
+     "message": "c4's quote is not in passage c0a84255ddf60b5c. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 132912,
+   "output_tokens": 1075,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers customers accounted for Intel",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers customers accounted for",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers customers accounted for",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers customers accounted for",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers customers accounted for",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers assembly test memory contract manufacturers customers accounted for",
+      "company": "INTC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "3c9a1b2149ef2ea5"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "59865a27b67cb4e7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel foundry customers",
+      "company": null,
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel suppliers memory foundry assembly test contract manufacturers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TSMC customers foundry",
+      "company": null,
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel foundry customers",
+      "company": null,
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel foundry customers",
+      "company": "TSMC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Intel foundry customers",
+      "company": null,
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 35.5,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c4",
+     "agent": "researcher",
+     "message": "c4's quote is not in passage da29d6899dab721d. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c5",
+     "agent": "researcher",
+     "message": "c5's quote is not in passage da29d6899dab721d. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 6946,
+   "output_tokens": 465,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "da29d6899dab721d"
+     }
+    }
+   ],
+   "latency_s": 6.8,
+   "trailing_text": false,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c4",
+     "agent": "researcher",
+     "message": "c4's quote is not in passage da29d6899dab721d. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 11821,
+   "output_tokens": 886,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (1) Find all suppliers of INTC (Intel) from claims where subject is supplier and object is INTC\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'INTC'\n\nUNION\n\n-- Also include companies that mention INTC as a customer (object) in their filings\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'customer_of' AND object = 'INTC'\n\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (1) Find all suppliers of INTC (Intel) from claims where subject is supplier and object is INTC\nSELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'INTC'\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'INTC'\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (2) Find dataset companies that buy from INTC's foundries\n-- First find INTC's foundries\nWITH intc_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'INTC' AND kind = 'foundry'\n),\n-- Find companies that buy from these foundries\ncompanies_buying_foundries AS (\n  SELECT DISTINCT c.id AS company_id, c.in_dataset, cl.subject AS foundry\n  FROM claims cl\n  JOIN companies c ON cl.object = c.id\n  WHERE cl.relation = 'supplier_of' AND cl.subject IN (SELECT foundry FROM intc_foundries)\n)\n-- Select dataset companies only\nSELECT c.id AS company\nFROM companies_buying_foundries cbf\nJOIN companies c ON cbf.company_id = c.id\nWHERE c.in_dataset = 1\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (2) Find dataset companies that buy from INTC's foundries\nWITH intc_foundries AS (\n  SELECT DISTINCT subject AS foundry\n  FROM claims\n  WHERE relation = 'supplier_of' AND object = 'INTC' AND kind = 'foundry'\n)\nSELECT DISTINCT cl.object AS company\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN (SELECT foundry FROM intc_foundries)\n  AND c.in_dataset = 1\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- (2) Find dataset companies that buy from INTC's foundries\nSELECT DISTINCT cl.object AS company\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN (\n    SELECT DISTINCT subject\n    FROM claims\n    WHERE relation = 'supplier_of' AND object = 'INTC' AND kind = 'foundry'\n  )\n  AND c.in_dataset = 1\nORDER BY company;"
+     }
+    }
+   ],
+   "latency_s": 17.3,
+   "trailing_text": false,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2473,
+   "output_tokens": 132,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.8,
+   "trailing_text": false,
+   "issues": []
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t04",
+   "split": "dev",
+   "brief": "dependence",
+   "companies": [
+    "INTC"
+   ],
+   "question": "Which suppliers does Intel depend on, according to the filings, and which other companies in the dataset buy from Intel's foundries?",
+   "constraints": [
+    {
+     "kind": "only_dataset",
+     "values": []
+    },
+    {
+     "kind": "exclude_joint_ventures",
+     "values": []
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "researcher",
+    "round": 1,
+    "claims": [
+     {
+      "id": "c1",
+      "relation": "supplier_of",
+      "subject": "ASML",
+      "object": "INTC",
+      "kind": "equipment",
+      "subsidiary": null,
+      "passage_id": "458b420f686ba91c",
+      "quote": "ASML Holding N.V. (ASML) is currently the sole supplier of EUV lithography tools that we are deploying in our Intel 4, Intel 3, Intel 18A and planned future leading-edge manufacturing process nodes.",
+      "supersedes": null
+     },
+     {
+      "id": "c2",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "INTC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "a9f5e3b63d381d8f",
+      "quote": "In recent years, however, we have also strategically utilized third-party foundry manufacturing capacity, including at one of our key foundry competitors, TSMC, for various tiles or an entire product where advantageous for cost, performance, schedule or other considerations.",
+      "supersedes": null
+     },
+     {
+      "id": "c3",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "INTC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "a9f5e3b63d381d8f",
+      "quote": "We expect to continue to use TSMC and other third-party foundry suppliers for various key tiles in a number of current and future products.",
+      "supersedes": null
+     },
+     {
+      "id": "c4",
+      "relation": "supplier_of",
+      "subject": "UMC",
+      "object": "INTC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "da29d6899dab721d",
+      "quote": "In 2024, we announced a strategic collaboration with UMC to develop a 12 nm process platform that expands our mature\t1-node process portfolio and strengthens our U.S.-based manufacturing foundry capabilities, with production expected to begin in 2027.",
+      "supersedes": null
+     },
+     {
+      "id": "c5",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     }
+    ],
+    "computations": [],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find all suppliers of Intel (INTC) according to the filings, including any kind of supplier.",
+      "sql": "SELECT DISTINCT subject AS company\nFROM claims\nWHERE relation = 'supplier_of' AND object = 'INTC'\nORDER BY company;",
+      "uses_claims": [
+       "c1",
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "result": [
+       {
+        "company": "ASML"
+       },
+       {
+        "company": "TSMC"
+       },
+       {
+        "company": "UMC"
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q2",
+      "purpose": "Find dataset companies that buy from any of Intel's foundries, according to the filings.",
+      "sql": "SELECT DISTINCT cl.object AS company\nFROM claims cl\nJOIN companies c ON cl.object = c.id\nWHERE cl.relation = 'supplier_of'\n  AND cl.subject IN (\n    SELECT DISTINCT subject\n    FROM claims\n    WHERE relation = 'supplier_of' AND object = 'INTC' AND kind = 'foundry'\n  )\n  AND c.in_dataset = 1\nORDER BY company;",
+      "uses_claims": [
+       "c2",
+       "c3",
+       "c4"
+      ],
+      "result": [
+       {
+        "company": "INTC"
+       }
+      ],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [],
+    "findings": [
+     {
+      "measure": "suppliers",
+      "subject": null,
+      "jurisdiction": null,
+      "statement": "Intel depends on ASML, TSMC, and UMC as suppliers according to the filings.",
+      "companies": [
+       "ASML",
+       "TSMC",
+       "UMC"
+      ],
+      "count": 3,
+      "supported_by": [
+       "q1"
+      ]
+     },
+     {
+      "measure": "foundry_peers",
+      "subject": null,
+      "jurisdiction": null,
+      "statement": "Among the dataset companies, only Intel itself is identified as buying from Intel's foundries according to the filings.",
+      "companies": [
+       "INTC"
+      ],
+      "count": 1,
+      "supported_by": [
+       "q2"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

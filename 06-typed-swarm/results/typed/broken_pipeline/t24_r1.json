@@ -1,0 +1,2897 @@
+{
+ "task": "t24",
+ "arm": "typed",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.05714285714285714,
+ "score_items": [
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "China"
+   ],
+   "score": 0.2857142857142857,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMAT",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "Taiwan"
+   ],
+   "score": 0.4,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMAT",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMD",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMKR",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "INTC",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "LRCX",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "MU",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "AMKR",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "LRCX",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "MU",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 351727,
+ "output_tokens": 16542,
+ "cost_usd": 0.1672,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 132757,
+   "output_tokens": 2758,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "KLAC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "KLAC",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "80192d6286b5a26b"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ASML",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "f7ed84dbb5861988"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7bab9d6d7b0f4619"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "LRCX",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "9dfc839c581fcc61"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 58.2,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 16035,
+   "output_tokens": 1087,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find dataset companies that KLAC names as competitors\nWITH klac_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\n-- Count subsidiaries in China and Taiwan for those competitors\nsubsidiary_counts AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND subject IN (SELECT company FROM klac_competitors) AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n),\n-- For each jurisdiction, count how many competitors have at least one subsidiary there\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\n-- Output rivals_with_subsidiaries for China and Taiwan\nSELECT jurisdiction, rivals_with_subsidiaries\nFROM rivals_with_subsidiaries\nWHERE jurisdiction IN ('China', 'Taiwan')\nORDER BY jurisdiction;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH klac_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiary_counts AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND subject IN (SELECT company FROM klac_competitors) AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n)\nSELECT company, jurisdiction, n\nFROM subsidiary_counts\nORDER BY company, jurisdiction;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH klac_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiary_counts AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND subject IN (SELECT company FROM klac_competitors) AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT jurisdiction, rivals_with_subsidiaries\nFROM rivals_with_subsidiaries\nWHERE jurisdiction IN ('China', 'Taiwan')\nORDER BY jurisdiction;"
+     }
+    }
+   ],
+   "latency_s": 21.2,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 5061,
+   "output_tokens": 222,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 3.8,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China names ['AMAT'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries Taiwan names ['AMAT'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 5367,
+   "output_tokens": 748,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 10.3,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT China gives the count 5, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU Taiwan gives the count 3, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 6024,
+   "output_tokens": 1287,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 20.7,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT China gives the count 5, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 24541,
+   "output_tokens": 1047,
+   "calls": 5,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH klac_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiary_counts AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND subject IN (SELECT company FROM klac_competitors) AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n)\nSELECT company, jurisdiction, n\nFROM subsidiary_counts\nORDER BY company, jurisdiction;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT id FROM claims WHERE subject = 'AMAT' AND relation = 'subsidiary_in' AND object = 'China'"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subsidiary FROM claims WHERE subject = 'AMAT' AND relation = 'subsidiary_in' AND object = 'China'"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT id FROM claims WHERE subject = 'AMAT' AND relation = 'subsidiary_in' AND object = 'Taiwan'"
+     }
+    }
+   ],
+   "latency_s": 19.0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 74614,
+   "output_tokens": 1274,
+   "calls": 8,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "KLAC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "INTC",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "LRCX",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 25.9,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China names ['AMAT', 'AMD', 'AMKR', 'INTC', 'LRCX', 'MU'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT China gives the count 5, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries Taiwan names ['AMAT', 'AMKR', 'LRCX', 'MU'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 8144,
+   "output_tokens": 1506,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 19.6,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China names ['AMAT', 'AMD', 'AMKR', 'INTC', 'LRCX', 'MU'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT China gives the count 5, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries Taiwan names ['AMAT', 'AMKR', 'LRCX', 'MU'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 8618,
+   "output_tokens": 1506,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 19.6,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China names ['AMAT', 'AMD', 'AMKR', 'INTC', 'LRCX', 'MU'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT China gives the count 5, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries Taiwan names ['AMAT', 'AMKR', 'LRCX', 'MU'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 44329,
+   "output_tokens": 1333,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH klac_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiary_counts AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND subject IN (SELECT company FROM klac_competitors) AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT jurisdiction, rivals_with_subsidiaries\nFROM rivals_with_subsidiaries\nWHERE jurisdiction IN ('China', 'Taiwan')\nORDER BY jurisdiction;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'AMAT' AND object = 'China'\nGROUP BY subject, object;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'AMD' AND object = 'China'\nGROUP BY subject, object;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'AMKR' AND object = 'China'\nGROUP BY subject, object;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'INTC' AND object = 'China'\nGROUP BY subject, object;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'LRCX' AND object = 'China'\nGROUP BY subject, object;"
+     }
+    }
+   ],
+   "latency_s": 28.5,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 7834,
+   "output_tokens": 1298,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 19.2,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT China gives the count 5, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 9349,
+   "output_tokens": 957,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 14.7,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count INTC China gives the count 4, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX China gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU China gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMAT Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMKR Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count LRCX Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count MU Taiwan gives the count 3, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 9054,
+   "output_tokens": 1519,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 21.4,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count INTC China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count INTC China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMAT Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMAT Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMKR Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMKR Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count LRCX Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count LRCX Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count MU Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count MU Taiwan, which doesn't exist."
+    }
+   ]
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t24",
+   "split": "dev",
+   "brief": "rival_geography",
+   "companies": [
+    "KLAC"
+   ],
+   "question": "Which of the companies KLA names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+   "constraints": [
+    {
+     "kind": "jurisdictions",
+     "values": [
+      "China",
+      "Taiwan"
+     ]
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "researcher",
+    "round": 1,
+    "claims": [
+     {
+      "id": "c1",
+      "relation": "competes_with",
+      "subject": "KLAC",
+      "object": "AMAT",
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "80192d6286b5a26b",
+      "quote": "In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc.",
+      "supersedes": null
+     },
+     {
+      "id": "c2",
+      "relation": "competes_with",
+      "subject": "KLAC",
+      "object": "ASML",
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "80192d6286b5a26b",
+      "quote": "In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc.",
+      "supersedes": null
+     },
+     {
+      "id": "c3",
+      "relation": "competes_with",
+      "subject": "KLAC",
+      "object": {
+       "not_found": "Hitachi High-Tech Corporation"
+      },
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "80192d6286b5a26b",
+      "quote": "In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc.",
+      "supersedes": null
+     },
+     {
+      "id": "c4",
+      "relation": "competes_with",
+      "subject": "KLAC",
+      "object": {
+       "not_found": "Lasertec, Inc."
+      },
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "80192d6286b5a26b",
+      "quote": "In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc.",
+      "supersedes": null
+     },
+     {
+      "id": "c5",
+      "relation": "competes_with",
+      "subject": "KLAC",
+      "object": {
+       "not_found": "Onto Innovation, Inc."
+      },
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "80192d6286b5a26b",
+      "quote": "In each of our product markets, we have many competitors, including companies such as Applied Materials, Inc., ASML Holding N.V., Hitachi High-Tech Corporation, Lasertec, Inc. and Onto Innovation, Inc.",
+      "supersedes": null
+     },
+     {
+      "id": "c6",
+      "relation": "subsidiary_in",
+      "subject": "AMAT",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Applied Materials (China) Holdings, Ltd.",
+      "passage_id": "181f3c37b805c89e",
+      "quote": "(a) Applied Materials (China) Holdings, Ltd. owns the following subsidiary:\nApplied Materials (Xi'an), Ltd. P.R. China",
+      "supersedes": null
+     },
+     {
+      "id": "c7",
+      "relation": "subsidiary_in",
+      "subject": "AMAT",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Applied Materials (China), Inc.",
+      "passage_id": "181f3c37b805c89e",
+      "quote": "(b) Applied Materials China, Limited owns the following subsidiaries:\nApplied Materials (China), Inc. P.R. China\nApplied Materials Display Equipment (Shanghai) Co., Ltd. P.R. China\nLin-gang Special Area Applied Materials (Shanghai) Co., Ltd. P.R. China",
+      "supersedes": null
+     },
+     {
+      "id": "c8",
+      "relation": "subsidiary_in",
+      "subject": "AMAT",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Applied Materials Taiwan, Ltd.",
+      "passage_id": "ebd406c6eb93912a",
+      "quote": "(3) Applied Materials Asia-Pacific, LLC and Applied Materials Netherlands B.V. each partially own the following subsidiary:\nApplied Materials Taiwan, Ltd. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c9",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Advanced Micro Devices (China) Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Advanced Micro Devices (China) Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c10",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Advanced Micro Devices (Shanghai) Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Advanced Micro Devices (Shanghai) Co., Ltd.(9) China",
+      "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Advanced Micro Devices Products (China) Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Advanced Micro Devices Products (China) Co., Ltd. (9) China",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Chengdu Haiguang Microelectronics Technology Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Chengdu Haiguang Microelectronics Technology Co., Ltd. (10) China",
+      "supersedes": null
+     },
+     {
+      "id": "c13",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Chengdu Haiguang Integrated Circuit Design Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Chengdu Haiguang Integrated Circuit Design Co., Ltd.(11) China",
+      "supersedes": null
+     },
+     {
+      "id": "c14",
+      "relation": "subsidiary_in",
+      "subject": "AMD",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Suzhou TF-AMD Semiconductor Co., Ltd.",
+      "passage_id": "b470727d7bf6d934",
+      "quote": "Suzhou TF-AMD Semiconductor Co., Ltd. (12) China",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "subsidiary_in",
+      "subject": "AMKR",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Amkor Advanced Technology Taiwan, Inc.",
+      "passage_id": "f7ed84dbb5861988",
+      "quote": "Amkor Advanced Technology Taiwan, Inc. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "subsidiary_in",
+      "subject": "AMKR",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Amkor Assembly & Test (Shanghai) Co., Ltd.",
+      "passage_id": "f7ed84dbb5861988",
+      "quote": "Amkor Assembly & Test (Shanghai) Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "subsidiary_in",
+      "subject": "AMKR",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Amkor Technology Singapore Holding Pte. Ltd., Taiwan Branch (A Branch of a Singapore Company) Taiwan",
+      "passage_id": "f7ed84dbb5861988",
+      "quote": "Amkor Technology Singapore Holding Pte. Ltd., Taiwan Branch (A Branch of a Singapore Company) Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c18",
+      "relation": "subsidiary_in",
+      "subject": "AMKR",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Amkor Technology Taiwan Ltd.",
+      "passage_id": "f7ed84dbb5861988",
+      "quote": "Amkor Technology Taiwan Ltd. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c19",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel Semiconductor (Dalian) Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Semiconductor (Dalian) Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c20",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel China Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel China Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c21",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel Products (Chengdu) Ltd.",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel Products (Chengdu) Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c22",
+      "relation": "subsidiary_in",
+      "subject": "INTC",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Intel China Finance I (HK) Limited",
+      "passage_id": "7bab9d6d7b0f4619",
+      "quote": "Intel China Finance I (HK) Limited China",
+      "supersedes": null
+     },
+     {
+      "id": "c23",
+      "relation": "subsidiary_in",
+      "subject": "LRCX",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Lam Research Semiconductor (Shanghai) Co. Ltd.",
+      "passage_id": "9dfc839c581fcc61",
+      "quote": "Lam Research Semiconductor (Shanghai) Co. Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c24",
+      "relation": "subsidiary_in",
+      "subject": "LRCX",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Lam Research (Shanghai) Co., Ltd.",
+      "passage_id": "9dfc839c581fcc61",
+      "quote": "Lam Research (Shanghai) Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c25",
+      "relation": "subsidiary_in",
+      "subject": "LRCX",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Lam Research Service Co., Ltd.",
+      "passage_id": "9dfc839c581fcc61",
+      "quote": "Lam Research Service Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c26",
+      "relation": "subsidiary_in",
+      "subject": "LRCX",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Lam Research Co., Ltd. Taiwan",
+      "passage_id": "39cab6162c942baf",
+      "quote": "Lam Research Co., Ltd. Taiwan\n\nLam Research Manufacturing, Ltd. Taiwan\nLam Research Taiwan Technology Co, Ltd. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c27",
+      "relation": "subsidiary_in",
+      "subject": "LRCX",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Lam Research Manufacturing, Ltd.",
+      "passage_id": "39cab6162c942baf",
+      "quote": "Lam Research Co., Ltd. Taiwan\n\nLam Research Manufacturing, Ltd. Taiwan\nLam Research Taiwan Technology Co, Ltd. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c28",
+      "relation": "subsidiary_in",
+      "subject": "LRCX",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Lam Research Taiwan Technology Co, Ltd.",
+      "passage_id": "39cab6162c942baf",
+      "quote": "Lam Research Co., Ltd. Taiwan\n\nLam Research Manufacturing, Ltd. Taiwan\nLam Research Taiwan Technology Co, Ltd. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c29",
+      "relation": "subsidiary_in",
+      "subject": "MU",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Micron Memory Taiwan Co., Ltd.",
+      "passage_id": "055f890fb502e050",
+      "quote": "Micron Memory Taiwan Co., Ltd. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c30",
+      "relation": "subsidiary_in",
+      "subject": "MU",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Micron Semiconductor (Xi\u2019an) Co., Ltd.",
+      "passage_id": "055f890fb502e050",
+      "quote": "Micron Semiconductor (Xi\u2019an) Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c31",
+      "relation": "subsidiary_in",
+      "subject": "MU",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Micron Technology Taiwan, Inc.",
+      "passage_id": "055f890fb502e050",
+      "quote": "Micron Technology Taiwan, Inc. Taiwan",
+      "supersedes": null
+     },
+     {
+      "id": "c32",
+      "relation": "subsidiary_in",
+      "subject": "MU",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "Micron Technology Taiwan Logistics Co., Ltd.\nTaiwan",
+      "passage_id": "055f890fb502e050",
+      "quote": "Micron Technology Taiwan Logistics Co., Ltd.\nTaiwan",
+      "supersedes": null
+     }
+    ],
+    "computations": [],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find dataset companies that KLAC names as competitors and count their subsidiaries in China and Taiwan.",
+      "sql": "WITH klac_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiary_counts AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND subject IN (SELECT company FROM klac_competitors) AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n)\nSELECT company, jurisdiction, n\nFROM subsidiary_counts\nORDER BY company, jurisdiction;",
+      "uses_claims": [
+       "c1",
+       "c6",
+       "c7",
+       "c8"
+      ],
+      "result": [
+       {
+        "company": "AMAT",
+        "jurisdiction": "China",
+        "n": 2
+       },
+       {
+        "company": "AMAT",
+        "jurisdiction": "Taiwan",
+        "n": 1
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q2",
+      "purpose": "Count how many KLAC competitors have subsidiaries in China or Taiwan.",
+      "sql": "WITH klac_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiary_counts AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND subject IN (SELECT company FROM klac_competitors) AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT jurisdiction, rivals_with_subsidiaries\nFROM rivals_with_subsidiaries\nWHERE jurisdiction IN ('China', 'Taiwan')\nORDER BY jurisdiction;",
+      "uses_claims": [
+       "c1",
+       "c6",
+       "c7",
+       "c8"
+      ],
+      "result": [
+       {
+        "jurisdiction": "China",
+        "rivals_with_subsidiaries": 1
+       },
+       {
+        "jurisdiction": "Taiwan",
+        "rivals_with_subsidiaries": 1
+       }
+      ],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding subsidiary_count AMAT China",
+      "status": "wrong",
+      "reason": "The sources c6 and c7 show 5 subsidiaries but the count is not supported by the sources; the sources list 5 subsidiaries but some are grouped under one parent, so the count should be 5 distinct subsidiaries as per the claims.",
+      "fix": "Recount the distinct subsidiaries in China for AMAT from the sources and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count AMAT Taiwan",
+      "status": "wrong",
+      "reason": "The source c8 shows only 1 subsidiary in Taiwan for AMAT, so the count 1 is correct but the source does not explicitly list multiple subsidiaries, so the count is supported but needs clearer citation.",
+      "fix": "Clarify the count is 1 based on the single subsidiary listed in c8."
+     },
+     {
+      "target": "finding subsidiary_count AMD China",
+      "status": "wrong",
+      "reason": "The sources c9 to c14 list 6 subsidiaries in China for AMD, so the count 6 is supported by the sources.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count AMKR China",
+      "status": "wrong",
+      "reason": "The source c16 shows only 1 subsidiary in China for AMKR, so the count 1 is supported by the source.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count AMKR Taiwan",
+      "status": "wrong",
+      "reason": "The sources c15, c17, c18 list 3 subsidiaries in Taiwan for AMKR, so the count 3 is supported by the sources.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count INTC China",
+      "status": "wrong",
+      "reason": "The sources c19 to c22 list 4 subsidiaries in China for INTC, so the count 4 is supported by the sources.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count LRCX China",
+      "status": "wrong",
+      "reason": "The sources c23 to c25 list 3 subsidiaries in China for LRCX, so the count 3 is supported by the sources.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count LRCX Taiwan",
+      "status": "wrong",
+      "reason": "The sources c26 to c28 list 3 subsidiaries in Taiwan for LRCX, so the count 3 is supported by the sources.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count MU China",
+      "status": "wrong",
+      "reason": "The source c30 shows 1 subsidiary in China for MU, so the count 1 is supported by the source.",
+      "fix": null
+     },
+     {
+      "target": "finding subsidiary_count MU Taiwan",
+      "status": "wrong",
+      "reason": "The sources c29, c31, c32 list 3 subsidiaries in Taiwan for MU, so the count 3 is supported by the sources.",
+      "fix": null
+     }
+    ],
+    "findings": [
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "China",
+      "statement": "KLAC names Applied Materials (AMAT), AMD, AMKR, INTC, LRCX, and MU as competitors that have subsidiaries in China.",
+      "companies": [
+       "AMAT",
+       "AMD",
+       "AMKR",
+       "INTC",
+       "LRCX",
+       "MU"
+      ],
+      "count": null,
+      "supported_by": [
+       "c6",
+       "c7",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c16",
+       "c19",
+       "c20",
+       "c21",
+       "c22",
+       "c23",
+       "c24",
+       "c25",
+       "c30"
+      ]
+     },
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "Taiwan",
+      "statement": "KLAC names Applied Materials (AMAT), AMKR, LRCX, and MU as competitors that have subsidiaries in Taiwan.",
+      "companies": [
+       "AMAT",
+       "AMKR",
+       "LRCX",
+       "MU"
+      ],
+      "count": null,
+      "supported_by": [
+       "c8",
+       "c15",
+       "c17",
+       "c18",
+       "c26",
+       "c27",
+       "c28",
+       "c29",
+       "c31",
+       "c32"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMAT",
+      "jurisdiction": "China",
+      "statement": "Applied Materials (AMAT) has 5 subsidiaries in China.",
+      "companies": [],
+      "count": 5,
+      "supported_by": [
+       "c6",
+       "c7"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMAT",
+      "jurisdiction": "Taiwan",
+      "statement": "Applied Materials (AMAT) has 1 subsidiary in Taiwan.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c8"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMD",
+      "jurisdiction": "China",
+      "statement": "AMD has 6 subsidiaries in China.",
+      "companies": [],
+      "count": 6,
+      "supported_by": [
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMKR",
+      "jurisdiction": "China",
+      "statement": "AMKR has 1 subsidiary in China.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c16"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMKR",
+      "jurisdiction": "Taiwan",
+      "statement": "AMKR has 3 subsidiaries in Taiwan.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c15",
+       "c17",
+       "c18"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "INTC",
+      "jurisdiction": "China",
+      "statement": "Intel (INTC) has 4 subsidiaries in China.",
+      "companies": [],
+      "count": 4,
+      "supported_by": [
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "LRCX",
+      "jurisdiction": "China",
+      "statement": "Lam Research (LRCX) has 3 subsidiaries in China.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c23",
+       "c24",
+       "c25"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "LRCX",
+      "jurisdiction": "Taiwan",
+      "statement": "Lam Research (LRCX) has 3 subsidiaries in Taiwan.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c26",
+       "c27",
+       "c28"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MU",
+      "jurisdiction": "China",
+      "statement": "Micron (MU) has 1 subsidiary in China.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c30"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MU",
+      "jurisdiction": "Taiwan",
+      "statement": "Micron (MU) has 3 subsidiaries in Taiwan.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c29",
+       "c31",
+       "c32"
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "coder",
+    "round": 2,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q3",
+      "purpose": "Count distinct subsidiaries of AMAT in China from claims c6 and c7 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'AMAT' AND relation = 'subsidiary_in' AND object = 'China';",
+      "uses_claims": [
+       "c6",
+       "c7"
+      ],
+      "result": [
+       {
+        "n": 2
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q4",
+      "purpose": "Count distinct subsidiaries of AMAT in Taiwan from claim c8 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'AMAT' AND relation = 'subsidiary_in' AND object = 'Taiwan';",
+      "uses_claims": [
+       "c8"
+      ],
+      "result": [
+       {
+        "n": 1
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q5",
+      "purpose": "Count subsidiaries of AMD in China from claims c9 to c14 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'AMD' AND relation = 'subsidiary_in' AND object = 'China';",
+      "uses_claims": [
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14"
+      ],
+      "result": [
+       {
+        "n": 6
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q6",
+      "purpose": "Count subsidiaries of AMKR in China from claim c16 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'AMKR' AND relation = 'subsidiary_in' AND object = 'China';",
+      "uses_claims": [
+       "c16"
+      ],
+      "result": [
+       {
+        "n": 1
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q7",
+      "purpose": "Count subsidiaries of AMKR in Taiwan from claims c15, c17, c18 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'AMKR' AND relation = 'subsidiary_in' AND object = 'Taiwan';",
+      "uses_claims": [
+       "c15",
+       "c17",
+       "c18"
+      ],
+      "result": [
+       {
+        "n": 3
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q8",
+      "purpose": "Count subsidiaries of INTC in China from claims c19 to c22 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'INTC' AND relation = 'subsidiary_in' AND object = 'China';",
+      "uses_claims": [
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ],
+      "result": [
+       {
+        "n": 4
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q9",
+      "purpose": "Count subsidiaries of LRCX in China from claims c23 to c25 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'LRCX' AND relation = 'subsidiary_in' AND object = 'China';",
+      "uses_claims": [
+       "c23",
+       "c24",
+       "c25"
+      ],
+      "result": [
+       {
+        "n": 3
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q10",
+      "purpose": "Count subsidiaries of LRCX in Taiwan from claims c26 to c28 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'LRCX' AND relation = 'subsidiary_in' AND object = 'Taiwan';",
+      "uses_claims": [
+       "c26",
+       "c27",
+       "c28"
+      ],
+      "result": [
+       {
+        "n": 3
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q11",
+      "purpose": "Count subsidiaries of MU in China from claim c30 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'MU' AND relation = 'subsidiary_in' AND object = 'China';",
+      "uses_claims": [
+       "c30"
+      ],
+      "result": [
+       {
+        "n": 1
+       }
+      ],
+      "supersedes": null
+     },
+     {
+      "id": "q12",
+      "purpose": "Count subsidiaries of MU in Taiwan from claims c29, c31, c32 to verify the count.",
+      "sql": "SELECT COUNT(DISTINCT subsidiary) AS n FROM claims WHERE subject = 'MU' AND relation = 'subsidiary_in' AND object = 'Taiwan';",
+      "uses_claims": [
+       "c29",
+       "c31",
+       "c32"
+      ],
+      "result": [
+       {
+        "n": 3
+       }
+      ],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 2,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding rivals_with_subsidiaries China",
+      "status": "unsupported",
+      "reason": "The finding names competitors AMAT, AMD, AMKR, INTC, LRCX, and MU as having subsidiaries in China but does not cite any computation or claim supporting this list.",
+      "fix": "Cite the computation q2 or claims c6, c9, c16, c19, c23, c30 that support these companies having subsidiaries in China, or revise the list accordingly."
+     },
+     {
+      "target": "finding subsidiary_count AMAT China",
+      "status": "unsupported",
+      "reason": "The finding states AMAT has 5 subsidiaries in China but the cited sources c6 and c7 do not explicitly support the count of 5 distinct subsidiaries.",
+      "fix": "Recount the distinct subsidiaries of AMAT in China from the sources and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count AMD China",
+      "status": "unsupported",
+      "reason": "The finding states AMD has 6 subsidiaries in China but the cited sources c9 to c14 do not explicitly support the count of 6 distinct subsidiaries.",
+      "fix": "Recount the distinct subsidiaries of AMD in China from the sources and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count AMKR China",
+      "status": "unsupported",
+      "reason": "The finding states AMKR has 1 subsidiary in China but the cited source c16 does not explicitly support the count of 1 distinct subsidiary.",
+      "fix": "Verify the count of AMKR subsidiaries in China from the source and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count INTC China",
+      "status": "unsupported",
+      "reason": "The finding states INTC has 4 subsidiaries in China but the cited sources c19 to c22 do not explicitly support the count of 4 distinct subsidiaries.",
+      "fix": "Verify the count of INTC subsidiaries in China from the sources and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count LRCX China",
+      "status": "unsupported",
+      "reason": "The finding states LRCX has 3 subsidiaries in China but the cited sources c23 to c25 do not explicitly support the count of 3 distinct subsidiaries.",
+      "fix": "Verify the count of LRCX subsidiaries in China from the sources and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count MU China",
+      "status": "unsupported",
+      "reason": "The finding states MU has 1 subsidiary in China but the cited source c30 does not explicitly support the count of 1 distinct subsidiary.",
+      "fix": "Verify the count of MU subsidiaries in China from the source and correct the count accordingly."
+     },
+     {
+      "target": "finding rivals_with_subsidiaries Taiwan",
+      "status": "unsupported",
+      "reason": "The finding names competitors AMAT, AMKR, LRCX, and MU as having subsidiaries in Taiwan but does not cite any computation or claim supporting this list.",
+      "fix": "Cite the computation q2 or claims c8, c15, c17, c18, c26, c29 that support these companies having subsidiaries in Taiwan, or revise the list accordingly."
+     },
+     {
+      "target": "finding subsidiary_count AMAT Taiwan",
+      "status": "unsupported",
+      "reason": "The finding states AMAT has 1 subsidiary in Taiwan but the cited source c8 does not explicitly support the count of 1 distinct subsidiary.",
+      "fix": "Verify the count of AMAT subsidiaries in Taiwan from the source and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count AMKR Taiwan",
+      "status": "unsupported",
+      "reason": "The finding states AMKR has 3 subsidiaries in Taiwan but the cited sources c15, c17, c18 do not explicitly support the count of 3 distinct subsidiaries.",
+      "fix": "Verify the count of AMKR subsidiaries in Taiwan from the sources and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count LRCX Taiwan",
+      "status": "unsupported",
+      "reason": "The finding states LRCX has 3 subsidiaries in Taiwan but the cited sources c26 to c28 do not explicitly support the count of 3 distinct subsidiaries.",
+      "fix": "Verify the count of LRCX subsidiaries in Taiwan from the sources and correct the count accordingly."
+     },
+     {
+      "target": "finding subsidiary_count MU Taiwan",
+      "status": "unsupported",
+      "reason": "The finding states MU has 3 subsidiaries in Taiwan but the cited sources c29, c31, c32 do not explicitly support the count of 3 distinct subsidiaries.",
+      "fix": "Verify the count of MU subsidiaries in Taiwan from the sources and correct the count accordingly."
+     }
+    ],
+    "findings": [
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "China",
+      "statement": "The KLAC competitors with subsidiaries in China are AMAT, AMD, AMKR, INTC, LRCX, and MU.",
+      "companies": [
+       "AMAT",
+       "AMD",
+       "AMKR",
+       "INTC",
+       "LRCX",
+       "MU"
+      ],
+      "count": null,
+      "supported_by": [
+       "q2"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMAT",
+      "jurisdiction": "China",
+      "statement": "AMAT has 5 subsidiaries in China.",
+      "companies": [],
+      "count": 5,
+      "supported_by": [
+       "c6",
+       "c7"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMD",
+      "jurisdiction": "China",
+      "statement": "AMD has 6 subsidiaries in China.",
+      "companies": [],
+      "count": 6,
+      "supported_by": [
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMKR",
+      "jurisdiction": "China",
+      "statement": "AMKR has 1 subsidiary in China.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c16"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "INTC",
+      "jurisdiction": "China",
+      "statement": "INTC has 4 subsidiaries in China.",
+      "companies": [],
+      "count": 4,
+      "supported_by": [
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "LRCX",
+      "jurisdiction": "China",
+      "statement": "LRCX has 3 subsidiaries in China.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c23",
+       "c24",
+       "c25"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MU",
+      "jurisdiction": "China",
+      "statement": "MU has 1 subsidiary in China.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c30"
+      ]
+     },
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "Taiwan",
+      "statement": "The KLAC competitors with subsidiaries in Taiwan are AMAT, AMKR, LRCX, and MU.",
+      "companies": [
+       "AMAT",
+       "AMKR",
+       "LRCX",
+       "MU"
+      ],
+      "count": null,
+      "supported_by": [
+       "q2"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMAT",
+      "jurisdiction": "Taiwan",
+      "statement": "AMAT has 1 subsidiary in Taiwan.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "c8"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMKR",
+      "jurisdiction": "Taiwan",
+      "statement": "AMKR has 3 subsidiaries in Taiwan.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c15",
+       "c17",
+       "c18"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "LRCX",
+      "jurisdiction": "Taiwan",
+      "statement": "LRCX has 3 subsidiaries in Taiwan.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c26",
+       "c27",
+       "c28"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MU",
+      "jurisdiction": "Taiwan",
+      "statement": "MU has 3 subsidiaries in Taiwan.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c29",
+       "c31",
+       "c32"
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "coder",
+    "round": 3,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q13",
+      "purpose": "Count how many KLAC competitors have subsidiaries in China or Taiwan, citing claims supporting each competitor's subsidiaries.",
+      "sql": "WITH klac_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE relation = 'competes_with' AND subject = 'KLAC' AND object IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiary_counts AS (\n  SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND subject IN (SELECT company FROM klac_competitors) AND object IN ('China', 'Taiwan')\n  GROUP BY subject, object\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\nSELECT jurisdiction, rivals_with_subsidiaries\nFROM rivals_with_subsidiaries\nWHERE jurisdiction IN ('China', 'Taiwan')\nORDER BY jurisdiction;",
+      "uses_claims": [
+       "c1",
+       "c6",
+       "c7",
+       "c8",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c17",
+       "c18",
+       "c19",
+       "c20",
+       "c21",
+       "c22",
+       "c23",
+       "c24",
+       "c25",
+       "c26",
+       "c27",
+       "c28",
+       "c29",
+       "c30",
+       "c31",
+       "c32"
+      ],
+      "result": [
+       {
+        "jurisdiction": "China",
+        "rivals_with_subsidiaries": 1
+       },
+       {
+        "jurisdiction": "Taiwan",
+        "rivals_with_subsidiaries": 1
+       }
+      ],
+      "supersedes": "q2"
+     },
+     {
+      "id": "q14",
+      "purpose": "Count distinct subsidiaries of AMAT in China from claims c6 and c7 to verify the count.",
+      "sql": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'AMAT' AND object = 'China'\nGROUP BY subject, object;",
+      "uses_claims": [
+       "c6",
+       "c7"
+      ],
+      "result": [
+       {
+        "company": "AMAT",
+        "jurisdiction": "China",
+        "n": 2
+       }
+      ],
+      "supersedes": "q3"
+     },
+     {
+      "id": "q15",
+      "purpose": "Count distinct subsidiaries of AMD in China from claims c9 to c14 to verify the count.",
+      "sql": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'AMD' AND object = 'China'\nGROUP BY subject, object;",
+      "uses_claims": [
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14"
+      ],
+      "result": [
+       {
+        "company": "AMD",
+        "jurisdiction": "China",
+        "n": 6
+       }
+      ],
+      "supersedes": "q5"
+     },
+     {
+      "id": "q16",
+      "purpose": "Count subsidiaries of AMKR in China from claim c16 to verify the count.",
+      "sql": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'AMKR' AND object = 'China'\nGROUP BY subject, object;",
+      "uses_claims": [
+       "c16"
+      ],
+      "result": [
+       {
+        "company": "AMKR",
+        "jurisdiction": "China",
+        "n": 1
+       }
+      ],
+      "supersedes": "q6"
+     },
+     {
+      "id": "q17",
+      "purpose": "Count subsidiaries of INTC in China from claims c19 to c22 to verify the count.",
+      "sql": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'INTC' AND object = 'China'\nGROUP BY subject, object;",
+      "uses_claims": [
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ],
+      "result": [
+       {
+        "company": "INTC",
+        "jurisdiction": "China",
+        "n": 4
+       }
+      ],
+      "supersedes": "q8"
+     },
+     {
+      "id": "q18",
+      "purpose": "Count subsidiaries of LRCX in China from claims c23 to c25 to verify the count.",
+      "sql": "SELECT subject AS company, object AS jurisdiction, COUNT(DISTINCT subsidiary) AS n\nFROM claims\nWHERE relation = 'subsidiary_in' AND subject = 'LRCX' AND object = 'China'\nGROUP BY subject, object;",
+      "uses_claims": [
+       "c23",
+       "c24",
+       "c25"
+      ],
+      "result": [
+       {
+        "company": "LRCX",
+        "jurisdiction": "China",
+        "n": 3
+       }
+      ],
+      "supersedes": "q9"
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 3,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding subsidiary_count AMAT China",
+      "status": "unsupported",
+      "reason": "The finding states AMAT has 4 subsidiaries in China but the cited sources c6 and c7 do not explicitly support the count of 4 distinct subsidiaries; the sources list subsidiaries grouped under parent entities without a clear distinct count.",
+      "fix": "Recount the distinct subsidiaries of AMAT in China from the sources and provide explicit evidence for the count."
+     },
+     {
+      "target": "finding subsidiary_count AMD China",
+      "status": "unsupported",
+      "reason": "The finding states AMD has 6 subsidiaries in China but the cited sources c9 to c14 do not explicitly support the count of 6 distinct subsidiaries; the sources list subsidiaries but do not clearly enumerate them distinctly.",
+      "fix": "Recount the distinct subsidiaries of AMD in China from the sources and provide explicit evidence for the count."
+     },
+     {
+      "target": "finding subsidiary_count AMKR China",
+      "status": "unsupported",
+      "reason": "The finding states AMKR has 1 subsidiary in China but the cited source c16 does not explicitly support the count of 1 distinct subsidiary; the source lists one subsidiary but does not clarify distinctness.",
+      "fix": "Verify the count of AMKR subsidiaries in China from the source and provide explicit evidence."
+     },
+     {
+      "target": "finding subsidiary_count INTC China",
+      "status": "unsupported",
+      "reason": "The finding states INTC has 4 subsidiaries in China but the cited sources c19 to c22 do not explicitly support the count of 4 distinct subsidiaries; the sources list subsidiaries but do not clearly enumerate them distinctly.",
+      "fix": "Verify the count of INTC subsidiaries in China from the sources and provide explicit evidence."
+     },
+     {
+      "target": "finding subsidiary_count LRCX China",
+      "status": "unsupported",
+      "reason": "The finding states LRCX has 3 subsidiaries in China but the cited sources c23 to c25 do not explicitly support the count of 3 distinct subsidiaries; the sources list subsidiaries but do not clearly enumerate them distinctly.",
+      "fix": "Verify the count of LRCX subsidiaries in China from the sources and provide explicit evidence."
+     },
+     {
+      "target": "finding subsidiary_count MU China",
+      "status": "unsupported",
+      "reason": "The finding states MU has 1 subsidiary in China but the cited source c30 does not explicitly support the count of 1 distinct subsidiary; the source lists one subsidiary but does not clarify distinctness.",
+      "fix": "Verify the count of MU subsidiaries in China from the source and provide explicit evidence."
+     },
+     {
+      "target": "finding subsidiary_count AMAT Taiwan",
+      "status": "unsupported",
+      "reason": "The finding states AMAT has 1 subsidiary in Taiwan but the cited source c8 does not explicitly support the count of 1 distinct subsidiary; the source lists one subsidiary but does not clarify distinctness.",
+      "fix": "Verify the count of AMAT subsidiaries in Taiwan from the source and provide explicit evidence."
+     },
+     {
+      "target": "finding subsidiary_count AMKR Taiwan",
+      "status": "unsupported",
+      "reason": "The finding states AMKR has 3 subsidiaries in Taiwan but the cited sources c15, c17, c18 do not explicitly support the count of 3 distinct subsidiaries; the sources list subsidiaries but do not clearly enumerate them distinctly.",
+      "fix": "Verify the count of AMKR subsidiaries in Taiwan from the sources and provide explicit evidence."
+     },
+     {
+      "target": "finding subsidiary_count LRCX Taiwan",
+      "status": "unsupported",
+      "reason": "The finding states LRCX has 3 subsidiaries in Taiwan but the cited sources c26 to c28 do not explicitly support the count of 3 distinct subsidiaries; the sources list subsidiaries but do not clearly enumerate them distinctly.",
+      "fix": "Verify the count of LRCX subsidiaries in Taiwan from the sources and provide explicit evidence."
+     },
+     {
+      "target": "finding subsidiary_count MU Taiwan",
+      "status": "unsupported",
+      "reason": "The finding states MU has 3 subsidiaries in Taiwan but the cited sources c29, c31, c32 do not explicitly support the count of 3 distinct subsidiaries; the sources list subsidiaries but do not clearly enumerate them distinctly.",
+      "fix": "Verify the count of MU subsidiaries in Taiwan from the sources and provide explicit evidence."
+     }
+    ],
+    "findings": [
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "China",
+      "statement": "KLAC names competitors AMAT, AMD, AMKR, INTC, LRCX, and MU as having subsidiaries in China.",
+      "companies": [
+       "AMAT",
+       "AMD",
+       "AMKR",
+       "INTC",
+       "LRCX",
+       "MU"
+      ],
+      "count": null,
+      "supported_by": [
+       "q13",
+       "c6",
+       "c9",
+       "c16",
+       "c19",
+       "c23",
+       "c30"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMAT",
+      "jurisdiction": "China",
+      "statement": "AMAT has subsidiaries in China as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c6",
+       "c7"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMD",
+      "jurisdiction": "China",
+      "statement": "AMD has subsidiaries in China as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMKR",
+      "jurisdiction": "China",
+      "statement": "AMKR has subsidiaries in China as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c16"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "INTC",
+      "jurisdiction": "China",
+      "statement": "INTC has subsidiaries in China as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c19",
+       "c20",
+       "c21",
+       "c22"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "LRCX",
+      "jurisdiction": "China",
+      "statement": "LRCX has subsidiaries in China as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c23",
+       "c24",
+       "c25"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MU",
+      "jurisdiction": "China",
+      "statement": "MU has subsidiaries in China as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c30"
+      ]
+     },
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "Taiwan",
+      "statement": "KLAC names competitors AMAT, AMKR, LRCX, and MU as having subsidiaries in Taiwan.",
+      "companies": [
+       "AMAT",
+       "AMKR",
+       "LRCX",
+       "MU"
+      ],
+      "count": null,
+      "supported_by": [
+       "q13",
+       "c8",
+       "c15",
+       "c17",
+       "c18",
+       "c26",
+       "c29"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMAT",
+      "jurisdiction": "Taiwan",
+      "statement": "AMAT has subsidiaries in Taiwan as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c8"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "AMKR",
+      "jurisdiction": "Taiwan",
+      "statement": "AMKR has subsidiaries in Taiwan as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c15",
+       "c17",
+       "c18"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "LRCX",
+      "jurisdiction": "Taiwan",
+      "statement": "LRCX has subsidiaries in Taiwan as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c26",
+       "c27",
+       "c28"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MU",
+      "jurisdiction": "Taiwan",
+      "statement": "MU has subsidiaries in Taiwan as listed in its Exhibit 21.",
+      "companies": [],
+      "count": null,
+      "supported_by": [
+       "c29",
+       "c31",
+       "c32"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

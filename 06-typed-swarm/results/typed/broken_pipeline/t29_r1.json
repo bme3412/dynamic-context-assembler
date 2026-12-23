@@ -1,0 +1,700 @@
+{
+ "task": "t29",
+ "arm": "typed",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.14583333333333334,
+ "score_items": [
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "China"
+   ],
+   "score": 0.75,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "ADI",
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "MTSI",
+    "China"
+   ],
+   "score": 0.0,
+   "found": false
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "NXPI",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "TXN",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "ADI",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "MTSI",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "NXPI",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "TXN",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "MPWR",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "MPWR",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": true,
+   "extra": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 104796,
+ "output_tokens": 3387,
+ "cost_usd": 0.0473,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 93560,
+   "output_tokens": 2600,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "SWKS",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "e6509126ab04c2f7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ac1e4d208cc9b2c1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c86fd042b31737b8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "MPWR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "7e46125b8ec79937"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "NXP",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "NXPI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54643439a0beabb3"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "QCOM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "88e2b84101a368ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "TXN",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ab4ae54d826830a1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "TI",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 50.9,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 6718,
+   "output_tokens": 384,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find the competitors SWKS names that have subsidiaries in China or Taiwan, and count how many subsidiaries each has in each jurisdiction\nSELECT\n  c.subject AS company,\n  c.object AS jurisdiction,\n  COUNT(*) AS n\nFROM claims c\nJOIN companies comp ON comp.id = c.subject AND comp.in_dataset = 1\nWHERE c.relation = 'subsidiary_in'\n  AND c.subject IN (\n    SELECT object FROM claims WHERE relation = 'competes_with' AND subject = 'SWKS'\n  )\n  AND c.object IN ('China', 'Taiwan')\nGROUP BY c.subject, c.object\nORDER BY c.object, c.subject;"
+     }
+    }
+   ],
+   "latency_s": 6.4,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 4518,
+   "output_tokens": 403,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 5.8,
+   "issues": []
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t29",
+   "split": "dev",
+   "brief": "rival_geography",
+   "companies": [
+    "SWKS"
+   ],
+   "question": "Which of the companies Skyworks names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+   "constraints": [
+    {
+     "kind": "jurisdictions",
+     "values": [
+      "China",
+      "Taiwan"
+     ]
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "researcher",
+    "round": 1,
+    "claims": [
+     {
+      "id": "c1",
+      "relation": "competes_with",
+      "subject": "SWKS",
+      "object": "ADI",
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "e6509126ab04c2f7",
+      "quote": "Our competitors vary by product line and end market and include Analog Devices, Broadcom, Cirrus Logic, Infineon Technologies, MACOM Technology Solutions, Monolithic Power Systems, Murata Manufacturing, NXP Semiconductors, Qualcomm, Renesas Electronics, SiTime, Texas Instruments, and other diversified and specialized semiconductor suppliers.",
+      "supersedes": null
+     },
+     {
+      "id": "c2",
+      "relation": "competes_with",
+      "subject": "SWKS",
+      "object": "AVGO",
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "e6509126ab04c2f7",
+      "quote": "Our competitors vary by product line and end market and include Analog Devices, Broadcom, Cirrus Logic, Infineon Technologies, MACOM Technology Solutions, Monolithic Power Systems, Murata Manufacturing, NXP Semiconductors, Qualcomm, Renesas Electronics, SiTime, Texas Instruments, and other diversified and specialized semiconductor suppliers.",
+      "supersedes": null
+     },
+     {
+      "id": "c3",
+      "relation": "competes_with",
+      "subject": "SWKS",
+      "object": "MPWR",
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "e6509126ab04c2f7",
+      "quote": "Our competitors vary by product line and end market and include Analog Devices, Broadcom, Cirrus Logic, Infineon Technologies, MACOM Technology Solutions, Monolithic Power Systems, Murata Manufacturing, NXP Semiconductors, Qualcomm, Renesas Electronics, SiTime, Texas Instruments, and other diversified and specialized semiconductor suppliers.",
+      "supersedes": null
+     },
+     {
+      "id": "c4",
+      "relation": "competes_with",
+      "subject": "SWKS",
+      "object": "NXPI",
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "e6509126ab04c2f7",
+      "quote": "Our competitors vary by product line and end market and include Analog Devices, Broadcom, Cirrus Logic, Infineon Technologies, MACOM Technology Solutions, Monolithic Power Systems, Murata Manufacturing, NXP Semiconductors, Qualcomm, Renesas Electronics, SiTime, Texas Instruments, and other diversified and specialized semiconductor suppliers.",
+      "supersedes": null
+     },
+     {
+      "id": "c5",
+      "relation": "competes_with",
+      "subject": "SWKS",
+      "object": "QCOM",
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "e6509126ab04c2f7",
+      "quote": "Our competitors vary by product line and end market and include Analog Devices, Broadcom, Cirrus Logic, Infineon Technologies, MACOM Technology Solutions, Monolithic Power Systems, Murata Manufacturing, NXP Semiconductors, Qualcomm, Renesas Electronics, SiTime, Texas Instruments, and other diversified and specialized semiconductor suppliers.",
+      "supersedes": null
+     },
+     {
+      "id": "c6",
+      "relation": "competes_with",
+      "subject": "SWKS",
+      "object": "TXN",
+      "kind": null,
+      "subsidiary": null,
+      "passage_id": "e6509126ab04c2f7",
+      "quote": "Our competitors vary by product line and end market and include Analog Devices, Broadcom, Cirrus Logic, Infineon Technologies, MACOM Technology Solutions, Monolithic Power Systems, Murata Manufacturing, NXP Semiconductors, Qualcomm, Renesas Electronics, SiTime, Texas Instruments, and other diversified and specialized semiconductor suppliers.",
+      "supersedes": null
+     },
+     {
+      "id": "c7",
+      "relation": "subsidiary_in",
+      "subject": "ADI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Analog Devices (China) Co. Ltd.",
+      "passage_id": "ac1e4d208cc9b2c1",
+      "quote": "Analog Devices (China) Co. Ltd. China\nAnalog Devices (China) Holdings Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c8",
+      "relation": "subsidiary_in",
+      "subject": "ADI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Analog Devices (China) Holdings Co., Ltd.",
+      "passage_id": "ac1e4d208cc9b2c1",
+      "quote": "Analog Devices (China) Co. Ltd. China\nAnalog Devices (China) Holdings Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c9",
+      "relation": "subsidiary_in",
+      "subject": "MPWR",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "China MPS International (Shanghai) Ltd.",
+      "passage_id": "7e46125b8ec79937",
+      "quote": "China MPS International (Shanghai) Ltd.\n\nChengdu Monolithic Power Systems Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c10",
+      "relation": "subsidiary_in",
+      "subject": "MPWR",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Chengdu Monolithic Power Systems Co., Ltd.",
+      "passage_id": "7e46125b8ec79937",
+      "quote": "China MPS International (Shanghai) Ltd.\n\nChengdu Monolithic Power Systems Co., Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "subsidiary_in",
+      "subject": "MPWR",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Hangzhou MPS Semiconductor Technology Ltd.",
+      "passage_id": "7e46125b8ec79937",
+      "quote": "Hangzhou MPS Semiconductor Technology Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
+      "relation": "subsidiary_in",
+      "subject": "MPWR",
+      "object": "Taiwan",
+      "kind": null,
+      "subsidiary": "MPS International (Taiwan) Ltd.",
+      "passage_id": "7e46125b8ec79937",
+      "quote": "MPS International (Taiwan) Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c13",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP (China) Management Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c14",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP (Chongqing) Semiconductors Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Semiconductors (Shanghai) Co., Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Datang NXP Semiconductors Co., Ltd",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Qiangxin (Tianjin) IC Design Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c18",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Semiconductors (Tianjin) Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c19",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "TTTech Auto China Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c20",
+      "relation": "subsidiary_in",
+      "subject": "TXN",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Texas Instruments (Shanghai) Co., Ltd.",
+      "passage_id": "ab4ae54d826830a1",
+      "quote": "Texas Instruments (Shanghai) Co., Ltd. PRC",
+      "supersedes": null
+     }
+    ],
+    "computations": [],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find the competitors Skyworks names that have subsidiaries in China or Taiwan, and count how many subsidiaries each has in each jurisdiction.",
+      "sql": "SELECT\n  c.subject AS company,\n  c.object AS jurisdiction,\n  COUNT(*) AS n\nFROM claims c\nJOIN companies comp ON comp.id = c.subject AND comp.in_dataset = 1\nWHERE c.relation = 'subsidiary_in'\n  AND c.subject IN (\n    SELECT object FROM claims WHERE relation = 'competes_with' AND subject = 'SWKS'\n  )\n  AND c.object IN ('China', 'Taiwan')\nGROUP BY c.subject, c.object\nORDER BY c.object, c.subject;",
+      "uses_claims": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7",
+       "c8",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c17",
+       "c18",
+       "c19",
+       "c20"
+      ],
+      "result": [
+       {
+        "company": "ADI",
+        "jurisdiction": "China",
+        "n": 2
+       },
+       {
+        "company": "MPWR",
+        "jurisdiction": "China",
+        "n": 3
+       },
+       {
+        "company": "NXPI",
+        "jurisdiction": "China",
+        "n": 7
+       },
+       {
+        "company": "TXN",
+        "jurisdiction": "China",
+        "n": 1
+       },
+       {
+        "company": "MPWR",
+        "jurisdiction": "Taiwan",
+        "n": 1
+       }
+      ],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [],
+    "findings": [
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "China",
+      "statement": "The competitors Skyworks names in its 10-K that have subsidiaries in China are Analog Devices, Monolithic Power Systems, NXP Semiconductors, and Texas Instruments.",
+      "companies": [
+       "ADI",
+       "MPWR",
+       "NXPI",
+       "TXN"
+      ],
+      "count": null,
+      "supported_by": [
+       "q1"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "ADI",
+      "jurisdiction": "China",
+      "statement": "Analog Devices has 2 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 2,
+      "supported_by": [
+       "q1"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MPWR",
+      "jurisdiction": "China",
+      "statement": "Monolithic Power Systems has 3 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "q1"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "NXPI",
+      "jurisdiction": "China",
+      "statement": "NXP Semiconductors has 7 subsidiaries in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 7,
+      "supported_by": [
+       "q1"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "TXN",
+      "jurisdiction": "China",
+      "statement": "Texas Instruments has 1 subsidiary in China according to its Exhibit 21.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "q1"
+      ]
+     },
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "Taiwan",
+      "statement": "The competitor Skyworks names in its 10-K that has subsidiaries in Taiwan is Monolithic Power Systems.",
+      "companies": [
+       "MPWR"
+      ],
+      "count": null,
+      "supported_by": [
+       "q1"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "MPWR",
+      "jurisdiction": "Taiwan",
+      "statement": "Monolithic Power Systems has 1 subsidiary in Taiwan according to its Exhibit 21.",
+      "companies": [],
+      "count": 1,
+      "supported_by": [
+       "q1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,1607 @@
+{
+ "task": "t30",
+ "arm": "typed",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.3333333333333333,
+ "score_items": [
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "ON",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  }
+ ],
+ "error": null,
+ "input_tokens": 537390,
+ "output_tokens": 15472,
+ "cost_usd": 0.2397,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 95733,
+   "output_tokens": 2004,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ac1e4d208cc9b2c1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5f0288bb3e34fa5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ROHM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "f7ed84dbb5861988"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c86fd042b31737b8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ROHM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "QCOM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "88e2b84101a368ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 40.1,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c2",
+     "agent": "researcher",
+     "message": "c2's quote is not in passage b95b3dbdd602a9ae. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 8761,
+   "output_tokens": 3308,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
+     }
+    }
+   ],
+   "latency_s": 54.4,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: 1 validation error for ResearcherOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"claims\":[{\"relation\":\"...n\",\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 58799,
+   "output_tokens": 2418,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "QCOM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "MU",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "AMKR",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "AVGO",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries China Taiwan",
+      "company": "WOLF",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 36.6,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: 1 validation error for ResearcherOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"claims\":[{\"relation\":\"...n\",\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 4321,
+   "output_tokens": 621,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Step 1: Find the competitors Wolfspeed names in its 10-K\nWITH wolf_competitors AS (\n  SELECT DISTINCT c.object AS competitor\n  FROM claims c\n  JOIN companies co ON co.id = c.object\n  WHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1\n),\n-- Step 2: Find subsidiaries of these competitors in China or Taiwan from their Exhibit 21\nsubsidiaries AS (\n  SELECT c.subject AS company, c.object AS jurisdiction\n  FROM claims c\n  JOIN wolf_competitors wc ON wc.competitor = c.subject\n  WHERE c.relation = 'has_subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\n-- Step 3: Count subsidiaries per company and jurisdiction\nsubsidiary_counts AS (\n  SELECT company, jurisdiction, COUNT(*) AS n\n  FROM subsidiaries\n  GROUP BY company, jurisdiction\n),\n-- Step 4: Count rivals with subsidiaries per jurisdiction\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiary_counts\n  GROUP BY jurisdiction\n)\n-- Final output: rivals_with_subsidiaries and subsidiary_counts\nSELECT 'rivals_with_subsidiaries' AS measure, NULL AS subject, jurisdiction, rivals_with_subsidiaries AS count\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT 'subsidiary_count' AS measure, company AS subject, jurisdiction, n AS count\nFROM subsidiary_counts\nORDER BY jurisdiction, subject IS NULL DESC, subject;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Step 1: Find the competitors Wolfspeed names in its 10-K\nWITH wolf_competitors AS (\n  SELECT DISTINCT c.object AS competitor\n  FROM claims c\n  JOIN companies co ON co.id = c.object\n  WHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1\n)\nSELECT competitor FROM wolf_competitors;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT c.object AS competitor\nFROM claims c\nJOIN companies co ON co.id = c.object\nWHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1;"
+     }
+    }
+   ],
+   "latency_s": 12.1,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 31625,
+   "output_tokens": 379,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ac1e4d208cc9b2c1"
+     }
+    }
+   ],
+   "latency_s": 14.9,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China cites ['b95b3dbdd602a9ae', 'ac1e4d208cc9b2c1'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China names ['ON'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China cites ['ac1e4d208cc9b2c1'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 2, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 33656,
+   "output_tokens": 669,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "NVDA",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "QCOM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "AMAT",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 15.8,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China cites ['b95b3dbdd602a9ae', 'f9dbbba565b7db07', 'c5f0288bb3e34fa5'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China names ['ON'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China cites ['f9dbbba565b7db07', 'c5f0288bb3e34fa5'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 7, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count ON China, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 39338,
+   "output_tokens": 600,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "ROHM",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "ROHM",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1A"
+     }
+    }
+   ],
+   "latency_s": 18.7,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China cites ['b95b3dbdd602a9ae', 'c5f0288bb3e34fa5'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China names ['ON'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China cites ['c5f0288bb3e34fa5'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 5, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count ON China, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2017,
+   "output_tokens": 154,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT c.object AS competitor\nFROM claims c\nJOIN companies co ON co.id = c.object\nWHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1;"
+     }
+    }
+   ],
+   "latency_s": 3.6,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 46507,
+   "output_tokens": 590,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5f0288bb3e34fa5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "684a02c709761c4d"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "QCOM",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 17.6,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China cites ['c5f0288bb3e34fa5'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China cites ['b470727d7bf6d934'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan cites ['684a02c709761c4d'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count ON China, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 46677,
+   "output_tokens": 876,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1A"
+     }
+    }
+   ],
+   "latency_s": 22.8,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China cites ['c5f0288bb3e34fa5'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 5, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China cites ['b470727d7bf6d934', 'ddff9dffea5c71b4'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 7, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan cites ['684a02c709761c4d'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count ON China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 50405,
+   "output_tokens": 501,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5f0288bb3e34fa5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "684a02c709761c4d"
+     }
+    }
+   ],
+   "latency_s": 17.3,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count ON China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 5993,
+   "output_tokens": 1366,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Step 1: Find Wolfspeed's named competitors in its 10-K that are in the dataset\nSELECT DISTINCT c.object AS competitor\nFROM claims c\nJOIN companies co ON co.id = c.object\nWHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Step 2: For each competitor, find their subsidiaries in China or Taiwan from their Exhibit 21\nSELECT c.subject AS company, c.object AS jurisdiction, COUNT(*) AS n\nFROM claims c\nJOIN companies co ON co.id = c.subject\nWHERE c.relation = 'has_subsidiary_in' AND c.object IN ('China', 'Taiwan') AND co.in_dataset = 1\nAND c.subject IN (\n  SELECT DISTINCT c2.object\n  FROM claims c2\n  JOIN companies co2 ON co2.id = c2.object\n  WHERE c2.subject = 'WOLF' AND c2.relation = 'names_as_competitor' AND co2.in_dataset = 1\n)\nGROUP BY c.subject, c.object\nORDER BY c.subject, c.object;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Step 3: Count how many competitors have subsidiaries in China and Taiwan respectively\nSELECT c.object AS jurisdiction, COUNT(DISTINCT c.subject) AS rivals_with_subsidiaries\nFROM claims c\nJOIN companies co ON co.id = c.subject\nWHERE c.relation = 'has_subsidiary_in' AND c.object IN ('China', 'Taiwan') AND co.in_dataset = 1\nAND c.subject IN (\n  SELECT DISTINCT c2.object\n  FROM claims c2\n  JOIN companies co2 ON co2.id = c2.object\n  WHERE c2.subject = 'WOLF' AND c2.relation = 'names_as_competitor' AND co2.in_dataset = 1\n)\nGROUP BY c.object;"
+     }
+    }
+   ],
+   "latency_s": 18.9,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "coder",
+     "message": "Your answer did not validate: 1 validation error for CoderOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"computations\":[{\"purpo...[],\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 3,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 3853,
+   "output_tokens": 518,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT c.object AS competitor\nFROM claims c\nJOIN companies co ON co.id = c.object\nWHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1;"
+     }
+    }
+   ],
+   "latency_s": 8.6,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 53346,
+   "output_tokens": 501,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5f0288bb3e34fa5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "684a02c709761c4d"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 20.4,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count ON China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 52952,
+   "output_tokens": 550,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "WOLF",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b95b3dbdd602a9ae"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5f0288bb3e34fa5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Exhibit 21",
+      "company": "AMD",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "b470727d7bf6d934"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "684a02c709761c4d"
+     }
+    }
+   ],
+   "latency_s": 21.7,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China cites ['c5f0288bb3e34fa5', 'b470727d7bf6d934'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries China names ['ON', 'AMD'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China cites ['c5f0288bb3e34fa5'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 7, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China cites ['b470727d7bf6d934'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries Taiwan cites ['b470727d7bf6d934', '684a02c709761c4d'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "finding rivals_with_subsidiaries Taiwan names ['AMD'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan cites ['684a02c709761c4d'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count AMD Taiwan gives the count 1, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 3407,
+   "output_tokens": 417,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 6.7,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count ON China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD China",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD China, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding rivals_with_subsidiaries Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding rivals_with_subsidiaries Taiwan, which doesn't exist."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding subsidiary_count AMD Taiwan",
+     "agent": "reviewer",
+     "message": "A verdict targets finding subsidiary_count AMD Taiwan, which doesn't exist."
+    }
+   ]
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t30",
+   "split": "dev",
+   "brief": "rival_geography",
+   "companies": [
+    "WOLF"
+   ],
+   "question": "Which of the companies Wolfspeed names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+   "constraints": [
+    {
+     "kind": "jurisdictions",
+     "values": [
+      "China",
+      "Taiwan"
+     ]
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find the competitors Wolfspeed names in its 10-K that are in the dataset.",
+      "sql": "SELECT DISTINCT c.object AS competitor\nFROM claims c\nJOIN companies co ON co.id = c.object\nWHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding rivals_with_subsidiaries China",
+      "status": "unsupported",
+      "reason": "The finding names ON Semiconductor as a competitor with subsidiaries in China but does not cite any computation or claim from the case file that shows ON as a competitor named by Wolfspeed or its subsidiaries in China.",
+      "fix": "Provide a computation or claim from the case file that supports ON Semiconductor as a competitor named by Wolfspeed and having subsidiaries in China, or remove ON Semiconductor from the companies list."
+     },
+     {
+      "target": "finding subsidiary_count ON China",
+      "status": "unsupported",
+      "reason": "The finding gives a count of 7 subsidiaries in China for ON Semiconductor but does not cite any computation or claim from the case file that supports this count.",
+      "fix": "Provide a computation or claim from the case file that supports the count of ON Semiconductor subsidiaries in China or remove this finding."
+     }
+    ],
+    "findings": [
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "China",
+      "statement": "Wolfspeed names ON Semiconductor Corporation among its competitors in its 10-K, and ON Semiconductor has subsidiaries in China according to its Exhibit 21.",
+      "companies": [
+       "ON"
+      ],
+      "count": null,
+      "supported_by": [
+       "b95b3dbdd602a9ae",
+       "c5f0288bb3e34fa5"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "ON",
+      "jurisdiction": "China",
+      "statement": "ON Semiconductor has 5 subsidiaries in China according to its Exhibit 21, including Fairchild Semiconductor (Suzhou) Co., Ltd., Fairchild Semiconductor Technology (Beijing) Co., Ltd., Fairchild Semiconductor Technology (Shanghai) Co., Ltd., Leshan-Phoenix Semiconductor Company Limited, and ON Semiconductor (Shenzhen) Limited.",
+      "companies": [],
+      "count": 5,
+      "supported_by": [
+       "c5f0288bb3e34fa5"
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "coder",
+    "round": 2,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q2",
+      "purpose": "Find the competitors Wolfspeed names in its 10-K that are in the dataset.",
+      "sql": "SELECT DISTINCT c.object AS competitor\nFROM claims c\nJOIN companies co ON co.id = c.object\nWHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 2,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding rivals_with_subsidiaries China",
+      "status": "unsupported",
+      "reason": "No computation or claim in the case file shows which competitors Wolfspeed names that have subsidiaries in China; the competitors list is missing.",
+      "fix": "Provide a computation or claim listing Wolfspeed's named competitors in the dataset, then provide computations of their subsidiaries in China."
+     },
+     {
+      "target": "finding subsidiary_count ON China",
+      "status": "unsupported",
+      "reason": "The count of ON Semiconductor subsidiaries in China is given but no computation or claim in the case file supports this count or cites the Exhibit 21 passage.",
+      "fix": "Provide a computation or claim from the case file that supports the count of ON Semiconductor subsidiaries in China or remove this finding."
+     },
+     {
+      "target": "finding subsidiary_count AMD China",
+      "status": "unsupported",
+      "reason": "The count of AMD subsidiaries in China is given but no computation or claim in the case file supports this count or cites the Exhibit 21 passages.",
+      "fix": "Provide a computation or claim from the case file that supports the count of AMD subsidiaries in China or remove this finding."
+     },
+     {
+      "target": "finding subsidiary_count AMD Taiwan",
+      "status": "unsupported",
+      "reason": "The count of AMD subsidiaries in Taiwan is given but no computation or claim in the case file supports this count or cites the Exhibit 21 passage.",
+      "fix": "Provide a computation or claim from the case file that supports the count of AMD subsidiaries in Taiwan or remove this finding."
+     }
+    ],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 3,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q3",
+      "purpose": "Find the competitors Wolfspeed names in its 10-K that are in the dataset.",
+      "sql": "SELECT DISTINCT c.object AS competitor\nFROM claims c\nJOIN companies co ON co.id = c.object\nWHERE c.subject = 'WOLF' AND c.relation = 'names_as_competitor' AND co.in_dataset = 1;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q4",
+      "purpose": "For each competitor Wolfspeed names in its 10-K that is in the dataset, find how many subsidiaries they have in China or Taiwan from their Exhibit 21.",
+      "sql": "SELECT c.subject AS company, c.object AS jurisdiction, COUNT(*) AS n\nFROM claims c\nJOIN companies co ON co.id = c.subject\nWHERE c.relation = 'has_subsidiary_in' AND c.object IN ('China', 'Taiwan') AND co.in_dataset = 1\nAND c.subject IN (\n  SELECT DISTINCT c2.object\n  FROM claims c2\n  JOIN companies co2 ON co2.id = c2.object\n  WHERE c2.subject = 'WOLF' AND c2.relation = 'names_as_competitor' AND co2.in_dataset = 1\n)\nGROUP BY c.subject, c.object\nORDER BY c.subject, c.object;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q5",
+      "purpose": "Count how many competitors Wolfspeed names have subsidiaries in China and Taiwan respectively.",
+      "sql": "SELECT c.object AS jurisdiction, COUNT(DISTINCT c.subject) AS rivals_with_subsidiaries\nFROM claims c\nJOIN companies co ON co.id = c.subject\nWHERE c.relation = 'has_subsidiary_in' AND c.object IN ('China', 'Taiwan') AND co.in_dataset = 1\nAND c.subject IN (\n  SELECT DISTINCT c2.object\n  FROM claims c2\n  JOIN companies co2 ON co2.id = c2.object\n  WHERE c2.subject = 'WOLF' AND c2.relation = 'names_as_competitor' AND co2.in_dataset = 1\n)\nGROUP BY c.object;",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 3,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding rivals_with_subsidiaries China",
+      "status": "unsupported",
+      "reason": "The finding names ON Semiconductor and AMD as competitors with subsidiaries in China but does not cite any computation or claim from the case file that shows ON or AMD as competitors named by Wolfspeed or their subsidiaries in China.",
+      "fix": "Provide a computation or claim from the case file that supports ON Semiconductor and AMD as competitors named by Wolfspeed and having subsidiaries in China, or remove them from the companies list."
+     },
+     {
+      "target": "finding subsidiary_count ON China",
+      "status": "unsupported",
+      "reason": "The finding gives a count of 7 subsidiaries in China for ON Semiconductor but does not cite any computation or claim from the case file that supports this count.",
+      "fix": "Provide a computation or claim from the case file that supports the count of ON Semiconductor subsidiaries in China or remove this finding."
+     },
+     {
+      "target": "finding subsidiary_count AMD China",
+      "status": "unsupported",
+      "reason": "The finding gives a count of 6 subsidiaries in China for AMD but does not cite any computation or claim from the case file that supports this count.",
+      "fix": "Provide a computation or claim from the case file that supports the count of AMD subsidiaries in China or remove this finding."
+     },
+     {
+      "target": "finding rivals_with_subsidiaries Taiwan",
+      "status": "unsupported",
+      "reason": "The finding names AMD as a competitor with subsidiaries in Taiwan but does not cite any computation or claim from the case file that shows AMD as a competitor named by Wolfspeed or its subsidiaries in Taiwan.",
+      "fix": "Provide a computation or claim from the case file that supports AMD as a competitor named by Wolfspeed and having subsidiaries in Taiwan, or remove it from the companies list."
+     },
+     {
+      "target": "finding subsidiary_count AMD Taiwan",
+      "status": "unsupported",
+      "reason": "The finding gives a count of 1 subsidiary in Taiwan for AMD but does not cite any computation or claim from the case file that supports this count.",
+      "fix": "Provide a computation or claim from the case file that supports the count of AMD subsidiaries in Taiwan or remove this finding."
+     }
+    ],
+    "findings": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,791 @@
+{
+ "task": "t20",
+ "arm": "typed",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.0,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 0.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 191619,
+ "output_tokens": 9082,
+ "cost_usd": 0.0912,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 93035,
+   "output_tokens": 1756,
+   "calls": 15,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "e5b683400bed1b04"
+     }
+    }
+   ],
+   "latency_s": 38.6,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c6",
+     "agent": "researcher",
+     "message": "c6's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 8285,
+   "output_tokens": 1325,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    }
+   ],
+   "latency_s": 20.0,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: c6 supersedes c6, which does not exist"
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 22254,
+   "output_tokens": 2696,
+   "calls": 4,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": "1"
+     }
+    }
+   ],
+   "latency_s": 39.2,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "researcher",
+     "message": "Your answer did not validate: 1 validation error for ResearcherOut\n  Invalid JSON: trailing characters at line 2 column 1 [type=json_invalid, input_value='{\"claims\":[{\"relation\":\"...\" ,\"supersedes\":null}]}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 8017,
+   "output_tokens": 1038,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find suppliers of LSCC\nWITH lscc_suppliers AS (\n  SELECT DISTINCT c.subject AS supplier\n  FROM claims c\n  JOIN companies comp ON comp.id = c.subject\n  WHERE c.object = 'LSCC'\n    AND c.relation = 'supplies'\n    AND comp.in_dataset = 1\n    AND c.kind = 'filing'\n    AND c.subsidiary = 0\n    AND c.subject NOT LIKE '%joint venture%'\n),\n-- Find suppliers of NVDA\nnvda_suppliers AS (\n  SELECT DISTINCT c.subject AS supplier\n  FROM claims c\n  JOIN companies comp ON comp.id = c.subject\n  WHERE c.object = 'NVDA'\n    AND c.relation = 'supplies'\n    AND comp.in_dataset = 1\n    AND c.kind = 'filing'\n    AND c.subsidiary = 0\n    AND c.subject NOT LIKE '%joint venture%'\n)\n-- Find intersection\nSELECT lscc_suppliers.supplier AS company\nFROM lscc_suppliers\nINNER JOIN nvda_suppliers ON lscc_suppliers.supplier = nvda_suppliers.supplier\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH lscc_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'LSCC'\n    AND relation = 'supplies'\n    AND kind = 'filing'\n    AND subsidiary = 0\n    AND subject NOT LIKE '%joint venture%'\n),\nnvda_suppliers AS (\n  SELECT DISTINCT subject AS supplier\n  FROM claims\n  WHERE object = 'NVDA'\n    AND relation = 'supplies'\n    AND kind = 'filing'\n    AND subsidiary = 0\n    AND subject NOT LIKE '%joint venture%'\n)\nSELECT lscc_suppliers.supplier AS company\nFROM lscc_suppliers\nINNER JOIN nvda_suppliers ON lscc_suppliers.supplier = nvda_suppliers.supplier\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find suppliers of LSCC\nSELECT DISTINCT subject AS supplier\nFROM claims\nWHERE object = 'LSCC'\n  AND relation = 'supplies'\n  AND kind = 'filing'\n  AND subsidiary = 0\n  AND subject NOT LIKE '%joint venture%';"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subject AS supplier\nFROM claims\nWHERE object = 'LSCC'\n  AND relation = 'supplies'\n  AND kind = 'filing'\n  AND subsidiary = 0\n  AND subject NOT LIKE '%joint venture%'\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "SELECT DISTINCT subject AS supplier\nFROM claims\nWHERE object = 'NVDA'\n  AND relation = 'supplies'\n  AND kind = 'filing'\n  AND subsidiary = 0\n  AND subject NOT LIKE '%joint venture%'\nLIMIT 50;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Check if there are any claims with relation 'supplies' for LSCC or NVDA\nSELECT DISTINCT relation, subject, object\nFROM claims\nWHERE (object = 'LSCC' OR object = 'NVDA')\n  AND relation = 'supplies'\nLIMIT 50;"
+     }
+    }
+   ],
+   "latency_s": 21.0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 15295,
+   "output_tokens": 253,
+   "calls": 5,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "e5b683400bed1b04"
+     }
+    }
+   ],
+   "latency_s": 8.2,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers cites ['a618173300dbc122', 'e5b683400bed1b04'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['LSCC', 'NVDA'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 8196,
+   "output_tokens": 212,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 5.4,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers cites ['a618173300dbc122', 'e5b683400bed1b04'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['LSCC', 'NVDA'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 2107,
+   "output_tokens": 204,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 6.0,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['LSCC', 'NVDA'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    },
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "A verdict targets finding shared_suppliers, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2304,
+   "output_tokens": 447,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH lscc_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'LSCC' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'), nvda_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'NVDA' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%') SELECT lscc_suppliers.subject AS company FROM lscc_suppliers INNER JOIN nvda_suppliers ON lscc_suppliers.subject = nvda_suppliers.subject"
+     }
+    }
+   ],
+   "latency_s": 7.9,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 8814,
+   "output_tokens": 155,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 4.8,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers cites ['a618173300dbc122', 'e5b683400bed1b04'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['LSCC', 'NVDA'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 9360,
+   "output_tokens": 155,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "NVDA",
+      "form": "10-K",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 6.2,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers cites ['a618173300dbc122', 'e5b683400bed1b04'], which aren't in the case file."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "finding shared_suppliers names ['LSCC', 'NVDA'], which none of its sources contains. Cite the computation or claim that shows them, or drop them."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 2,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 2493,
+   "output_tokens": 113,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.5,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "A verdict targets finding shared_suppliers, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2970,
+   "output_tokens": 447,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH lscc_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'LSCC' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'), nvda_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'NVDA' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%') SELECT lscc_suppliers.subject AS company FROM lscc_suppliers INNER JOIN nvda_suppliers ON lscc_suppliers.subject = nvda_suppliers.subject"
+     }
+    }
+   ],
+   "latency_s": 7.8,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2749,
+   "output_tokens": 94,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.1,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "A verdict targets finding shared_suppliers, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 2871,
+   "output_tokens": 93,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.2,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "shared_suppliers",
+     "agent": "reviewer",
+     "message": "A verdict targets shared_suppliers, which doesn't exist."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 3,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 2869,
+   "output_tokens": 94,
+   "calls": 1,
+   "tool_calls": [],
+   "latency_s": 2.4,
+   "issues": [
+    {
+     "check": "unknown_id",
+     "target": "finding shared_suppliers",
+     "agent": "reviewer",
+     "message": "A verdict targets finding shared_suppliers, which doesn't exist."
+    }
+   ]
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t20",
+   "split": "dev",
+   "brief": "shared_suppliers",
+   "companies": [
+    "LSCC",
+    "NVDA"
+   ],
+   "question": "Which suppliers do Lattice and NVIDIA both buy from, according to the filings?",
+   "constraints": [
+    {
+     "kind": "exclude_joint_ventures",
+     "values": []
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find suppliers of LSCC from filings, excluding joint ventures and subsidiaries.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE object = 'LSCC' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q2",
+      "purpose": "Find suppliers of NVDA from filings, excluding joint ventures and subsidiaries.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE object = 'NVDA' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q3",
+      "purpose": "Find suppliers that both LSCC and NVDA buy from, excluding joint ventures and subsidiaries.",
+      "sql": "WITH lscc_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'LSCC' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'), nvda_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'NVDA' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%') SELECT lscc_suppliers.subject AS company FROM lscc_suppliers INNER JOIN nvda_suppliers ON lscc_suppliers.subject = nvda_suppliers.subject",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding shared_suppliers",
+      "status": "unsupported",
+      "reason": "The finding cites sources 'a618173300dbc122' and 'e5b683400bed1b04' which are not present in the case file, and it names companies 'LSCC' and 'NVDA' without citing any computation or claim from the case file that supports the statement.",
+      "fix": "Use only computations or claims from the case file to support the finding, or drop the unsupported parts."
+     }
+    ],
+    "findings": [
+     {
+      "measure": "shared_suppliers",
+      "subject": null,
+      "jurisdiction": null,
+      "statement": "According to the available filings data, there is no evidence of any suppliers that both Lattice Semiconductor (LSCC) and NVIDIA (NVDA) buy from, as no suppliers are listed for either company in the claims or computations provided.",
+      "companies": [
+       "LSCC",
+       "NVDA"
+      ],
+      "count": null,
+      "supported_by": [
+       "q1",
+       "q2",
+       "q3"
+      ]
+     }
+    ]
+   },
+   {
+    "agent": "coder",
+    "round": 2,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q4",
+      "purpose": "Find suppliers of LSCC from filings, excluding joint ventures and subsidiaries.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE object = 'LSCC' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q5",
+      "purpose": "Find suppliers of NVDA from filings, excluding joint ventures and subsidiaries.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE object = 'NVDA' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q6",
+      "purpose": "Find suppliers that both LSCC and NVDA buy from, excluding joint ventures and subsidiaries.",
+      "sql": "WITH lscc_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'LSCC' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'), nvda_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'NVDA' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%') SELECT lscc_suppliers.subject AS company FROM lscc_suppliers INNER JOIN nvda_suppliers ON lscc_suppliers.subject = nvda_suppliers.subject",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 2,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding shared_suppliers",
+      "status": "unsupported",
+      "reason": "The finding cites sources 'a618173300dbc122' and 'e5b683400bed1b04' which are not present in the case file, and it names companies 'LSCC' and 'NVDA' without citing any computation or claim from the case file that supports the statement.",
+      "fix": "Use only computations or claims from the case file to support the finding, or drop the unsupported parts."
+     }
+    ],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 3,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q7",
+      "purpose": "Find suppliers of LSCC from filings, excluding joint ventures and subsidiaries.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE object = 'LSCC' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q8",
+      "purpose": "Find suppliers of NVDA from filings, excluding joint ventures and subsidiaries.",
+      "sql": "SELECT DISTINCT subject AS company FROM claims WHERE object = 'NVDA' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     },
+     {
+      "id": "q9",
+      "purpose": "Find suppliers that both LSCC and NVDA buy from, excluding joint ventures and subsidiaries.",
+      "sql": "WITH lscc_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'LSCC' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%'), nvda_suppliers AS (SELECT DISTINCT subject FROM claims WHERE object = 'NVDA' AND relation = 'supplies' AND kind = 'filing' AND subsidiary = 0 AND subject NOT LIKE '%joint venture%') SELECT lscc_suppliers.subject AS company FROM lscc_suppliers INNER JOIN nvda_suppliers ON lscc_suppliers.subject = nvda_suppliers.subject",
+      "uses_claims": [],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 3,
+    "claims": [],
+    "computations": [],
+    "verdicts": [
+     {
+      "target": "finding shared_suppliers",
+      "status": "unsupported",
+      "reason": "No suppliers of LSCC or NVDA were found in the claims or computations in the case file, so the overlap cannot be determined or supported.",
+      "fix": "Research and extract suppliers of LSCC and NVDA from their latest 10-K filings, excluding joint ventures and subsidiaries, then find the intersection to identify shared suppliers."
+     }
+    ],
+    "findings": []
+   }
+  ]
+ }
+}
