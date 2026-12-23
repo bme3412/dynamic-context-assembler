@@ -47,10 +47,13 @@ CREATE TABLE IF NOT EXISTS graphrag.edges (
     dst_id           bigint NOT NULL REFERENCES graphrag.entities (id),
     props            jsonb NOT NULL DEFAULT '{}',  -- officer title, subsidiary jurisdiction, ...
     evidence         text,                         -- the quoted span the extractor gave
-    source_chunk_id  text NOT NULL REFERENCES graphrag.chunks (id),
-    -- The same fact from two chunks is kept twice: both are citations.
-    UNIQUE (src_id, rel, dst_id, source_chunk_id)
+    source_chunk_id  text NOT NULL REFERENCES graphrag.chunks (id)
 );
+-- The same fact from two chunks is kept twice: both are citations. A supply link of two kinds from one chunk
+-- (Samsung is Qualcomm's foundry and its memory supplier) is two facts, so the kind is part of the key.
+ALTER TABLE graphrag.edges DROP CONSTRAINT IF EXISTS edges_src_id_rel_dst_id_source_chunk_id_key;
+CREATE UNIQUE INDEX IF NOT EXISTS edges_fact_key
+    ON graphrag.edges (src_id, rel, dst_id, source_chunk_id, (coalesce(props->>'kind', '')));
 -- One hop in either direction is an index lookup.
 CREATE INDEX IF NOT EXISTS edges_src_rel ON graphrag.edges (src_id, rel);
 CREATE INDEX IF NOT EXISTS edges_dst_rel ON graphrag.edges (dst_id, rel);
@@ -70,3 +73,23 @@ CREATE TABLE IF NOT EXISTS graphrag.aliases (
     PRIMARY KEY (entity_id, alias)
 );
 CREATE INDEX IF NOT EXISTS aliases_lower ON graphrag.aliases (lower(alias));
+
+-- Views for querying, so a query names what it means instead of rebuilding it from src_id/dst_id
+-- (text-to-SQL read SUPPLIER_OF backwards and wrote recursive CTEs without RECURSIVE).
+-- Every supply link, one row per (supplier, customer, kind).
+CREATE OR REPLACE VIEW graphrag.supply AS
+SELECT DISTINCT src_id AS supplier_id, dst_id AS customer_id, props->>'kind' AS kind
+FROM graphrag.edges WHERE rel = 'SUPPLIER_OF';
+
+-- Every subsidiary of every company, nested ones included: a subsidiary of a subsidiary is listed under each
+-- ancestor, with its own jurisdiction.
+CREATE OR REPLACE VIEW graphrag.subsidiaries AS
+WITH RECURSIVE s AS (
+    SELECT dst_id AS parent_id, src_id AS subsidiary_id, props->>'jurisdiction' AS jurisdiction
+    FROM graphrag.edges WHERE rel = 'SUBSIDIARY_OF'
+    UNION
+    SELECT s.parent_id, e.src_id, e.props->>'jurisdiction'
+    FROM graphrag.edges e JOIN s ON e.dst_id = s.subsidiary_id
+    WHERE e.rel = 'SUBSIDIARY_OF'
+)
+SELECT DISTINCT parent_id, subsidiary_id, jurisdiction FROM s;

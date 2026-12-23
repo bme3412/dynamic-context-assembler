@@ -104,6 +104,13 @@ uv run python scripts/run_graph.py sql       # phase 7: text-to-SQL             
 uv run python scripts/run_graph.py graph-noresolve   # the resolution ablation
 uv run python scripts/graph_ceiling.py       # exact traversals, no model       -> results/graph_ceiling.md
 uv run python scripts/compare.py             # all modes and repeats            -> results/comparison.md
+uv run python scripts/extract_supply.py                  # second pass: supply links with a kind (~$0.40, cached)
+uv run python scripts/make_supply_questions.py           # supply questions: eval/supply_questions.jsonl (dev)
+                                                         #   and eval/supply_questions_heldout.jsonl
+uv run python scripts/run_baseline.py --questions supply_questions.jsonl --tag _supply
+uv run python scripts/run_graph.py sql --questions supply_questions.jsonl --tag _supply   # also: graph
+uv run python scripts/supply_ceiling.py [heldout]        # exact traversal, no model -> results/supply_ceiling*.md
+uv run python scripts/regrade.py results/x.jsonl --questions supply_questions.jsonl   # after a key correction
 ```
 
 `fetch.py` downloads, for each company in [`companies.txt`](companies.txt), the latest 10-K with its Exhibit 21,
@@ -321,16 +328,26 @@ chunk. One hop in either direction is an index lookup on `edges (src_id, rel)` o
 
 | | |
 |---|---:|
-| Companies | 1,599 (26 corpus filers, other listed companies with a CIK, subsidiaries by name) |
+| Companies | 1,581 (26 corpus filers, other listed companies with a CIK, subsidiaries by name) |
 | People | 400 |
-| Edges | 3,348: SUBSIDIARY_OF 1,195, DIRECTOR_OF 999, OFFICER_OF 628, AUDITED_BY 225, COMPETES_WITH 223, SUPPLIER_OF 56, CUSTOMER_OF 22 |
+| Edges | 3,372: SUBSIDIARY_OF 1,195, DIRECTOR_OF 999, OFFICER_OF 628, AUDITED_BY 225, COMPETES_WITH 223, SUPPLIER_OF 102 |
 
 **Companies** match a corpus filer first, then EDGAR's list of about 10,000 listed companies. The match uses the
-name with one spelling per legal suffix ('Corp' = 'Corporation'), then the ticker, then a short list of brand
-names ('onsemi', 'TI'). A mention that is the start of exactly one corpus name also matches ('MACOM Technology
+name with one spelling for every word of its trailing legal suffix ('Corp' = 'Corporation', 'Co., Ltd.' =
+'Company Limited'), then the ticker, then a short list of brand names ('onsemi', 'TI', 'TSMC'). A mention with a
+short form in brackets ('Taiwan Semiconductor Manufacturing Company (TSMC)') is tried without it, then as it. A mention that is the start of exactly one corpus name also matches ('MACOM Technology
 Solutions'). A subsidiary with its own legal suffix stays its own company: Broadcom Corporation is a subsidiary of
 Broadcom Inc. Subsidiaries are keyed by name and not scoped to their parent. Exhibit 21 nests them, so
 'Applied Materials Netherlands B.V.' is both a subsidiary and a parent, and both roles must land on one entity.
+
+**Suppliers and customers.** Until 2026-12-22 only the last word of a suffix was normalized, so EDGAR's
+'TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD' never met the 10-Ks' 'Company Limited', and TSMC was four unlisted
+companies with 1–5 edges each. It is now one listed company that 7 corpus companies name as a supplier. Unlisted
+companies outside Exhibit 21 merge by name without their suffix, plus a short alias list (Samsung Semiconductor
+→ Samsung Electronics, Foxconn → Hon Hai, ASE, SPIL): 38 supplier and customer entities became 27. Exhibit 21
+entities keep their strict keys. The rebuild left people, the 3-hop graph and the ceiling unchanged. A bare
+ticker resolves to a corpus company, or to another EDGAR listing only when it is that company's first word
+('ASML'): 'GF' for GlobalFoundries is the New Germany Fund's ticker, so 'GF' is a brand alias instead.
 
 **People** are blocked by surname, after folding accents and dropping honorifics, suffixes and degrees
 ('Henry Samueli, Ph.D.'). Full names merge when the given names fit: equal, an initial, a prefix, or a
@@ -384,7 +401,11 @@ varies). Mean F1, then the mean over runs. Full tables: [`results/comparison.md`
   3. the competitors' directors' other boards, plus the countries each company reached has subsidiaries in.
 - **Text-to-SQL** (`src/graphrag/text2sql.py`): the model sees the schema, the relation meanings, the 26 tickers
   and four example queries. It writes one SELECT, which runs in a read-only transaction with a 5-second
-  timeout, with one retry on error. The query's first column is the answer.
+  timeout, with one retry on error. The query's first column is the answer. *Since these runs the prompt
+  changed for the supply questions (see [Supply chain and geography](#supply-chain-and-geography)): it describes
+  the aliases table, the supply kinds and two views, allows extra columns, and has a fifth example. One run of
+  the new prompt on these 71 questions scored 0.76 (2-hop 0.97, 3-hop 0.86), against 0.70–0.74 here, so the
+  change cost nothing on them.*
 - **Ceiling** (`scripts/graph_ceiling.py`): a hand-written exact traversal per question type, run on the graph
   with no model. It's what a perfect query over this graph would return.
 
@@ -441,3 +462,98 @@ What the numbers say:
    extraction after about 3,700 questions, before counting the accuracy gain at 2 and 3 hops. All of phase 7's
    runs cost $1.45.
 
+## Supply chain and geography
+
+A second question set, for the questions an investor asks of this graph: who depends on TSMC, which rivals share
+a supplier, which competitors have subsidiaries in China. 31 development questions and 22 held-out ones, with a
+hand-labelled answer key. Over one day the text-to-SQL score on the held-out set went from 0.41 to 0.68 (mean of
+three runs, 0.65–0.74), and the graph's ceiling from 0.73 to 0.94. The held-out set was frozen and scored before
+any of the changes below, and only scored, never tuned on, after.
+
+### The answer key and the questions
+
+[`gold/supply.csv`](gold/supply.csv) has 70 supply links from 15 companies' 10-Ks, each with the sentence that
+states it: foundries, memory, assembly and test, contract manufacturers, one equipment supplier (ASML to Intel),
+and the customers and distributors a filing names. Anonymous customers ("Customer A") are left out. 67 were
+labelled from a keyword search of the 10-Ks; 3 were added after the supply extraction pass found them and each
+was checked against its sentence (KYEC tests Lattice's wafers; Samsung and Xiaomi are Qualcomm customers). The
+key is never read from the graph. Subsidiaries come from Exhibit 21 and competitors from `gold/competitors.csv`.
+
+`scripts/make_supply_questions.py` fills the same templates twice with different companies and countries:
+[`eval/supply_questions.jsonl`](eval/supply_questions.jsonl) (dev, used while fixing) and
+[`eval/supply_questions_heldout.jsonl`](eval/supply_questions_heldout.jsonl) (held out). Every answer is a set
+of companies with aliases ('TSMC', 'TSM'), graded by set F1.
+
+| Hops | Type | Example | Dev | Held out |
+|---:|---|---|---:|---:|
+| 1 | suppliers of | Which suppliers, foundries, memory makers, contract manufacturers or assembly and test providers does NVIDIA name in its 10-K? | 7 | 2 |
+| 1 | customers of a supplier | According to their filings, which companies in the corpus buy wafers, chips or services from TSMC? | 7 | 3 |
+| 1 | named customers | Which customers or distributors does Lam Research name in its 10-K? | 3 | 3 |
+| 1 | sells to | Which companies in the corpus name TSMC as a customer? | 3 | 3 |
+| 1 | shared supplier, two countries | Which suppliers are named by both NVIDIA and Qualcomm? | 2 | 3 |
+| 2 | competitors that use a supplier | Which of the companies NVIDIA names as competitors in its 10-K use TSMC? | 3 | 3 |
+| 2 | competitors with a subsidiary in a country | Which of the companies Skyworks names as competitors in its 10-K have a subsidiary in China? | 3 | 3 |
+| 2 | other supply + geography | Which companies in the corpus name one of NVIDIA's foundries as a customer? | 3 | 2 |
+
+### What changed
+
+1. **Supplier names resolve** (see [The graph](#the-graph)). TSMC was four unlisted companies; it is one listed
+   company now.
+2. **Supply links point one way.** The general pass writes "KLA's customer TSMC" as CUSTOMER_OF and "NVIDIA's
+   foundry TSMC" as SUPPLIER_OF; both are stored as SUPPLIER_OF (supplier → customer).
+3. **A second extraction pass for supply links** (`src/graphrag/extract_supply.py`, $0.39). It reads the 858
+   10-K chunks that use supply words (chosen without company names) and returns links with a kind: foundry,
+   memory, assembly_test, contract_manufacturer, equipment, materials, components, customer, distributor. In those
+   chunks it replaces the general pass's supply links. Two rules in code: a description is not a name ("one
+   direct customer", "a limited number of large customers": the prompt forbids them and the model still wrote
+   them), and the company on the other side of the filer must be named in the evidence (dropped 'Customer A'
+   for AMD and Broadcom, which the sentences never say). A supply link of two kinds from one passage (Samsung is
+   Qualcomm's foundry and memory supplier) is two edges: the kind is part of the edge's unique key.
+4. **Text-to-SQL.** The prompt describes the aliases table, the supply kinds ("suppliers" means every kind;
+   never filter names on 'foundry') and two views, `supply(supplier_id, customer_id, kind)` and
+   `subsidiaries(parent_id, subsidiary_id, jurisdiction)` with nesting flattened, so a query neither reads
+   SUPPLIER_OF backwards nor needs a recursive CTE. It returns every column, and a query cut off at the output
+   limit counts as a failed attempt instead of crashing the run.
+
+**The graph's supply links against the key:** precision 1.00 and recall 0.99 for named companies (before the
+second pass: 0.91 and 0.87). The one miss is SMIC, which makes some of Microchip's products. Six links name no
+company the key can check: Intel's and Marvell's "Customer A"-style placeholders.
+
+### Results
+
+Mean F1. "After" is the mean of three runs, with the range of single runs; "before" is one run, regraded
+against the corrected key (`scripts/regrade.py`, no model calls). RAG neither reads the graph nor changed, so its
+three runs serve as both.
+
+| Mode | Dev before | Dev after | **Held out before** | **Held out after** |
+|---|---:|---:|---:|---:|
+| Hybrid RAG | 0.50 (0.48–0.52) | = | 0.40 (0.40–0.40) | = |
+| Local graph search | 0.52 | 0.56 (0.54–0.58) | 0.33 | 0.44 (0.42–0.44) |
+| Text-to-SQL | 0.41 | 0.82 (0.78–0.87) | **0.41** | **0.68 (0.65–0.74)** |
+| *Ceiling: exact traversal, no model* | *0.90* | *0.99* | *0.73* | *0.94* |
+
+Files: `results/{baseline_k10,graph,sql}_supply.*` (dev before; RAG with `_r2`, `_r3`),
+`results/graph_supply_v2*` and `results/sql_supply_v3*` (dev after), `results/*_heldout_before*` and
+`results/*_heldout_after*`, `results/supply_ceiling*`. `results/sql_supply_v2.*` is the run between: kinds
+described, no views (0.71). The grader accepts a name with a ticker in brackets ('NVIDIA CORP (NVDA)', graph
+search's habit); it changed one graph-search question per dev run and no grade on the first 71 questions.
+
+What the numbers say:
+
+1. **Text-to-SQL is now the best method here, as on the 3-hop board questions**, and on the held-out set by a
+   wide margin (0.68 against RAG's 0.40). Most of the gain came from the schema, not the model: describing the
+   kinds took one dev run from 0.41 to 0.71, and two views with plain column names to 0.87 with no failed
+   queries (0.82 over three runs).
+2. **The extraction pass mattered as much as the query.** It lifted the ceiling from 0.73 to 0.94 on held-out
+   questions, mostly by reading customer lists the general pass skipped (Lam Research's four significant
+   customers).
+3. **Held-out lags dev (0.68 against 0.82)** after the prompt was developed on dev. In the first run two
+   held-out misses were the graph's (SMIC; Marvell's subsidiaries in Taiwan) and five were query errors, such as
+   missing NVIDIA as an SK hynix customer, that were left untuned.
+4. **Graph search gains less** (0.33 to 0.44): it hands the model the right facts (97% of 2-hop answers are in
+   them) and the model still fumbles the join, as on the first question set.
+
+Caveats: the "before" columns are single runs. The held-out questions use the same
+templates as dev with different companies, so they test new instances, not new kinds of question. I knew which
+links the general pass had missed when I picked held-out parameters, so the held-out ceiling's rise is less
+blind than the method scores.

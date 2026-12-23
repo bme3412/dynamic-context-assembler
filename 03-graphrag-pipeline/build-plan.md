@@ -188,7 +188,7 @@ The QA score combines extraction errors, resolution errors and query errors, so 
 - **People:** normalize names (titles, middle initials, "Dr."), block on last name, merge when first names are compatible and the person is linked to the same company. Measure against owner CIKs.
 - Write with `INSERT … ON CONFLICT` against the unique constraints, so the load can be run again safely. Record every merged surface form in `aliases`.
 - **Ablation:** run the QA eval with no resolution (exact string match only) and with resolution. That shows how much multi-hop accuracy depends on resolution.
-- **Outcome (2026-12-22):** 1,599 companies, 400 people, 3,348 edges. Person resolution pair P 1.000 / R 0.998
+- **Outcome (2026-12-22):** 1,599 companies, 400 people, 3,348 edges; after the supplier-name fix the same day, 1,578 companies and 3,347 edges. Person resolution pair P 1.000 / R 0.998
   against Form 4 owner CIKs (exact strings: 1.000 / 0.611). All 14 gold interlocks recovered from the text, plus 4
   wrong ones (three bio-boundary misattributions, one former seat). The QA ablation with and without resolution
   moves to phase 7, where the query modes exist.

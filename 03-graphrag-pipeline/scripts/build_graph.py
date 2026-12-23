@@ -60,6 +60,10 @@ def main() -> int:
             props = {}
             if r.get("title"):
                 props["title"] = r["title"]
+            if r.get("kind"):
+                props["kind"] = r["kind"]             # from the supply pass: foundry, memory, customer, ...
+            if r.get("stated_as"):
+                props["stated_as"] = r["stated_as"]   # extracted as a customer, stored as supply
             if r.get("jurisdiction"):
                 props["jurisdiction"] = r["jurisdiction"]
                 props["jurisdiction_raw"] = r["jurisdiction_raw"]

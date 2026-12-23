@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { MODES, STATIC, type Meta } from "@/lib/api";
+import { MODES, SETS, STATIC, type Meta } from "@/lib/api";
 
-/** The 71 eval questions grouped by type, each with the three modes' F1 as small bars, and a box for a
- * question of your own. */
+/** The eval questions in two sets, grouped by type, each with the three modes' F1 as small bars, and a box
+ * for a question of your own. */
 export default function QuestionPicker({ meta, current, onPick, onAsk, busy }: {
   meta: Meta;
   current: string | null;
@@ -17,26 +17,34 @@ export default function QuestionPicker({ meta, current, onPick, onAsk, busy }: {
 
   return (
     <div>
-      <div className="qgroups">
-        {meta.types.map((t) => {
-          const qs = meta.questions.filter((q) => q.type === t.id);
-          const isOpen = open === t.id;
-          return (
-            <div key={t.id} className="qgroup">
-              <button className="qgh" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : t.id)}>
-                <span className="hops">{t.hops} link{t.hops === 1 ? "" : "s"}</span>
-                <span className="qgl">{t.label}</span>
-                <span className="muted small">{qs.length}</span>
-              </button>
-              {isOpen && (
-                <ul>
-                  {qs.map((q) => (
-                    <li key={q.id}>
-                      <button className="qitem" aria-current={q.id === current} onClick={() => onPick(q.id)}>
-                        <span>{q.text}</span>
-                        <span className="minibars" aria-label={MODES.map((m) => `${m.short} F1 ${q.f1[m.key].toFixed(2)}`).join(", ")}>
-                          {MODES.map((m) => (
-                            <i key={m.key} className={"m-" + m.key} style={{ height: `${Math.max(2, q.f1[m.key] * 18)}px` }} />
+      {SETS.map((set) => (
+        <div key={set.key} className="qset">
+        <h3 className="qseth">
+          {set.label} <span className="muted small">{meta.questions.filter((q) => q.set === set.key).length}</span>
+        </h3>
+        <div className="qgroups">
+          {meta.types.filter((t) => t.set === set.key).map((t) => {
+            const qs = meta.questions.filter((q) => q.type === t.id);
+            const isOpen = open === t.id;
+            return (
+              <div key={t.id} className="qgroup">
+                <button className="qgh" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : t.id)}>
+                  <span className="hops">{t.hops} link{t.hops === 1 ? "" : "s"}</span>
+                  <span className="qgl">{t.label}</span>
+                  <span className="muted small">{qs.length}</span>
+                </button>
+                {isOpen && (
+                  <ul>
+                    {qs.map((q) => (
+                      <li key={q.id}>
+                        <button className="qitem" aria-current={q.id === current} onClick={() => onPick(q.id)}>
+                          <span>
+                            {q.text}
+                            {q.heldout && <span className="tag">held out</span>}
+                          </span>
+                          <span className="minibars" aria-label={MODES.map((m) => `${m.short} F1 ${q.f1[m.key].toFixed(2)}`).join(", ")}>
+                            {MODES.map((m) => (
+                              <i key={m.key} className={"m-" + m.key} style={{ height: `${Math.max(2, q.f1[m.key] * 18)}px` }} />
                           ))}
                         </span>
                       </button>
@@ -48,8 +56,10 @@ export default function QuestionPicker({ meta, current, onPick, onAsk, busy }: {
           );
         })}
       </div>
+      </div>
+      ))}
       {STATIC ? (
-        <p className="help ownq">Asking your own question needs the API, so it runs locally; this demo shows the 71 measured questions.</p>
+        <p className="help ownq">Asking your own question needs the API, so it runs locally; this demo shows the measured questions.</p>
       ) : (
       <form
         className="ownq"

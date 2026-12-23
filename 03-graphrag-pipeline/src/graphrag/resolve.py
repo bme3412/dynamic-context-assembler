@@ -6,8 +6,11 @@ Companies
 - A corpus filer is matched first: by strict key, ticker, a short alias list for brand names that differ from
   the legal name ('onsemi'), and by loose key unless the mention is a subsidiary with a different legal
   suffix: 'Broadcom Corporation' is a subsidiary of Broadcom Inc., not Broadcom Inc.
-- Then EDGAR's list of listed companies, the same way. A company that matches nothing is keyed by its strict
-  name, scoped to its parent if it is a subsidiary.
+- Then EDGAR's list of listed companies, the same way. A mention with a parenthesised short form
+  ('Taiwan Semiconductor Manufacturing Company (TSMC)') is tried without it, then as the short form.
+- A company that matches nothing is keyed by its strict name. Unlisted companies named outside Exhibit 21
+  (suppliers, customers, competitors) are merged by loose key afterwards (`unlisted_key`), so 'Samsung
+  Electronics Co., Ltd.' and 'Samsung Electronics' are one supplier; subsidiaries keep their strict keys.
 
 People
 - Names are folded (accents, case), stripped of honorifics and suffixes, and blocked by surname.
@@ -38,7 +41,13 @@ LEGAL = {"inc", "corporation", "company", "limited", "llc", "plc", "nv", "bv", "
 # Brand names that differ from the legal name and that no rule derives. Kept short on purpose.
 BRAND_ALIASES = {"onsemi": "ON", "ti": "TXN", "adi": "ADI", "kla tencor": "KLAC", "nxp": "NXPI", "macom": "MTSI",
                  "amd": "AMD", "intel": "INTC", "nvidia": "NVDA", "qualcomm": "QCOM", "broadcom": "AVGO",
-                 "microchip": "MCHP", "lattice": "LSCC", "skyworks": "SWKS", "marvell": "MRVL", "micron": "MU"}
+                 "microchip": "MCHP", "lattice": "LSCC", "skyworks": "SWKS", "marvell": "MRVL", "micron": "MU",
+                 "tsmc": "TSM", "gf": "GFS"}
+# The same for suppliers and customers that are not listed on EDGAR: loose key -> the loose key they merge into.
+# Foxconn is Hon Hai's trade name; Samsung's chips are sold by Samsung Electronics, whatever the 10-K calls it.
+UNLISTED_ALIASES = {"samsung": "samsung electronics", "samsung semiconductor": "samsung electronics",
+                    "foxconn technology group": "hon hai precision industry", "foxconn": "hon hai precision industry",
+                    "ase": "advanced semiconductor engineering", "spil": "siliconware precision industries"}
 
 
 # --- companies ---------------------------------------------------------------------------------
@@ -49,9 +58,18 @@ def strict_key(name: str) -> str:
     s = fold(name).lower().replace("&", " and ")
     s = re.sub(r"\s*/[a-z]{2}/?$", "", s)
     s = " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
-    for k, v in SUFFIX_FORMS.items():
-        s = re.sub(rf"\b{k}$", v, s)
-    return s
+    # Every word of a trailing run of legal suffixes is spelled one way: 'Co., Ltd.' = 'Company Limited'.
+    tail: list[str] = []
+    while len(s.split()) > 1:
+        form = next((k for k in SUFFIX_FORMS if s.endswith(" " + k)), None)
+        if form:
+            s, word = s[: -len(form) - 1], SUFFIX_FORMS[form]
+        elif s.rsplit(" ", 1)[1] in LEGAL:
+            s, word = s.rsplit(" ", 1)
+        else:
+            break
+        tail.insert(0, word)
+    return " ".join([s, *tail])
 
 
 def loose_key(name: str) -> str:
@@ -94,13 +112,26 @@ class CompanyIndex:
 
     def resolve(self, name: str, is_subsidiary: bool = False) -> str | None:
         """An entity key for a listed company, or None."""
+        hit = self._resolve(name, is_subsidiary)
+        short = re.search(r"\(([^)]+)\)", name)
+        if hit is None and short and not is_subsidiary:
+            hit = self._resolve(re.sub(r"\s*\([^)]*\)", "", name), False) or self._resolve(short.group(1), False)
+        return hit
+
+    def _resolve(self, name: str, is_subsidiary: bool) -> str | None:
         sk, lk = strict_key(name), loose_key(name)
         if sk in self.by_strict:
             return self.by_strict[sk]
-        if lk in BRAND_ALIASES:
+        if lk in BRAND_ALIASES and BRAND_ALIASES[lk].lower() in self.by_ticker:
             return self.by_ticker[BRAND_ALIASES[lk].lower()]
-        if name.strip().isupper() and name.strip().lower() in self.by_ticker and len(name.strip()) <= 5:
-            return self.by_ticker[name.strip().lower()]
+        # A bare ticker: any corpus ticker, but another EDGAR ticker only when it is also the first word of that
+        # company's name ('ASML' -> ASML Holding N.V.). Short forms collide with other listings: 'GF' for
+        # GlobalFoundries is the New Germany Fund's ticker.
+        t = name.strip()
+        if t.isupper() and len(t) <= 5 and t.lower() in self.by_ticker:
+            key = self.by_ticker[t.lower()]
+            if t in self.corpus or loose_key(self.names[key]).split()[:1] == [t.lower()]:
+                return key
         cands = self.by_loose.get(lk, [])
         if not cands and len(lk.split()) >= 2:
             # 'MACOM Technology Solutions' for 'MACOM Technology Solutions Holdings, Inc.': a mention that is the
@@ -125,6 +156,12 @@ def company_key(index: CompanyIndex, name: str, parent: str | None = None) -> st
     if hit and not (parent and hit == parent):
         return hit
     return f"company:name:{strict_key(name)}"
+
+
+def unlisted_key(name: str) -> str:
+    """The key for an unlisted company outside Exhibit 21: its loose name, after the alias list."""
+    lk = loose_key(name)
+    return f"company:name:{UNLISTED_ALIASES.get(lk, lk)}"
 
 
 # --- people ------------------------------------------------------------------------------------

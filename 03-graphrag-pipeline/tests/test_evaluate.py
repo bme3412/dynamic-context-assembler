@@ -68,3 +68,21 @@ def test_score_counts_each_gold_once():
     assert s.false_positives == ["Dr. Lisa Su", "Mark Papermaster"]
     assert s.missed == ["Jean X. Hu"]
     assert round(s.precision, 3) == 0.333 and s.recall == 0.5
+
+
+def test_organization_aliases_count():
+    q = {"answer_kind": "organization",
+         "answer": [{"id": "org:tsmc", "name": "Taiwan Semiconductor Manufacturing Company Limited",
+                     "aliases": ["TSMC", "TSM"]},
+                    {"id": "org:samsung", "name": "Samsung Electronics Co., Ltd.", "aliases": ["Samsung"]}]}
+    s = score(q, ["TSMC", "SAMSUNG ELECTRONICS CO LTD", "Intel"], {}, {})
+    assert len(s.matched) == 2 and s.false_positives == ["Intel"]
+    assert score(q, ["TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD"], {}, {}).recall == 0.5
+
+
+def test_organization_answer_with_ticker_in_brackets():
+    q = {"answer_kind": "organization",
+         "answer": [{"id": "org:NVDA", "name": "NVIDIA Corp", "aliases": ["NVIDIA", "NVDA"]},
+                    {"id": "org:QCOM", "name": "Qualcomm Inc", "aliases": ["QCOM", "Qualcomm"]}]}
+    s = score(q, ["NVIDIA CORP (NVDA)", "QUALCOMM INC/DE (QCOM)", "Intel (INTC)"], {}, {})
+    assert len(s.matched) == 2 and s.false_positives == ["Intel (INTC)"]

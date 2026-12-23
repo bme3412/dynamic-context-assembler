@@ -25,12 +25,21 @@ export interface QuestionRef {
   type: string;
   hops: number;
   label: string;
+  /** "boards": the first 71 questions; "supply": supply chain and geography (dev, or held out). */
+  set: QuestionSet;
+  heldout: boolean;
   f1: Record<ModeKey, number>;
 }
 
+export type QuestionSet = "boards" | "supply";
+export const SETS: { key: QuestionSet; label: string }[] = [
+  { key: "boards", label: "Boards and subsidiaries" },
+  { key: "supply", label: "Supply chain and geography" },
+];
+
 export interface Meta {
   questions: QuestionRef[];
-  types: { id: string; label: string; hops: number }[];
+  types: { id: string; label: string; hops: number; set: QuestionSet }[];
   companies: { ticker: string; name: string; key: string }[];
   stats: { chunks: number; companies: number; people: number; edges: number; by_relation: Record<string, number> };
   model: string;
@@ -96,6 +105,9 @@ export interface ModeResult {
   attempts?: number;
   error?: string | null;
   n_rows?: number;
+  /** Every column the query returned; the first is the graded answer. Absent from runs saved before columns were kept. */
+  columns?: string[];
+  rows?: (string | number | boolean | null)[][];
 }
 
 export interface ChainLink {
@@ -115,6 +127,8 @@ export interface QuestionResult {
   type: string | null;
   label: string;
   hops: number | null;
+  set?: QuestionSet;
+  heldout?: boolean;
   gold: { answers: string[]; path: string; source: string } | null;
   seeds: Node[];
   modes: Record<ModeKey, ModeResult>;
@@ -166,6 +180,27 @@ export interface Comparison {
   modes: ModeRow[];
   routing: number; // mean F1 if 1-hop questions went to RAG and the rest to SQL (an oracle on hop count)
   types: { id: string; label: string; n: number; hops: number }[];
+  supply: SupplyComparison;
+}
+
+/** The supply and geography questions: dev and held out, each the mean over the stored runs. */
+export interface SupplyRow {
+  mode: ModeKey | "ceiling";
+  label: string;
+  runs: number;
+  dev: number;
+  heldout: number;
+  hop1: number;
+  hop2: number;
+  heldout_range?: [number, number];
+  by_type: Record<string, number>;
+}
+
+export interface SupplyComparison {
+  modes: SupplyRow[];
+  types: { id: string; label: string; n: number; hops: number }[];
+  n_dev: number;
+  n_heldout: number;
 }
 
 async function call<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {

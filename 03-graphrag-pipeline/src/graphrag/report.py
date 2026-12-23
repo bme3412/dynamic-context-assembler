@@ -25,7 +25,7 @@ def mentioned(gold: dict, kind: str, text: str, people: dict, companies: dict) -
     if kind == "company":
         c = companies[key]
         return f" {_norm(company_key(c['name']))} " in t or f" {c['ticker'].lower()} " in t
-    return f" {_norm(company_key(gold['name']))} " in t
+    return any(f" {_norm(company_key(n))} " in t for n in [gold["name"], *gold.get("aliases", [])])
 
 
 def report(rows: list[dict], title: str, method: str, context_label: str = "In context",

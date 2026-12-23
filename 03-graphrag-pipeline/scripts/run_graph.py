@@ -43,9 +43,11 @@ def main() -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--tag", default="", help="suffix for the results files, for repeated runs (e.g. _r2)")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--questions", default="questions.jsonl",
+                    help="question file in eval/, e.g. supply_questions.jsonl (use a --tag to keep results apart)")
     args = ap.parse_args()
 
-    questions = [json.loads(line) for line in (PROJECT_ROOT / "eval" / "questions.jsonl").open()]
+    questions = [json.loads(line) for line in (PROJECT_ROOT / "eval" / args.questions).open()]
     if args.only:
         questions = [q for q in questions if q["id"] in args.only]
     questions = questions[:args.limit]
@@ -78,7 +80,8 @@ def main() -> int:
                 retrieval_ms = 0
                 a = answer_sql(q["question"], conn, [f"{t} = {c['name']}" for t, c in sorted(corpus.items())])
                 context = "\n".join(e["name"] for e in a["answers"])
-                extra = {"sql": a["sql"], "error": a["error"], "attempts": len(a["attempts"]), "n_rows": a["n_rows"]}
+                extra = {"sql": a["sql"], "error": a["error"], "attempts": len(a["attempts"]), "n_rows": a["n_rows"],
+                         "columns": a["columns"], "rows": a["rows"]}
             preds = [e["name"] for e in a["answers"]]
             s = score(q, preds, people, companies)
             in_ctx = [x for x in q["answer"] if mentioned(x, q["answer_kind"], context, people, companies)]

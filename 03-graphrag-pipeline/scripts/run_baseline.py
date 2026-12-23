@@ -34,9 +34,11 @@ def main() -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--tag", default="", help="suffix for the results files, for repeated runs (e.g. _r2)")
     ap.add_argument("--only", nargs="*", help="question ids")
+    ap.add_argument("--questions", default="questions.jsonl",
+                    help="question file in eval/, e.g. supply_questions.jsonl (use a --tag to keep results apart)")
     args = ap.parse_args()
 
-    questions = [json.loads(line) for line in (PROJECT_ROOT / "eval" / "questions.jsonl").open()]
+    questions = [json.loads(line) for line in (PROJECT_ROOT / "eval" / args.questions).open()]
     if args.only:
         questions = [q for q in questions if q["id"] in args.only]
     questions = questions[:args.limit]

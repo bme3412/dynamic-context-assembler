@@ -1,7 +1,9 @@
 """What the front end needs, computed from the files the pipeline wrote.
 
 The 71 eval questions are served from the stored results (results/baseline_k10.jsonl, graph.jsonl, sql.jsonl:
-the first run of each mode), so browsing them costs nothing and shows exactly what was measured. A question
+the first run of each mode), so browsing them costs nothing and shows exactly what was measured. The 53 supply
+and geography questions (31 dev, 22 held out) come from the runs of the current graph and prompt (SUPPLY_RUNS),
+with the perfect query's answers from results/supply_ceiling*.jsonl. A question
 typed in is answered live by all three modes, which calls the OpenAI API.
 """
 
@@ -30,7 +32,25 @@ from .text2sql import answer_sql
 
 DATA, GOLD, RESULTS, EVAL = (PROJECT_ROOT / p for p in ("data", "gold", "results", "eval"))
 MODES = {"rag": "baseline_k10", "graph": "graph", "sql": "sql"}
-TYPE_LABELS = {
+# The stored run of each mode for the supply questions: dev set, then held out. RAG doesn't read the graph, so its
+# first runs stand; graph search and text-to-SQL are the runs after the supply pass and the prompt change.
+SUPPLY_RUNS = {"rag": ("baseline_k10_supply", "baseline_k10_heldout_before"),
+               "graph": ("graph_supply_v2", "graph_heldout_after"),
+               "sql": ("sql_supply_v3", "sql_heldout_after")}
+SUPPLY_TYPES = {  # id -> (label, source of the answer key)
+    "suppliers_of": ("Suppliers a company names", "hand-labelled 10-K supply sentences"),
+    "customers_of_supplier": ("Who buys from a supplier", "hand-labelled 10-K supply sentences"),
+    "named_customers": ("Customers a company names", "hand-labelled 10-K supply sentences"),
+    "sells_to": ("Who sells to a customer", "hand-labelled 10-K supply sentences"),
+    "shared_supplier": ("Suppliers two companies share", "hand-labelled 10-K supply sentences"),
+    "subsidiary_both": ("Subsidiaries in two countries", "Exhibit 21"),
+    "competitor_uses_supplier": ("Competitors that use a supplier", "hand-labelled competitors + supply sentences"),
+    "shared_supplier_competitors": ("Suppliers shared with competitors", "hand-labelled competitors + supply sentences"),
+    "sells_to_suppliers_foundry": ("Sellers to a company's foundries", "hand-labelled 10-K supply sentences"),
+    "competitor_subsidiary": ("Competitors with a subsidiary in a country", "hand-labelled competitors + Exhibit 21"),
+    "supplier_customer_subsidiary": ("A supplier's customers in a country", "supply sentences + Exhibit 21"),
+}
+TYPE_LABELS: dict[str, str] = {
     "board": "Board members", "officer": "CEO or CFO", "lookup_consultant": "Compensation consultant",
     "lookup_solicitor": "Proxy solicitor", "shared_director": "Shared board members",
     "officer_on_board": "Executives on other boards", "subsidiary": "Subsidiaries in a country",
@@ -66,9 +86,16 @@ def _jsonl(path):
 
 class Service:
     def __init__(self):
-        self.questions = _jsonl(EVAL / "questions.jsonl")
+        self.questions = [{**q, "set": "boards"} for q in _jsonl(EVAL / "questions.jsonl")]
+        for f, held in (("supply_questions.jsonl", False), ("supply_questions_heldout.jsonl", True)):
+            self.questions += [{**q, "set": "supply", "heldout": held} for q in _jsonl(EVAL / f)]
         self.qby = {q["id"]: q for q in self.questions}
         self.results = {m: {r["id"]: r for r in _jsonl(RESULTS / f"{f}.jsonl")} for m, f in MODES.items()}
+        for m, files in SUPPLY_RUNS.items():
+            for f in files:
+                self.results[m].update({r["id"]: r for r in _jsonl(RESULTS / f"{f}.jsonl")})
+        self.supply_ceiling = {r["id"]: r for f in ("supply_ceiling.jsonl", "supply_ceiling_heldout.jsonl")
+                               for r in _jsonl(RESULTS / f)}
         self.manifest = _jsonl(DATA / "manifest.jsonl")
         self.company_name = {r["ticker"]: r["company"] for r in self.manifest}
         self.chunks = {c["id"]: c for c in map(json.loads, (DATA / "chunks.jsonl").open())}
@@ -94,16 +121,18 @@ class Service:
     # --- metadata and comparison -------------------------------------------------------------
 
     def meta(self) -> dict:
-        qs = [{"id": q["id"], "text": q["question"], "type": q["type"], "hops": q["hops"],
-               "label": TYPE_LABELS[q["type"]], "f1": {m: round(self.results[m][q["id"]]["f1"], 2) for m in MODES}}
+        qs = [{"id": q["id"], "text": q["question"], "type": q["type"], "hops": q["hops"], "set": q["set"],
+               "heldout": q.get("heldout", False), "label": self._label(q["type"]),
+               "f1": {m: round(self.results[m][q["id"]]["f1"], 2) for m in MODES}}
               for q in self.questions]
         counts = defaultdict(int)
         for h, rel, t, c in {(e["head_key"], e["relation"], e["tail_key"], e["chunk_id"]) for e in self.g.edges}:
             counts[rel] += 1
         return {
             "questions": qs,
-            "types": [{"id": t, "label": TYPE_LABELS[t], "hops": next(q["hops"] for q in self.questions if q["type"] == t)}
-                      for t in TYPE_ORDER],
+            "types": [{"id": t, "label": self._label(t), "set": "boards" if t in TYPE_LABELS else "supply",
+                       "hops": next(q["hops"] for q in self.questions if q["type"] == t)}
+                      for t in [*TYPE_ORDER, *SUPPLY_TYPES]],
             "companies": [{"ticker": t, "name": pretty(c["name"]), "key": f"company:{c['cik']}"}
                           for t, c in sorted(self.g.corpus.items())],
             "stats": {"chunks": len(self.chunks), "companies": len({k for k in self.g.names if k.startswith("company:")}),
@@ -113,6 +142,10 @@ class Service:
             "model": SETTINGS.llm_model,
             "default": "q052",
         }
+
+    @staticmethod
+    def _label(t: str) -> str:
+        return TYPE_LABELS[t] if t in TYPE_LABELS else SUPPLY_TYPES[t][0]
 
     def comparison(self) -> dict:
         def runs(name):
@@ -125,8 +158,9 @@ class Service:
             return statistics.mean(xs) if xs else None  # unrounded: the page rounds once
 
         out = {"modes": [], "types": []}
+        boards = [q for q in self.questions if q["set"] == "boards"]
         ceil = {q["id"]: score(q, [self.g.name(k) for k in ceiling_keys(q, self.g)], self.people, self.companies).f1
-                for q in self.questions}
+                for q in boards}
         groups = {"hop1": lambda q: q["hops"] == 1 and not q["type"].startswith("lookup"),
                   "lookups": lambda q: q["type"].startswith("lookup"), "hop2": lambda q: q["hops"] == 2,
                   "hop3": lambda q: q["hops"] == 3, "all": lambda q: True}
@@ -145,18 +179,50 @@ class Service:
             out["modes"].append(row)
         crow = {"mode": "ceiling", "label": "Perfect query", "runs": 1}
         for gname, pred in groups.items():
-            crow[gname] = mean(ceil[q["id"]] for q in self.questions if pred(q))
-        crow["by_type"] = {t: mean(ceil[q["id"]] for q in self.questions if q["type"] == t) for t in TYPE_ORDER}
+            crow[gname] = mean(ceil[q["id"]] for q in boards if pred(q))
+        crow["by_type"] = {t: mean(ceil[q["id"]] for q in boards if q["type"] == t) for t in TYPE_ORDER}
         out["modes"].append(crow)
         rag_runs, sql_runs = runs("baseline_k10"), runs("sql")
 
         def f1(rs, qid):
             return statistics.mean(next(r["f1"] for r in run if r["id"] == qid) for run in rs)
 
-        out["routing"] = mean(f1(rag_runs, q["id"]) if q["hops"] == 1 else f1(sql_runs, q["id"]) for q in self.questions)
-        out["types"] = [{"id": t, "label": TYPE_LABELS[t], "n": sum(q["type"] == t for q in self.questions),
-                         "hops": next(q["hops"] for q in self.questions if q["type"] == t)} for t in TYPE_ORDER]
+        out["routing"] = mean(f1(rag_runs, q["id"]) if q["hops"] == 1 else f1(sql_runs, q["id"]) for q in boards)
+        out["types"] = [{"id": t, "label": TYPE_LABELS[t], "n": sum(q["type"] == t for q in boards),
+                         "hops": next(q["hops"] for q in boards if q["type"] == t)} for t in TYPE_ORDER]
+        out["supply"] = self._supply_comparison(runs, mean)
         return out
+
+    def _supply_comparison(self, runs, mean) -> dict:
+        """The supply questions by mode: dev and held out, each the mean over the stored runs (up to three)."""
+        supply = [q for q in self.questions if q["set"] == "supply"]
+        groups = {"dev": lambda q: not q["heldout"], "heldout": lambda q: q["heldout"],
+                  "hop1": lambda q: q["hops"] == 1, "hop2": lambda q: q["hops"] == 2}
+        labels = {"rag": "Search the filings", "graph": "Walk the graph", "sql": "Query the graph (SQL)"}
+        modes = []
+        for mode, (dev, held) in SUPPLY_RUNS.items():
+            n_dev, n_held = sum(not q["heldout"] for q in supply), sum(q["heldout"] for q in supply)
+            dev_runs = [r for r in runs(dev) if len(r) == n_dev]        # complete runs only
+            held_runs = [r for r in runs(held) if len(r) == n_held]
+            row = {"mode": mode, "label": labels[mode], "runs": min(len(dev_runs), len(held_runs))}
+            pairs = list(zip(dev_runs, held_runs))           # run i of dev with run i of held out
+            for g, pred in groups.items():
+                row[g] = mean(mean(r["f1"] for r in d + h if pred(self.qby[r["id"]])) for d, h in pairs)
+            held_means = [statistics.mean(r["f1"] for r in h) for h in held_runs]
+            row["heldout_range"] = [min(held_means), max(held_means)]
+            row["by_type"] = {t: mean(mean(r["f1"] for r in d + h if r["type"] == t) for d, h in pairs)
+                              for t in SUPPLY_TYPES}
+            modes.append(row)
+        crow = {"mode": "ceiling", "label": "Perfect query", "runs": 1}
+        for g, pred in groups.items():
+            crow[g] = mean(self.supply_ceiling[q["id"]]["f1"] for q in supply if pred(q))
+        crow["by_type"] = {t: mean(self.supply_ceiling[q["id"]]["f1"] for q in supply if q["type"] == t)
+                           for t in SUPPLY_TYPES}
+        modes.append(crow)
+        types = [{"id": t, "label": v[0], "n": sum(q["type"] == t for q in supply),
+                  "hops": next(q["hops"] for q in supply if q["type"] == t)} for t, v in SUPPLY_TYPES.items()]
+        return {"modes": modes, "types": types, "n_dev": sum(not q["heldout"] for q in supply),
+                "n_heldout": sum(q["heldout"] for q in supply)}
 
     # --- one question ------------------------------------------------------------------------
 
@@ -166,8 +232,10 @@ class Service:
             raise KeyError(qid)
         seeds = link(q["question"], self.g)
         hood = expand(self.g, seeds)
-        out = {"id": qid, "text": q["question"], "type": q["type"], "label": TYPE_LABELS[q["type"]], "hops": q["hops"],
-               "gold": {"answers": [a["name"] for a in q["answer"]], "path": q["gold_path"], "source": SOURCES[q["type"]]},
+        source = SOURCES[q["type"]] if q["type"] in SOURCES else SUPPLY_TYPES[q["type"]][1]
+        out = {"id": qid, "text": q["question"], "type": q["type"], "label": self._label(q["type"]), "hops": q["hops"],
+               "set": q["set"], "heldout": q.get("heldout", False),
+               "gold": {"answers": [a["name"] for a in q["answer"]], "path": q["gold_path"], "source": source},
                "seeds": [self._node(s) for s in seeds], "modes": {}}
         rag = self.results["rag"][qid]
         out["modes"]["rag"] = {**self._graded(rag), "passages": [self._passage(c) for c in rag["retrieved"]],
@@ -177,7 +245,15 @@ class Service:
                                  "paths": self._paths(seeds, hood, [p for p in gr["predicted"]])}
         sq = self.results["sql"][qid]
         out["modes"]["sql"] = {**self._graded(sq), "sql": sq["sql"], "attempts": sq["attempts"], "error": sq["error"],
-                               "n_rows": sq["n_rows"], "paths": self._paths(seeds, hood, sq["predicted"])}
+                               "n_rows": sq["n_rows"], "columns": sq.get("columns", []), "rows": sq.get("rows", []),
+                               "paths": self._paths(seeds, hood, sq["predicted"])}
+        if q["set"] == "supply":
+            c = self.supply_ceiling[qid]
+            ok = {m[0] for m in c["matched"]}
+            out["chains"] = []
+            out["ceiling"] = {"answers": [{"name": n, "key": None, "correct": n in ok} for n in c["answers"]],
+                              "paths": [], "f1": c["f1"], "missed": c["missed"], "applies": True}
+            return out
         keys = ceiling_keys(q, self.g)
         names = [self.g.name(k) for k in keys]
         s = score(q, names, self.people, self.companies)
@@ -364,7 +440,7 @@ class Service:
                                              "nowhere to start."}
         a = answer_sql(text, connect(), [f"{t} = {c['name']}" for t, c in sorted(self.g.corpus.items())])
         out["modes"]["sql"] = {**self._live(a), "sql": a["sql"], "attempts": len(a["attempts"]), "error": a["error"],
-                               "n_rows": a["n_rows"],
+                               "n_rows": a["n_rows"], "columns": a["columns"], "rows": a["rows"],
                                "paths": self._paths(seeds, hood, [e["name"] for e in a["answers"]]) if seeds else []}
         self._live_cache[text] = out
         return {**out, "cached": False}

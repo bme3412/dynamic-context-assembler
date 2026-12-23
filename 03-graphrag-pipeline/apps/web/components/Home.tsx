@@ -57,7 +57,7 @@ export default function Home() {
               Try it
             </a>
             <Link className="link" href="/explore">
-              All 71 questions
+              All questions
             </Link>
             <Link className="link" href="/results">
               Full results
@@ -109,7 +109,7 @@ export default function Home() {
       <footer className="foot">
         <span>
           <Link className="link" href="/explore">
-            Browse all 71 questions
+            Browse all the questions
           </Link>
           {" · "}
           <Link className="link" href="/results">

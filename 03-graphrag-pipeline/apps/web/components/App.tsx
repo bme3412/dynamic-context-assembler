@@ -88,7 +88,7 @@ export default function App() {
     <div className="page wide">
       <header>
         <div className="spread">
-          <h1 className="title">All 71 questions</h1>
+          <h1 className="title">All {meta.questions.length} questions</h1>
           <span className="toplinks">
             <Link className="link" href="/">
               Overview
@@ -108,7 +108,9 @@ export default function App() {
         <aside className="controls" aria-label="Questions">
           <Step n={1} title="Question">
             <p className="help" style={{ marginBottom: 10 }}>
-              71 questions with answers from structured filings (Form 3/4, Exhibit 21). Bars: score (0 to 1) for{" "}
+              {meta.questions.filter((q) => q.set === "boards").length} questions on boards and subsidiaries, with answers from structured filings (Form 3/4, Exhibit 21), and{" "}
+              {meta.questions.filter((q) => q.set === "supply").length} on supply chains and geography, with answers labelled by hand from the 10-Ks; the ones marked <i>held out</i> were
+              never used to tune anything. Bars: score (0 to 1) for{" "}
               {MODES.map((m, i) => (
                 <span key={m.key}>
                   <i className={"sw m-" + m.key} />

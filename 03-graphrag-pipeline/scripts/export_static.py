@@ -6,7 +6,7 @@ Writes the same responses the API serves (graphrag.service), so the static site 
 measured, with no API, database or model key behind it:
 
     meta.json, comparison.json
-    question/<id>.json               the 71 eval questions
+    question/<id>.json               every eval question (71 on boards, 53 on supply and geography)
     entity/<sha1(key)[:16]>.json     every person and company in the graph
     chunk/<id>.json                  every passage those pages can open
 

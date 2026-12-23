@@ -359,6 +359,10 @@ i.m-rag, i.m-graph, i.m-sql, i.m-ceiling, .sw.m-rag, .sw.m-graph, .sw.m-sql, .sw
 .relbtn { font-size: 0.8rem; color: var(--muted); padding: 2px 4px; border-radius: 5px; }
 .relbtn:hover { color: var(--accent); background: var(--soft); text-decoration: underline; }
 .ctxlab { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 2px; }
+.qset + .qset { margin-top: 18px; }
+.qseth { font-size: 0.95rem; font-weight: 600; margin: 0 0 8px; }
+.tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--soft); color: var(--muted); font-size: 0.75rem; vertical-align: 1px; }
+.sqlrows { max-height: 420px; overflow: auto; margin: 10px 0 4px; }
 pre.code { background: #16181d; color: #e6e8ee; border-radius: 10px; padding: 14px 16px; overflow-x: auto; font: 0.82rem/1.5 var(--mono); white-space: pre-wrap; }
 
 /* ---------- 03: the inspector ---------- */

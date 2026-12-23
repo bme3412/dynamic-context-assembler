@@ -9,7 +9,9 @@ EDGAR names. Matching is deterministic and deliberately conservative:
   surname alone, but only when exactly one gold answer has that surname.
 - company: same name once legal suffixes are dropped, the ticker, a known short name ('onsemi'), or one
   name being the start of the other ('Marvell' / 'Marvell Technology').
-- subsidiary, organization: same name without suffixes, or one being the start of the other (2+ words).
+- subsidiary, organization: same name without suffixes, or one being the start of the other (2+ words). A gold
+  entity may list aliases ('TSMC', 'TSM' for Taiwan Semiconductor Manufacturing Company Limited); any of them
+  counts.
 
 Each prediction can match one gold entity at most. Exact name matches are paired first, so 'ON Semiconductor
 Japan Ltd' can't be taken by a prediction of 'ON Semiconductor Japan Holdings Ltd' when both are answers.
@@ -109,8 +111,22 @@ def score(question: dict, predictions: list[str], people: dict[str, str], compan
 
     def match(pred: str, g: dict, exact: bool) -> bool:
         key = g["id"].split(":", 1)[1]
+        names = [g["name"], *g.get("aliases", [])]
+        if kind == "organization":
+            # 'NVIDIA CORP (NVDA)': graph search writes names with a ticker in brackets. Try the name without
+            # it, and the bracketed part on its own (it is an alias such as a ticker).
+            short = re.search(r"\(([^)]+)\)\s*$", pred)
+            variants = [pred] + ([re.sub(r"\s*\([^)]*\)\s*$", "", pred), short.group(1)] if short else [])
+            if len(variants) > 1:
+                return any(match(v, g, exact) for v in variants[1:]) or _match_one(pred, names, exact)
+        return _match_one(pred, names, exact) if kind not in ("person", "company") or exact else _match_kind(pred, g, key)
+
+    def _match_one(pred: str, names: list[str], exact: bool) -> bool:
         if exact:
-            return _norm(company_key(pred)) == _norm(company_key(g["name"]))
+            return any(_norm(company_key(pred)) == _norm(company_key(n)) for n in names)
+        return any(name_matches(pred, n) for n in names)
+
+    def _match_kind(pred: str, g: dict, key: str) -> bool:
         if kind == "person":
             raw = people[key]
             unique = surnames[tuple(split_form4_name(raw)[0])] == 1
@@ -118,7 +134,7 @@ def score(question: dict, predictions: list[str], people: dict[str, str], compan
         if kind == "company":
             c = companies[key]
             return company_matches(pred, c["name"], c["ticker"]) or company_matches(pred, g["name"], c["ticker"])
-        return name_matches(pred, g["name"])
+        return False
 
     seen_preds = list(dict.fromkeys(p.strip() for p in predictions if p.strip()))
     unmatched_gold, unmatched_preds = list(gold), list(seen_preds)

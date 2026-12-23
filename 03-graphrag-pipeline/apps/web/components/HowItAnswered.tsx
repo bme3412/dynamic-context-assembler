@@ -89,6 +89,26 @@ export default function HowItAnswered({ r, tab, onOpen }: { r: QuestionResult; t
           {m.error && ` It still failed: ${m.error}`}
         </p>
         <pre className="code">{m.sql}</pre>
+        {(m.columns?.length ?? 0) > 1 && (m.rows?.length ?? 0) > 0 && (
+          <>
+            <h3 className="sub2">What it returned</h3>
+            <div className="sqlrows">
+              <table className="plain">
+                <thead>
+                  <tr>{m.columns!.map((c, i) => <th key={i} className={typeof m.rows![0][i] === "number" ? "r" : undefined}>{c}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {m.rows!.map((row, i) => (
+                    <tr key={i}>
+                      {row.map((v, j) => <td key={j} className={typeof v === "number" ? "r" : undefined}>{v === null ? "–" : String(v)}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {m.n_rows! > m.rows!.length && <p className="note">First {m.rows!.length} of {m.n_rows} rows.</p>}
+          </>
+        )}
         {(m.paths?.length ?? 0) > 0 && (
           <>
             <h3 className="sub2">The same answers in the graph</h3>
@@ -111,11 +131,25 @@ export default function HowItAnswered({ r, tab, onOpen }: { r: QuestionResult; t
           ? "A hand-written query for this question type, run on the same graph with no model: the most the graph can give. Where it is wrong, the graph itself is wrong, and the fault is in how facts were extracted, not in how they were queried."
           : "The graph has no relation for this question (compensation consultants and proxy solicitors weren't extracted), so no query over it can answer. Only text search, which reads the filings, can."}
       </p>
-      <div className="paths">
-        {correctOf(c.paths, c.answers).map(({ p, correct }) => (
-          <PathView key={p.answer} p={p} correct={correct} onOpen={onOpen} />
-        ))}
-      </div>
+      {c.paths.length > 0 ? (
+        <div className="paths">
+          {correctOf(c.paths, c.answers).map(({ p, correct }) => (
+            <PathView key={p.answer} p={p} correct={correct} onOpen={onOpen} />
+          ))}
+        </div>
+      ) : (
+        <ul className="alist">
+          {c.answers.map((a) => (
+            <li key={a.name} className={a.correct ? "ok" : "no"}>
+              <span aria-hidden>{a.correct ? "✓" : "✗"}</span>
+              <span className="visually-hidden">{a.correct ? "correct: " : "not in the answer key: "}</span>
+              {a.name}
+            </li>
+          ))}
+          {c.answers.length === 0 && <li className="muted">No answer.</li>}
+        </ul>
+      )}
+      {c.missed.length > 0 && <p className="missedl">Missed: {c.missed.join(", ")}</p>}
     </div>
   );
 }

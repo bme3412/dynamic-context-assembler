@@ -41,7 +41,7 @@ reports, proxy statements, subsidiary lists). Each fact is one line with an id, 
 
 Relations: DIRECTOR_OF (person sits on the company's board), OFFICER_OF (person is an executive officer, \
 with a title), SUBSIDIARY_OF (company is a subsidiary of the other, with where it is incorporated), \
-COMPETES_WITH (the first company names the second as a competitor in its 10-K), CUSTOMER_OF, SUPPLIER_OF, \
+COMPETES_WITH (the first company names the second as a competitor in its 10-K), SUPPLIER_OF (supplier -> customer), \
 AUDITED_BY, and summary lines "X has subsidiaries in: ...". All facts are current as of the filings.
 
 Rules:
