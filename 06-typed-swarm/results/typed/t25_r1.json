@@ -1,0 +1,890 @@
+{
+ "task": "t25",
+ "arm": "typed",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 0.3333333333333333,
+ "score_items": [
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "ADI",
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "NXPI",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "ON",
+    "China"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "TXN",
+    "China"
+   ],
+   "score": 1.0,
+   "found": true
+  },
+  {
+   "key": [
+    "rivals_with_subsidiaries",
+    null,
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": true
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "ADI",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "NXPI",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  },
+  {
+   "key": [
+    "subsidiary_count",
+    "TXN",
+    "Taiwan"
+   ],
+   "score": 0.0,
+   "found": false
+  }
+ ],
+ "error": null,
+ "input_tokens": 237868,
+ "output_tokens": 7315,
+ "cost_usd": 0.1069,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 68136,
+   "output_tokens": 4655,
+   "calls": 11,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "026e20998e06b487"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ac1e4d208cc9b2c1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "NXPI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54643439a0beabb3"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5f0288bb3e34fa5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiaries",
+      "company": "TXN",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ab4ae54d826830a1"
+     }
+    }
+   ],
+   "latency_s": 78.7,
+   "trailing_text": true,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 17,
+   "items_kept": 17,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 5964,
+   "output_tokens": 849,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find the competitors MPWR names in its 10-K\n-- Then for each competitor that is a dataset company, find their subsidiaries in China or Taiwan\n-- We want for each jurisdiction (China, Taiwan) the count of rivals with subsidiaries there\n-- and for each such rival, the count of subsidiaries there\n\nWITH mpwr_competitors AS (\n  SELECT DISTINCT c.object AS company\n  FROM claims c\n  WHERE c.subject = 'MPWR' AND c.relation = 'competitor'\n),\ncompetitors_in_dataset AS (\n  SELECT company\n  FROM mpwr_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT c.subject AS company, c.object AS jurisdiction, c.subsidiary\n  FROM claims c\n  JOIN competitors_in_dataset cid ON c.subject = cid.company\n  WHERE c.relation = 'subsidiary_in' AND c.object IN ('China', 'Taiwan')\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY jurisdiction\n),\nsubsidiary_counts AS (\n  SELECT company, jurisdiction, COUNT(*) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n)\n\n-- Output rivals_with_subsidiaries for each jurisdiction\nSELECT NULL AS subject, jurisdiction, rivals_with_subsidiaries AS count, 'rivals_with_subsidiaries' AS measure, NULL AS companies\nFROM rivals_with_subsidiaries\nUNION ALL\n-- Output subsidiary_count for each rival and jurisdiction\nSELECT company AS subject, jurisdiction, n AS count, 'subsidiary_count' AS measure, NULL AS companies\nFROM subsidiary_counts\nORDER BY measure, jurisdiction, subject;"
+     }
+    }
+   ],
+   "latency_s": 12.7,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 55160,
+   "output_tokens": 607,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competition",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "026e20998e06b487"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "EX-21",
+      "company": "NXPI",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 17.8,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "invalid_output",
+     "target": "-",
+     "agent": "reviewer",
+     "message": "Your answer did not validate: 1 validation error for ReviewerOut\nfindings.5.supported_by\n  List should have at least 1 item after validation, not 0 [type=too_short, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 53781,
+   "output_tokens": 605,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitor",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "competitors",
+      "company": "MPWR",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "026e20998e06b487"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "NXPI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54643439a0beabb3"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 22.7,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ADI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI China gives the count 2, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count NXPI China gives the count 8, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count TXN China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count TXN China gives the count 2, which none of its sources shows."
+    }
+   ]
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 54827,
+   "output_tokens": 599,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ADI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "ac1e4d208cc9b2c1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "NXPI",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54643439a0beabb3"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "54643439a0beabb3"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "ON",
+      "form": "EX-21",
+      "item": null
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "c5f0288bb3e34fa5"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "subsidiary",
+      "company": "TXN",
+      "form": "EX-21",
+      "item": null
+     }
+    }
+   ],
+   "latency_s": 17.1,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ADI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ADI China gives the count 2, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count NXPI China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count NXPI China gives the count 7, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count ON China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count ON China gives the count 6, which none of its sources shows."
+    },
+    {
+     "check": "unsupported_finding",
+     "target": "finding subsidiary_count TXN China",
+     "agent": "reviewer",
+     "message": "finding subsidiary_count TXN China gives the count 3, which none of its sources shows."
+    }
+   ]
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t25",
+   "split": "heldout",
+   "brief": "rival_geography",
+   "companies": [
+    "MPWR"
+   ],
+   "question": "Which of the companies Monolithic Power names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+   "constraints": [
+    {
+     "kind": "jurisdictions",
+     "values": [
+      "China",
+      "Taiwan"
+     ]
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "researcher",
+    "round": 1,
+    "claims": [
+     {
+      "id": "c1",
+      "relation": "subsidiary_in",
+      "subject": "ADI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Analog Devices (China) Co. Ltd.",
+      "passage_id": "ac1e4d208cc9b2c1",
+      "quote": "Analog Devices (China) Co. Ltd. China\nAnalog Devices (China) Holdings Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c2",
+      "relation": "subsidiary_in",
+      "subject": "ADI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Analog Devices (China) Holdings Co., Ltd.",
+      "passage_id": "ac1e4d208cc9b2c1",
+      "quote": "Analog Devices (China) Co. Ltd. China\nAnalog Devices (China) Holdings Co., Ltd. China",
+      "supersedes": null
+     },
+     {
+      "id": "c3",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP (China) Management Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c4",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP (Chongqing) Semiconductors Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c5",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Semiconductors (Shanghai) Co., Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c6",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Datang NXP Semiconductors Co., Ltd",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c7",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Qiangxin (Tianjin) IC Design Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c8",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "NXP Semiconductors (Tianjin) Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c9",
+      "relation": "subsidiary_in",
+      "subject": "NXPI",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "TTTech Auto China Co. Ltd.",
+      "passage_id": "54643439a0beabb3",
+      "quote": "China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd.",
+      "supersedes": null
+     },
+     {
+      "id": "c10",
+      "relation": "subsidiary_in",
+      "subject": "ON",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Fairchild Semiconductor (Suzhou) Co., Ltd.",
+      "passage_id": "c5f0288bb3e34fa5",
+      "quote": "Fairchild Semiconductor (Suzhou) Co., Ltd. {China (PRC)}",
+      "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "subsidiary_in",
+      "subject": "ON",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Fairchild Semiconductor Hong Kong (Holdings) Limited",
+      "passage_id": "c5f0288bb3e34fa5",
+      "quote": "Fairchild Semiconductor Hong Kong (Holdings) Limited {Hong Kong, China (PRC)}",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
+      "relation": "subsidiary_in",
+      "subject": "ON",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Fairchild Semiconductor Technology (Beijing) Co., Ltd.",
+      "passage_id": "c5f0288bb3e34fa5",
+      "quote": "Fairchild Semiconductor Technology (Beijing) Co., Ltd. {China (PRC)}",
+      "supersedes": null
+     },
+     {
+      "id": "c13",
+      "relation": "subsidiary_in",
+      "subject": "ON",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Fairchild Semiconductor Technology (Shanghai) Co., Ltd.",
+      "passage_id": "c5f0288bb3e34fa5",
+      "quote": "Fairchild Semiconductor Technology (Shanghai) Co., Ltd. {China (PRC)}",
+      "supersedes": null
+     },
+     {
+      "id": "c14",
+      "relation": "subsidiary_in",
+      "subject": "ON",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Leshan-Phoenix Semiconductor Company Limited",
+      "passage_id": "c5f0288bb3e34fa5",
+      "quote": "Leshan-Phoenix Semiconductor Company Limited {China (PRC)}",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "subsidiary_in",
+      "subject": "ON",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "ON Semiconductor (Shenzhen) Limited",
+      "passage_id": "c5f0288bb3e34fa5",
+      "quote": "ON Semiconductor (Shenzhen) Limited {China (PRC)}",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "subsidiary_in",
+      "subject": "TXN",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Texas Instruments (Shanghai) Co., Ltd.",
+      "passage_id": "ab4ae54d826830a1",
+      "quote": "Texas Instruments (Shanghai) Co., Ltd. PRC",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "subsidiary_in",
+      "subject": "TXN",
+      "object": "China",
+      "kind": null,
+      "subsidiary": "Texas Instruments China Sales Limited",
+      "passage_id": "ab4ae54d826830a1",
+      "quote": "Texas Instruments China Sales Limited Hong Kong",
+      "supersedes": null
+     }
+    ],
+    "computations": [],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find the competitors Monolithic Power (MPWR) names in its 10-K that are in the dataset, then find their subsidiaries in China or Taiwan from their Exhibit 21, and count how many such rivals have subsidiaries in each jurisdiction and how many subsidiaries each rival has there.",
+      "sql": "WITH mpwr_competitors AS (\n  SELECT DISTINCT object AS company\n  FROM claims\n  WHERE subject = 'MPWR' AND relation = 'competitor'\n),\ncompetitors_in_dataset AS (\n  SELECT company\n  FROM mpwr_competitors\n  WHERE company IN (SELECT id FROM companies WHERE in_dataset = 1)\n),\nsubsidiaries_in_jurisdiction AS (\n  SELECT subject AS company, object AS jurisdiction, subsidiary\n  FROM claims\n  WHERE relation = 'subsidiary_in' AND object IN ('China', 'Taiwan')\n    AND subject IN (SELECT company FROM competitors_in_dataset)\n),\nrivals_with_subsidiaries AS (\n  SELECT jurisdiction, COUNT(DISTINCT company) AS rivals_with_subsidiaries\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY jurisdiction\n),\nsubsidiary_counts AS (\n  SELECT company, jurisdiction, COUNT(*) AS n\n  FROM subsidiaries_in_jurisdiction\n  GROUP BY company, jurisdiction\n)\nSELECT NULL AS subject, jurisdiction, rivals_with_subsidiaries AS count, 'rivals_with_subsidiaries' AS measure, NULL AS companies\nFROM rivals_with_subsidiaries\nUNION ALL\nSELECT company AS subject, jurisdiction, n AS count, 'subsidiary_count' AS measure, NULL AS companies\nFROM subsidiary_counts\nORDER BY measure, jurisdiction, subject;",
+      "uses_claims": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7",
+       "c8",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c17"
+      ],
+      "result": [],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [],
+    "findings": [
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "China",
+      "statement": "Monolithic Power names Analog Devices, NXP Semiconductors, ON Semiconductor, and Texas Instruments as competitors that have subsidiaries in China.",
+      "companies": [
+       "ADI",
+       "NXPI",
+       "ON",
+       "TXN"
+      ],
+      "count": 4,
+      "supported_by": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7",
+       "c8",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c17"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "ADI",
+      "jurisdiction": "China",
+      "statement": "Analog Devices has 2 subsidiaries in China.",
+      "companies": [],
+      "count": 2,
+      "supported_by": [
+       "c1",
+       "c2"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "NXPI",
+      "jurisdiction": "China",
+      "statement": "NXP Semiconductors has 7 subsidiaries in China.",
+      "companies": [],
+      "count": 7,
+      "supported_by": [
+       "c3",
+       "c4",
+       "c5",
+       "c6",
+       "c7",
+       "c8",
+       "c9"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "ON",
+      "jurisdiction": "China",
+      "statement": "ON Semiconductor has 6 subsidiaries in China.",
+      "companies": [],
+      "count": 6,
+      "supported_by": [
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15"
+      ]
+     },
+     {
+      "measure": "subsidiary_count",
+      "subject": "TXN",
+      "jurisdiction": "China",
+      "statement": "Texas Instruments has 3 subsidiaries in China.",
+      "companies": [],
+      "count": 3,
+      "supported_by": [
+       "c16"
+      ]
+     },
+     {
+      "measure": "rivals_with_subsidiaries",
+      "subject": null,
+      "jurisdiction": "Taiwan",
+      "statement": "Monolithic Power names no competitors with subsidiaries in Taiwan in the dataset.",
+      "companies": [],
+      "count": 0,
+      "supported_by": [
+       "c1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

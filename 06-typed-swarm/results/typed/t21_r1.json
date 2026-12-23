@@ -1,0 +1,879 @@
+{
+ "task": "t21",
+ "arm": "typed",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 1.0,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 166059,
+ "output_tokens": 4990,
+ "cost_usd": 0.0744,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 91651,
+   "output_tokens": 2048,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly test",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturer",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturer",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    }
+   ],
+   "latency_s": 50.0,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 18,
+   "items_kept": 14,
+   "items_pending": 4,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c3",
+     "agent": "researcher",
+     "message": "c3's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c4",
+     "agent": "researcher",
+     "message": "c4's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c5",
+     "agent": "researcher",
+     "message": "c5's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c8",
+     "agent": "researcher",
+     "message": "c8's quote is not in passage b3716c195d22f5a5. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 1,
+   "rejected": false,
+   "input_tokens": 34564,
+   "output_tokens": 1623,
+   "calls": 7,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "LSCC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "QCOM",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8c169834e9b6f8d1"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "92fb3ad510451dfd"
+     }
+    }
+   ],
+   "latency_s": 31.1,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 16,
+   "items_kept": 25,
+   "items_pending": 5,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c19",
+     "agent": "researcher",
+     "message": "c19's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c20",
+     "agent": "researcher",
+     "message": "c20's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c21",
+     "agent": "researcher",
+     "message": "c21's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c22",
+     "agent": "researcher",
+     "message": "c22's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c24",
+     "agent": "researcher",
+     "message": "c24's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 2,
+   "rejected": false,
+   "input_tokens": 11311,
+   "output_tokens": 655,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "a618173300dbc122"
+     }
+    }
+   ],
+   "latency_s": 10.3,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 5,
+   "items_kept": 25,
+   "items_pending": 5,
+   "dropped_on_check": 0,
+   "issues": [
+    {
+     "check": "quote_not_in_passage",
+     "target": "c35",
+     "agent": "researcher",
+     "message": "c35's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c36",
+     "agent": "researcher",
+     "message": "c36's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c37",
+     "agent": "researcher",
+     "message": "c37's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c38",
+     "agent": "researcher",
+     "message": "c38's quote is not in passage dbc57238c938fe0e. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    },
+    {
+     "check": "quote_not_in_passage",
+     "target": "c39",
+     "agent": "researcher",
+     "message": "c39's quote is not in passage a618173300dbc122. Copy the words exactly as they appear there (use '...' to cut), or cite the passage that holds them."
+    }
+   ]
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 12208,
+   "output_tokens": 526,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "-- Find suppliers of LSCC\nWITH lscc_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'LSCC' AND relation = 'supplier_of'\n),\n-- Find suppliers of QCOM\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'QCOM' AND relation = 'supplier_of'\n),\n-- Find suppliers common to both LSCC and QCOM\nshared_suppliers AS (\n  SELECT company FROM lscc_suppliers\n  INTERSECT\n  SELECT company FROM qcom_suppliers\n  WHERE company NOT IN ('LSCC', 'QCOM')\n)\nSELECT company FROM shared_suppliers\nORDER BY company;"
+     }
+    },
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH lscc_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'LSCC' AND relation = 'supplier_of'\n),\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'QCOM' AND relation = 'supplier_of'\n)\nSELECT company FROM lscc_suppliers\nINTERSECT\nSELECT company FROM qcom_suppliers\nWHERE company NOT IN ('LSCC', 'QCOM')\nORDER BY company;"
+     }
+    }
+   ],
+   "latency_s": 9.5,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 1,
+   "items_kept": 1,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 16325,
+   "output_tokens": 138,
+   "calls": 3,
+   "tool_calls": [
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "dbc57238c938fe0e"
+     }
+    },
+    {
+     "tool": "read",
+     "args": {
+      "passage_id": "8c169834e9b6f8d1"
+     }
+    }
+   ],
+   "latency_s": 3.9,
+   "trailing_text": false,
+   "truncated": false,
+   "salvaged": 0,
+   "items_returned": 0,
+   "items_kept": 0,
+   "items_pending": 0,
+   "dropped_on_check": 0,
+   "issues": []
+  }
+ ],
+ "case": {
+  "task": {
+   "id": "t21",
+   "split": "heldout",
+   "brief": "shared_suppliers",
+   "companies": [
+    "LSCC",
+    "QCOM"
+   ],
+   "question": "Which suppliers do Lattice and Qualcomm both buy from, according to the filings?",
+   "constraints": [
+    {
+     "kind": "exclude_joint_ventures",
+     "values": []
+    }
+   ]
+  },
+  "history": [
+   {
+    "agent": "researcher",
+    "round": 1,
+    "claims": [
+     {
+      "id": "c1",
+      "relation": "supplier_of",
+      "subject": "UMC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c2",
+      "relation": "supplier_of",
+      "subject": "USJC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c6",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "a618173300dbc122",
+      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). ... We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
+      "supersedes": null
+     },
+     {
+      "id": "c7",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "a618173300dbc122",
+      "quote": "We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
+      "supersedes": null
+     },
+     {
+      "id": "c9",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "b3716c195d22f5a5",
+      "quote": "Following assembly, but prior to customer shipment, each product undergoes final testing and quality assurance procedures. Final testing is performed by ASE and Amkor.",
+      "supersedes": null
+     },
+     {
+      "id": "c10",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c11",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c12",
+      "relation": "supplier_of",
+      "subject": "GlobalFoundries",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c13",
+      "relation": "supplier_of",
+      "subject": "MU",
+      "object": "QCOM",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+      "supersedes": null
+     },
+     {
+      "id": "c14",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+      "supersedes": null
+     },
+     {
+      "id": "c15",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c16",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c17",
+      "relation": "supplier_of",
+      "subject": {
+       "not_found": "Siliconware Precision Industries"
+      },
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c18",
+      "relation": "supplier_of",
+      "subject": "STATS ChipPAC",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c23",
+      "relation": "supplier_of",
+      "subject": "Seiko Epson",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "We partner with Seiko Epson (\"Epson\") to manufacture our 500nm, 350nm, 250nm and 180nm products... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c25",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "a618173300dbc122",
+      "quote": "We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
+      "supersedes": null
+     },
+     {
+      "id": "c26",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c27",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c28",
+      "relation": "supplier_of",
+      "subject": "GlobalFoundries",
+      "object": "QCOM",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+      "supersedes": null
+     },
+     {
+      "id": "c29",
+      "relation": "supplier_of",
+      "subject": "MU",
+      "object": "QCOM",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+      "supersedes": null
+     },
+     {
+      "id": "c30",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "QCOM",
+      "kind": "memory",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+      "supersedes": null
+     },
+     {
+      "id": "c31",
+      "relation": "supplier_of",
+      "subject": "AMKR",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c32",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c33",
+      "relation": "supplier_of",
+      "subject": {
+       "not_found": "Siliconware Precision Industries"
+      },
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c34",
+      "relation": "supplier_of",
+      "subject": "STATS ChipPAC",
+      "object": "QCOM",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "8c169834e9b6f8d1",
+      "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+      "supersedes": null
+     },
+     {
+      "id": "c35",
+      "relation": "supplier_of",
+      "subject": "UMC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c36",
+      "relation": "supplier_of",
+      "subject": "USJC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with United Microelectronics Corporation (\"UMC\") and its subsidiary United Semiconductor Japan Corporation (\"USJC\") to manufacture our products on its 130nm, 90nm, 65nm, and 40nm CMOS process technologies, as well as embedded flash memory in these process nodes. We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c37",
+      "relation": "supplier_of",
+      "subject": "Samsung Electronics",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with Samsung Semiconductor (\"Samsung\") to develop and manufacture the first low-power FPGA on 28nm FD-SOI technology... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c38",
+      "relation": "supplier_of",
+      "subject": "TSMC",
+      "object": "LSCC",
+      "kind": "foundry",
+      "subsidiary": null,
+      "passage_id": "dbc57238c938fe0e",
+      "quote": "Lattice partners with Taiwan Semiconductor Manufacturing Company (\"TSMC\") to develop and manufacture on 16nm technology... We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson, pursuant to agreements with each company and their respective affiliates.",
+      "supersedes": null
+     },
+     {
+      "id": "c39",
+      "relation": "supplier_of",
+      "subject": "ASE",
+      "object": "LSCC",
+      "kind": "assembly_test",
+      "subsidiary": null,
+      "passage_id": "a618173300dbc122",
+      "quote": "All of our assembly and test operations are performed by industry-leading outsourced assembly and test suppliers (\"OSATs\") with our primary supplier being Advanced Semiconductor Engineering, Inc. (\"ASE\"). We have qualified two major assembly partners, ASE and Amkor Technology (\"Amkor\") and are second sourced where volume and customer requirements make it necessary.",
+      "supersedes": null
+     }
+    ],
+    "computations": [],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "coder",
+    "round": 1,
+    "claims": [],
+    "computations": [
+     {
+      "id": "q1",
+      "purpose": "Find suppliers that both Lattice (LSCC) and Qualcomm (QCOM) buy from, excluding LSCC and QCOM themselves, based on supplier_of claims.",
+      "sql": "WITH lscc_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'LSCC' AND relation = 'supplier_of'\n),\nqcom_suppliers AS (\n  SELECT subject AS company FROM claims WHERE object = 'QCOM' AND relation = 'supplier_of'\n)\nSELECT company FROM lscc_suppliers\nINTERSECT\nSELECT company FROM qcom_suppliers\nWHERE company NOT IN ('LSCC', 'QCOM')\nORDER BY company;",
+      "uses_claims": [
+       "c1",
+       "c2",
+       "c6",
+       "c7",
+       "c9",
+       "c10",
+       "c11",
+       "c12",
+       "c13",
+       "c14",
+       "c15",
+       "c16",
+       "c17",
+       "c18",
+       "c23",
+       "c25",
+       "c26",
+       "c27",
+       "c28",
+       "c29",
+       "c30",
+       "c31",
+       "c32",
+       "c33",
+       "c34",
+       "c35",
+       "c36",
+       "c37",
+       "c38",
+       "c39"
+      ],
+      "result": [
+       {
+        "company": "AMKR"
+       },
+       {
+        "company": "ASE"
+       },
+       {
+        "company": "Samsung Electronics"
+       },
+       {
+        "company": "TSMC"
+       }
+      ],
+      "supersedes": null
+     }
+    ],
+    "verdicts": [],
+    "findings": []
+   },
+   {
+    "agent": "reviewer",
+    "round": 1,
+    "claims": [],
+    "computations": [],
+    "verdicts": [],
+    "findings": [
+     {
+      "measure": "shared_suppliers",
+      "subject": null,
+      "jurisdiction": null,
+      "statement": "Lattice and Qualcomm both buy from the suppliers Amkor Technology, Advanced Semiconductor Engineering (ASE), Samsung Electronics, and Taiwan Semiconductor Manufacturing Company (TSMC).",
+      "companies": [
+       "AMKR",
+       "ASE",
+       "Samsung Electronics",
+       "TSMC"
+      ],
+      "count": 4,
+      "supported_by": [
+       "q1"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

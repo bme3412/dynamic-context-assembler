@@ -4,7 +4,37 @@ Researcher, Coder and Reviewer agents write a short supply-chain brief on one ch
 twice: once handing on typed state, once handing on prose. Drift is counted at every handoff. The full plan is in
 [PLAN.md](PLAN.md).
 
-**Status:** phases 0–3 done; phase 4 (text arm) built and run on dev; phase 5's drift scoring written. Paused: the typed arm's dev runs are being redone after three pipeline fixes (below), and the OpenAI account ran out of credits mid-way.
+**Status:** phases 0–5 and the held-out run done, within a $10 budget. Planted bugs and telephone rounds (phase 6)
+are not run. The held-out tasks were run once, with the code frozen at `ac01cae` (`results/heldout_frozen_at.txt`).
+
+## Result
+
+**On this task, passing typed state between agents did not beat passing prose.** The same three `gpt-4.1-mini`
+agents, tools and task text; only the handoffs differ (`results/drift_dev.md`, `results/drift_heldout.md`):
+
+| | Dev typed | Dev text | Held-out typed | Held-out text |
+|---|---:|---:|---:|---:|
+| Runs × tasks | 2 × 21 | 2 × 21 | 1 × 9 | 1 × 9 |
+| **Brief score** | 0.59 (0.53–0.66) | **0.69** (0.67–0.70) | 0.45 | **0.59** |
+| Answer companies the Researcher handed on | 65% | 77% | 69% | 89% |
+| Lost between research and brief | 18% | 14% | 36% | 25% |
+| **Wrong companies invented after research** | **2** | 13 | **0** | 7 |
+| Wrong companies carried from research | 16 | 31 | 14 | 2 |
+| Counts right | 15/54 | 15/54 | 2/12 | 2/12 |
+| Cost per task | $0.093 | **$0.042** | $0.123 | **$0.047** |
+
+- **Typed state stops invention.** After research, the typed agents introduced 2 wrong companies on dev and none on
+  held-out; the prose agents 13 and 7. Closed ids, verbatim quotes and findings that must cite their sources do
+  what they are for.
+- **It does not stop loss.** A fact the Researcher found is as likely or more likely to miss the typed brief (18%
+  and 36%) as the prose one (14% and 25%). Typing guarantees a fact's form, not that the next agent uses it.
+- **The typed format costs at research.** The typed Researcher hands on fewer of the right companies (65% against
+  77% on dev) at twice the cost. Its checks raised 384 issues over 42 dev runs; agents answered a check by
+  deleting the item 24 times on dev and 20 times on held-out; three answers ran away to the output limit.
+- **Typed runs vary more:** 0.53 and 0.66 on identical dev settings, against 0.67 and 0.70 for prose.
+- **Caveat in prose's favour:** for the text arm, "handed on" means named anywhere in the Researcher's prose, so
+  its recall is overstated. The brief score has no such bias, and prose leads there on both splits.
+- **Small:** 30 tasks, one model, one held-out run of 9 tasks.
 
 Standalone: nothing from another project runs here. The answer key is project 03's hand-labelled facts about the
 same filings, copied as static data ([PROVENANCE.md](PROVENANCE.md)).

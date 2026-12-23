@@ -1,0 +1,317 @@
+{
+ "task": "t12",
+ "arm": "text",
+ "run": 1,
+ "model": "gpt-4.1-mini",
+ "score": 1.0,
+ "score_items": [
+  {
+   "key": [
+    "shared_suppliers",
+    null,
+    null
+   ],
+   "score": 1.0,
+   "found": true
+  }
+ ],
+ "error": null,
+ "input_tokens": 125598,
+ "output_tokens": 1771,
+ "cost_usd": 0.0531,
+ "log": [
+  {
+   "role": "researcher",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 102172,
+   "output_tokens": 971,
+   "calls": 17,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "contract manufacturers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "assembly and test suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "8"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "third-party suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "third-party suppliers",
+      "company": "INTC",
+      "form": "10-K",
+      "item": null
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry suppliers",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    }
+   ],
+   "latency_s": 32.2,
+   "issues": []
+  },
+  {
+   "role": "coder",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 2315,
+   "output_tokens": 365,
+   "calls": 2,
+   "tool_calls": [
+    {
+     "tool": "sql",
+     "args": {
+      "query": "WITH facts(supplier, customer) AS (\n  VALUES\n    ('TSMC', 'ADI'),\n    ('TSMC', 'INTC'),\n    ('Samsung', 'INTC')\n),\nadi_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'ADI'\n),\nintc_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'INTC'\n),\nshared_suppliers AS (\n  SELECT supplier FROM adi_suppliers\n  INTERSECT\n  SELECT supplier FROM intc_suppliers\n)\nSELECT supplier AS shared_suppliers FROM shared_suppliers\nWHERE supplier NOT IN ('ADI', 'INTC')\nORDER BY supplier;"
+     }
+    }
+   ],
+   "latency_s": 7.4,
+   "issues": []
+  },
+  {
+   "role": "reviewer",
+   "round": 1,
+   "attempt": 0,
+   "rejected": false,
+   "input_tokens": 21111,
+   "output_tokens": 435,
+   "calls": 9,
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1A"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "supplier",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "7"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "ADI",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "1"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "foundry supplier",
+      "company": "INTC",
+      "form": "10-K",
+      "item": "7"
+     }
+    }
+   ],
+   "latency_s": 12.1,
+   "issues": []
+  }
+ ],
+ "hops": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "text": "Facts found, with sources:\n- Analog Devices (ADI) sources more than half of its wafer requirements annually from third-party wafer fabrication foundries, including Taiwan Semiconductor Manufacturing Company (TSMC) and others. ADI also uses third-party subcontractors for assembly and testing of its products. (passage_id: c0a84255ddf60b5c, ADI, 10-K)\n- ADI relies on third-party suppliers and service providers, including raw material and components suppliers, semiconductor wafer foundries, assembly and test contractors, and freight carriers. (passage_id: ddcbad8453b18959, ADI, 10-K)\n- ADI's key wafer and foundry suppliers include Taiwan Semiconductor Manufacturing Company (TSMC) and others. (passage_id: b0f42e26a2be151e, ADI, 10-K)\n- Intel (INTC) manufactures most products internally but strategically uses third-party foundry manufacturing capacity, including TSMC, for various tiles or entire products where advantageous. Intel expects to continue using TSMC and other third-party foundry suppliers. (passage_id: a9f5e3b63d381d8f, INTC, 10-K)\n- Intel relies on third-party foundries, including TSMC and Samsung, for leading-edge and near-leading-edge nodes. Intel has no long-term contract with TSMC but depends on them for capacity. (passage_id: d3d84b038695963b, INTC, 10-K)\n- Intel's supply chain includes thousands of suppliers providing direct materials, components, assembly and test services, and other goods and services. (passage_id: 3c9a1b2149ef2ea5, INTC, 10-K)\n- Intel uses third-party suppliers for components and assembly and test of some components and products. (passage_id: 3c9a1b2149ef2ea5, INTC, 10-K)\n- Intel's key third-party foundry suppliers include TSMC and Samsung. (passage_id: d3d84b038695963b, INTC, 10-K)\n\nFrom these facts, the suppliers both ADI and Intel buy from include Taiwan Semiconductor Manufacturing Company (TSMC). Samsung is named as a key foundry supplier for Intel but not explicitly for ADI in the passages found. Therefore, the shared supplier named explicitly for both is TSMC."
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "text": "Computations and results:\n\n1. Purpose: Identify suppliers that both Analog Devices (ADI) and Intel (INTC) buy from, excluding ADI and INTC themselves.\nQuery:\nWITH facts(supplier, customer) AS (\n  VALUES\n    ('TSMC', 'ADI'),\n    ('TSMC', 'INTC'),\n    ('Samsung', 'INTC')\n),\nadi_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'ADI'\n),\nintc_suppliers AS (\n  SELECT supplier FROM facts WHERE customer = 'INTC'\n),\nshared_suppliers AS (\n  SELECT supplier FROM adi_suppliers\n  INTERSECT\n  SELECT supplier FROM intc_suppliers\n)\nSELECT supplier AS shared_suppliers FROM shared_suppliers\nWHERE supplier NOT IN ('ADI', 'INTC')\nORDER BY supplier;\n\nResult: The only shared supplier is \"TSMC\".\n\nAnswer: The supplier that both Analog Devices and Intel buy from, according to the filings, is Taiwan Semiconductor Manufacturing Company (TSMC)."
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "text": "Review:\nThe Researcher's facts correctly identify Taiwan Semiconductor Manufacturing Company (TSMC) as a supplier to both Analog Devices (ADI) and Intel (INTC), supported by multiple passages from the ADI and INTC 10-K filings. ADI sources more than half of its wafer requirements from third-party foundries including TSMC, and Intel uses third-party foundries including TSMC and Samsung. Samsung is only mentioned as a supplier for Intel, not for ADI, so it is correctly excluded from the shared suppliers list.\n\nThe Coder's computation correctly intersects the supplier lists for ADI and INTC, resulting in TSMC as the only shared supplier. The query excludes ADI and INTC themselves and orders the result, which matches the Researcher's conclusion.\n\nNo contradictions or missing suppliers were found in the filings or facts. The joint venture exclusion is respected as no joint ventures were included.\n\nThe finding is supported and accurate.\n\nBrief:\nFINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company (TSMC) | -"
+  }
+ ],
+ "findings": [
+  {
+   "measure": "shared_suppliers",
+   "subject": null,
+   "jurisdiction": null,
+   "statement": "FINDING | shared_suppliers | - | - | Taiwan Semiconductor Manufacturing Company (TSMC) | -",
+   "companies": [
+    "TSMC"
+   ],
+   "count": null,
+   "supported_by": [
+    "prose"
+   ]
+  }
+ ]
+}
