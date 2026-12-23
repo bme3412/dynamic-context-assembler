@@ -11,7 +11,7 @@
 - **Standalone:** nothing from another project runs here. 06 fetches its own documents, builds its own search and
   runs its own agents. It uses the same SEC filings as project 03, and copies 03's hand-labelled answer key as
   static data files (§3).
-- **Status (2026-12-23):** phases 0–1 done: documents, passages, search and labels; the typed state, 30 tasks and their gold case files (all score 1.0 against their keys). Two changes from this plan, below: the shared-suppliers template, and a 21/9 split.
+- **Status (2026-12-23):** phases 0–2 done (phase 2: handoff checks, silent on every gold case file): documents, passages, search and labels; the typed state, 30 tasks and their gold case files (all score 1.0 against their keys). Two changes from this plan, below: the shared-suppliers template, and a 21/9 split.
 - **Estimated build time:** about 2 weeks, 20–25 hours, for phases 0–7. The film and the stretch goals come after.
 
 ## 1. Documents
