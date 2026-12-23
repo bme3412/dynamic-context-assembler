@@ -5,8 +5,9 @@
 - wrong_entity     same steps as gold, a different company or jurisdiction somewhere
 - wrong_argument   same steps and entities, a different kind or only_dataset
 - wrong_direction  same shape, but suppliers and customers swapped in at least one step
-- list_as_chain    gold's steps plus extra supply steps (or intersections of them) that each set a kind: a question's
-                   list ("suppliers, foundries, memory makers…") written as a chain of hops
+- list_as_chain    a question's list ("suppliers, foundries, memory makers…") written as a chain of hops: gold's
+                   one supplier (or customer) step becomes a run of them, or gold's steps gain extra supply steps
+                   (or intersections of them) that each set a kind
 - extra_step       gold's steps plus other extra steps
 - missing_step     a subset of gold's steps
 - wrong_shape      anything else
@@ -47,6 +48,15 @@ def _kind_only_supply(item: tuple) -> bool:
     return False
 
 
+def _collapsed(ops: list[str]) -> list[str]:
+    """Consecutive repeats of a supply op merged: suppliers, suppliers, suppliers -> suppliers."""
+    out: list[str] = []
+    for o in ops:
+        if not (out and o in SUPPLY and out[-1] == o):
+            out.append(o)
+    return out
+
+
 def label(row: dict) -> str:
     if not row["valid"]:
         return "invalid"
@@ -64,6 +74,8 @@ def label(row: dict) -> str:
     swap = {"suppliers": "customers", "customers": "suppliers"}
     if len(og) == len(ogold) and all(a == b or swap.get(a) == b for a, b in zip(og, ogold, strict=True)):
         return "wrong_direction"          # the swaps are the only difference in shape
+    if _collapsed(og) == ogold and len(og) > len(ogold):
+        return "list_as_chain"            # one hop in gold, a run of same-direction hops here (with or without kinds)
     if _is_subsequence(gold, got):
         extra = [x for x in got if x not in gold]
         return "list_as_chain" if extra and all(_kind_only_supply(x) for x in extra) else "extra_step"

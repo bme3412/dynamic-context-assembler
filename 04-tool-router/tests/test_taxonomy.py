@@ -21,6 +21,9 @@ def test_invalid_right_and_graph_gap():
 def test_list_as_chain():
     chain = plan("NVDA", hop("suppliers"), hop("suppliers", kind="foundry"), hop("suppliers", kind="memory"))
     assert label(row(chain, GOLD_SUPPLIERS)) == "list_as_chain"
+    # seen with reasoning first: no every-kind step, one step per kind
+    kinds_only = plan("QCOM", hop("suppliers", kind="foundry", only_dataset=True), hop("suppliers", kind="memory"))
+    assert label(row(kinds_only, plan("QCOM", hop("suppliers")))) == "list_as_chain"
     gold = plan("NXPI", hop("customers"))
     inter = plan("NXPI", hop("customers"), both(plan("NXPI", hop("customers", kind="distributor"))))
     assert label(row(inter, gold)) == "list_as_chain"

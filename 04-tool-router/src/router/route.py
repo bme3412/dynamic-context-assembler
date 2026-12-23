@@ -30,7 +30,7 @@ LEVELS = {0: "free SQL (03)", 1: "prompt", 2: "json_mode", 3: "strict", 4: "stri
 FENCE = re.compile(r"^\s*```(?:json)?\s*(.*?)\s*```\s*$", re.DOTALL)
 
 
-def strict_schema() -> dict:
+def strict_schema(model: type = Plan) -> dict:
     """Plan's JSON Schema in the subset OpenAI's strict mode accepts: anyOf for unions (no oneOf or
     discriminator), const as a one-value enum, no titles, every property required, no extra properties."""
     def fix(node):
@@ -50,7 +50,7 @@ def strict_schema() -> dict:
             for v in node:
                 fix(v)
         return node
-    return fix(copy.deepcopy(Plan.model_json_schema()))
+    return fix(copy.deepcopy(model.model_json_schema()))
 
 
 def response_format(level: int) -> dict | None:

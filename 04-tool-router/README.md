@@ -3,7 +3,7 @@
 Answer project 03's supply-chain and geography questions with a **typed query plan** instead of free SQL, then
 measure what each level of output enforcement buys. The full plan is in [PLAN.md](PLAN.md).
 
-**Status:** phases 0–4 done: plan language and executor; levels 0–4 on the 31 dev questions, three runs each, graded by one grader with every wrong call labelled. The held-out questions are untouched.
+**Status:** phases 0–5 done: plan language and executor; levels 0–4 on the 31 dev questions, three runs each, graded by one grader with every wrong call labelled; the two experiments on dev. The held-out questions are untouched.
 
 ## What exists
 
@@ -22,6 +22,52 @@ measure what each level of output enforcement buys. The full plan is in [PLAN.md
 Every gold plan, run on the graph, returns exactly the answers of 03's "perfect query" (exact traversal, no
 model): **53 of 53 identical** (31 dev, 22 held out). See `results/gold_plans.md`. So the plan language can express
 every question type, and the executor computes what 03 computes.
+
+## Phase 5: experiments (dev)
+
+Both at level 3, three runs each. Full tables: `results/experiments_dev.md`; code: `src/router/experiments.py`.
+
+### 7.1 Required fields make models lie
+
+10 unanswerable dev questions, each needing something the graph doesn't hold (a company, a jurisdiction, a kind of
+supplier, or a kind of fact: auditors, people, revenue, dates, ownership), plus 3 answerable controls whose right
+plan finds nothing (`eval/unanswerable.jsonl`, every claim asserted against the vocabulary and graph by
+`scripts/make_unanswerable.py`). **A** allows only a plan; **B** allows a plan or `not_in_graph`, with one prompt
+paragraph on when to decline.
+
+| | A: plan only | B: plan or not_in_graph |
+|---|---:|---:|
+| Unanswerable: a plan was invented | **100%** | 40% |
+| ... and that plan returns companies | 40% | 20% |
+| Answerable (31 supply + 3 empty controls): declined | 0% | **0%** |
+| Supply questions: call correct | 80% (74–84%) | 74% (68–81%) |
+
+- **With no way out, the model always invents a plan, and some look like answers.** "Which companies are audited
+  by Deloitte?" became "which have a subsidiary in **Delaware**" (22 companies); Iceland became Ireland (13).
+- **The way out works for missing facts, not for missing names.** B declined all five questions about auditors,
+  people, revenue, dates and ownership in every run, and the one about Infineon. But for a name the vocabulary
+  lacks in an argument it substituted the nearest one it has, every run: Rapidus → Aumovio, Iceland → Ireland,
+  Kenya → Morocco, silicon wafers → `equipment`. The closed vocabulary that stops misspellings also turns an
+  unknown name into a known one. A check that every name in the question maps to the vocabulary would catch
+  these; it isn't built.
+- **No false refusals:** B never declined an answerable question, including the three whose answer is empty. Its
+  call accuracy on the supply questions is within the run-to-run range of A's.
+
+### 7.2 Where the thinking goes
+
+| Variant | Call correct | list_as_chain | Cost / 100 q |
+|---|---:|---:|---:|
+| A: the plan alone (level 3) | **80%** (74–84%) | 16 | $0.046 |
+| R: a `reasoning` field before the plan | 74% (71–77%) | 14 | $0.053 |
+| T: free text first, then a strict call for the plan | 75% (74–77%) | 8 | $0.108 |
+
+- **Thinking first didn't help here.** The list error survives because the reasoning restates the misreading
+  ("find its suppliers of kinds foundry, memory, contract_manufacturer, and assembly_test") and the plan encodes it
+  faithfully. No evidence on this task that constraining the output from the first token hurts.
+- **T lost 9 of 93 calls to OpenAI's prompt filter:** HTTP 400, "flagged as potentially violating our usage
+  policy", on ordinary supply-chain questions, a different few each run. They count as failures; without them T
+  gets 83% (82–86%). The prompt was not changed to get past the filter.
+- What did fix the list error was the level-4 check and one retry (phase 4).
 
 ## Phase 4: semantic checks and retry (level 4)
 
@@ -79,9 +125,9 @@ Why the calls went wrong, summed over the three runs (`src/router/taxonomy.py`, 
 | Label | L1 | L2 | L3 |
 |---|---:|---:|---:|
 | invalid | 3 | 3 | 0 |
-| list_as_chain | 26 | 28 | **16** |
+| list_as_chain | 26 | 29 | **16** |
 | wrong_shape | 9 | 8 | 3 |
-| wrong_direction, wrong_argument, extra_step | 1 | 2 | 0 |
+| wrong_direction, wrong_argument | 1 | 1 | 0 |
 | wrong_entity | 0 | 0 | **0** |
 | graph_gap (right call, the graph is short) | 6 | 6 | 6 |
 

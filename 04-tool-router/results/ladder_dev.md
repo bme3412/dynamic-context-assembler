@@ -15,11 +15,11 @@ Why calls went wrong, summed over all runs (`src/router/taxonomy.py`). graph_gap
 | Label | L1 | L2 | L3 | L4 |
 |---|---:|---:|---:|---:|
 | invalid | 3 | 3 | 0 | 0 |
-| list_as_chain | 26 | 28 | 16 | 0 |
+| list_as_chain | 26 | 29 | 16 | 0 |
 | wrong_direction | 0 | 1 | 0 | 1 |
 | wrong_entity | 0 | 0 | 0 | 0 |
 | wrong_argument | 1 | 0 | 0 | 2 |
-| extra_step | 0 | 1 | 0 | 0 |
+| extra_step | 0 | 0 | 0 | 0 |
 | missing_step | 0 | 0 | 0 | 0 |
 | wrong_shape | 9 | 8 | 3 | 2 |
 | graph_gap | 6 | 6 | 6 | 6 |
