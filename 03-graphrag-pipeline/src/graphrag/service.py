@@ -27,6 +27,7 @@ from .graph import PERSON_RELS, Graph, build
 from .graph_search import expand, link, render
 from .report import TYPE_ORDER
 from .resolve import person_tokens
+from .supply_witness import SupplyWitness
 from .text import fold
 from .text2sql import answer_sql
 
@@ -50,6 +51,10 @@ SUPPLY_TYPES = {  # id -> (label, source of the answer key)
     "competitor_subsidiary": ("Competitors with a subsidiary in a country", "hand-labelled competitors + Exhibit 21"),
     "supplier_customer_subsidiary": ("A supplier's customers in a country", "supply sentences + Exhibit 21"),
 }
+# A supply link's kind, shown beside it in a chain: "supplier to (foundry)".
+KIND_LABEL = {"foundry": "foundry", "assembly_test": "assembly and test", "memory": "memory",
+              "contract_manufacturer": "contract manufacturer", "distributor": "distributor",
+              "equipment": "equipment"}
 TYPE_LABELS: dict[str, str] = {
     "board": "Board members", "officer": "CEO or CFO", "lookup_consultant": "Compensation consultant",
     "lookup_solicitor": "Proxy solicitor", "shared_director": "Shared board members",
@@ -114,6 +119,7 @@ class Service:
             self.entity_edges[e["head_key"]].append(e)
             self.entity_edges[e["tail_key"]].append(e)
         self.corpus = [f"{c['name']} ({t})" for t, c in sorted(self.g.corpus.items())]
+        self.witness = SupplyWitness(self.g)
         self._rag = None
         self._rag_lock = threading.Lock()
         self._live_cache: dict[str, dict] = {}
@@ -140,7 +146,7 @@ class Service:
                       "edges": len({(e["head_key"], e["relation"], e["tail_key"], e["chunk_id"]) for e in self.g.edges}),
                       "by_relation": dict(counts)},
             "model": SETTINGS.llm_model,
-            "default": "q052",
+            "default": "s021",
         }
 
     @staticmethod
@@ -251,6 +257,11 @@ class Service:
             c = self.supply_ceiling[qid]
             ok = {m[0] for m in c["matched"]}
             out["chains"] = []
+            for a in q["answer"]:
+                start, legs = self.witness.explain(q, a["id"].removeprefix("org:"))
+                if start:  # two legs ("subsidiaries in both"): a gap, then the second from the same company
+                    segs = [s for i, leg in enumerate(legs) for s in ([{"gap": True}] if i else []) + self._chain(start, leg)]
+                    out["chains"].append({"answer": a["name"], "correct": True, "segments": segs})
             out["ceiling"] = {"answers": [{"name": n, "key": None, "correct": n in ok} for n in c["answers"]],
                               "paths": [], "f1": c["f1"], "missed": c["missed"], "applies": True}
             return out
@@ -307,7 +318,7 @@ class Service:
         segs, cur = [{"node": self._node(start)}], start
         for e in edges:
             link = {"rel": e["relation"], "evidence": e["evidence"], "chunk": e["chunk_id"],
-                    "title": e.get("title"), "jurisdiction": e.get("jurisdiction")}
+                    "title": e.get("title") or KIND_LABEL.get(e.get("kind") or ""), "jurisdiction": e.get("jurisdiction")}
             if e["tail_key"] == cur:
                 segs += [{"link": {**link, "dir": "back"}}, {"node": self._node(e["head_key"])}]
                 cur = e["head_key"]

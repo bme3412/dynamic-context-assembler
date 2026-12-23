@@ -108,9 +108,8 @@ export default function App() {
         <aside className="controls" aria-label="Questions">
           <Step n={1} title="Question">
             <p className="help" style={{ marginBottom: 10 }}>
-              {meta.questions.filter((q) => q.set === "boards").length} questions on boards and subsidiaries, with answers from structured filings (Form 3/4, Exhibit 21), and{" "}
-              {meta.questions.filter((q) => q.set === "supply").length} on supply chains and geography, with answers labelled by hand from the 10-Ks; the ones marked <i>held out</i> were
-              never used to tune anything. Bars: score (0 to 1) for{" "}
+              {meta.questions.filter((q) => q.set === "supply").length} questions on supply chains and geography, with answers labelled by hand from the 10-Ks (the ones marked <i>held out</i> were
+              never used to tune anything), and {meta.questions.filter((q) => q.set === "boards").length} on boards and subsidiaries, with answers from structured filings (Form 3/4, Exhibit 21). Bars: score (0 to 1) for{" "}
               {MODES.map((m, i) => (
                 <span key={m.key}>
                   <i className={"sw m-" + m.key} />

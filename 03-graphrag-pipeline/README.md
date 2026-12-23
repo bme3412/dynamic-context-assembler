@@ -10,9 +10,8 @@ text-to-SQL. Structured EDGAR filings (Form 3/4, Exhibit 21) serve as the answer
 
 The graph lives in Postgres rather than Neo4j; [`build-plan.md`](build-plan.md) explains why and lays out the phases.
 
-**No public demo.** The project is presented through its portfolio writeup; the site runs locally (below). The
-stored-answers deploy that was at graphrag-sec-filings.vercel.app was taken offline on 2026-12-22 (the Vercel project
-is paused, not deleted).
+**Demo:** [graphrag-sec-filings.vercel.app](https://graphrag-sec-filings.vercel.app), the stored-answers build (below):
+every question and its answers as measured, with no model or database behind it.
 
 **Result.** The extracted graph holds the answers to multi-hop questions: an exact traversal of it scores 0.90 F1
 on 3-hop questions, where hybrid RAG scores 0.15. How the graph is queried decides most of the score, though.
@@ -24,29 +23,32 @@ the schema has no relation for, so the two are complementary.
 
 A Next.js site in the same style as projects 01 and 02, over a small FastAPI app. Three pages:
 
-- **`/`, the overview.** It opens with the finding and one chart: how much of the answer each method finds, grouped by
-  how many facts in a row a question needs (one *link* is one fact joining two things). Below that, five example
-  questions, one for each part of the story:
-  1. one link, where everyone gets it;
-  2. three links, where only the graph gets it;
-  3. a fact the graph doesn't hold;
-  4. graph search missing a join that SQL completes;
-  5. SQL's silent bug.
+- **`/`, the overview,** is built on the 53 supply-chain and geography questions, the ones an investor would ask. It
+  opens with the finding and one chart: how much of the answer each method finds at one link and at two (one *link*
+  is one fact joining two things), with the held-out scores beneath. Below that, five example questions from the dev
+  set, one for each part of the story:
+  1. NVIDIA's and Qualcomm's shared suppliers: one link from each, everyone gets it (s025);
+  2. Skyworks' competitors with a subsidiary in China: two links, text search finds none (s028);
+  3. who buys from Samsung: Samsung files nothing here, so walking the graph has nowhere to start (s009);
+  4. NVIDIA's competitors that use TSMC: the walk never collects competitors' suppliers; SQL's join does (s021);
+  5. who buys from Micron: SQL filters out the links of kind *memory* and returns nothing, silently (s014).
 
-  Each example shows the right answer, the chain of facts behind it, read left to right (KLA → names as competitor →
-  Applied Materials ← director of ← Aart J. de Geus → director of → Synopsys), and a verdict per method in plain
-  terms ("0 of 2 right") with the reason. A perfect query over the graph appears as a reference line. A *Try it
-  yourself* box answers your own question with all three methods live.
-- **`/explore`: all 71 questions,** each with every method's answer graded, the passages, paths and SQL behind it.
-- **`/results`: the comparison** by number of links and by question type, from `results/*.jsonl`.
+  Each example shows the right answer, the chain of facts behind it, read left to right (NVIDIA → names as competitor
+  → AMD ← supplier to (foundry) ← TSMC), and a verdict per method in plain terms ("0 of 4 right") with the reason. A
+  perfect query over the graph appears as a reference line. A *Try it yourself* box answers your own question with
+  all three methods live.
+- **`/explore`: all 124 questions,** supply first, then the 71 on boards, each with every method's answer graded,
+  the passages, paths and SQL behind it.
+- **`/results`: the comparison** by number of links and by question type, for both sets, from `results/*.jsonl`.
 
-The chains are the exact traversal's own witness (`src/graphrag/ceiling.py`, `explain`), so they come from the
-graph, not from the page. Every person and company opens its aliases and relations, and every link opens the
+The chains are the exact traversal's own witness, so they come from the graph, not from the page:
+`src/graphrag/ceiling.py` (`explain`) for the board questions, and `src/graphrag/supply_witness.py` for the supply
+ones, which walks the same templates as the perfect query over the in-memory graph and keeps the edges it used. Every person and company opens its aliases and relations, and every link opens the
 sentence it was extracted from, with the quote marked and a link to the filing on sec.gov. The example captions and
 one-line reasons are written by hand (`apps/web/lib/examples.ts`). Every answer, chain and score beside them comes
 from the API.
 
-The 71 questions are served from the stored results (the first of the three runs), so browsing costs nothing. A
+The 124 questions are served from the stored results (the first run of each mode), so browsing costs nothing. A
 question you type is answered live with the OpenAI API (10–30 seconds) and has no answer key. Typed questions may
 name a company by its short name ("Micron", "onsemi").
 
@@ -58,7 +60,8 @@ uv run uvicorn apps.api.main:app --port 8003     # from the project folder; need
 
 The site can also be built as static files, with no API, model or database behind it: every API response it needs
 (all 124 questions, every person and company, and the passages they link to) is exported to `apps/web/public/data`,
-and `NEXT_PUBLIC_STATIC=1` makes the front end read those files instead of calling the API. It is not deployed.
+and `NEXT_PUBLIC_STATIC=1` makes the front end read those files instead of calling the API. This is the build
+deployed to Vercel (project graphrag-sec-filings).
 
 ```bash
 uv run python scripts/export_static.py                 # -> apps/web/public/data (git-ignored, ~10 MB)

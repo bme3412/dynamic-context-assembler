@@ -400,6 +400,7 @@ figure.chart3 { margin: 0; border: 1.5px solid #d4d8e0; border-radius: 16px; pad
 .chart3h { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .chart3h > div:first-child { max-width: 620px; }
 .chart3g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.chart3g.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
 .cgroup { display: flex; flex-direction: column; gap: 10px; }
 .cplot { position: relative; border-bottom: 1.5px solid #b9bec9; display: flex; align-items: flex-end; justify-content: center; gap: 14px; }
 .cbar { display: block; width: 56px; border-radius: 4px 4px 0 0; background: var(--mc); }
@@ -411,7 +412,7 @@ figure.chart3 { margin: 0; border: 1.5px solid #d4d8e0; border-radius: 16px; pad
 .cgl span { font-weight: 400; color: var(--muted); }
 .cgn { text-align: center; font-size: 0.9rem; color: #4a4f5a; line-height: 1.45; }
 figure.chart3 figcaption { padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.9rem; color: #4a4f5a; }
-@media (max-width: 760px) { .chart3g { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .chart3g, .chart3g.two { grid-template-columns: 1fr; } }
 
 /* example tabs and panel */
 .extabs { display: flex; gap: 8px; flex-wrap: wrap; }

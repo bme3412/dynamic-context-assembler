@@ -17,45 +17,9 @@ import sys
 from collections import defaultdict
 
 from graphrag.config import PROJECT_ROOT
+from graphrag.supply_entities import ENTITIES  # display name and aliases of every company named
 
 GOLD = PROJECT_ROOT / "gold"
-
-# Display name and aliases. Corpus companies are keyed by ticker, everything else by the short name in supply.csv.
-ENTITIES = {
-    "NVDA": ("NVIDIA Corp", ["NVIDIA"]), "AMD": ("Advanced Micro Devices, Inc.", ["AMD"]),
-    "QCOM": ("Qualcomm Inc", ["Qualcomm", "QUALCOMM INC/DE"]), "AVGO": ("Broadcom Inc.", ["Broadcom"]),
-    "INTC": ("Intel Corp", ["Intel"]), "ADI": ("Analog Devices Inc", ["Analog Devices", "ADI"]),
-    "LSCC": ("Lattice Semiconductor Corp", ["Lattice"]), "TER": ("Teradyne, Inc", ["Teradyne"]),
-    "MCHP": ("Microchip Technology Inc", ["Microchip"]), "MRVL": ("Marvell Technology, Inc.", ["Marvell"]),
-    "MU": ("Micron Technology Inc", ["Micron"]), "AMKR": ("Amkor Technology, Inc.", ["Amkor"]),
-    "COHR": ("Coherent Corp.", ["Coherent"]), "KLAC": ("KLA Corp", ["KLA"]), "ENTG": ("Entegris Inc", ["Entegris"]),
-    "LRCX": ("Lam Research Corp", ["Lam Research", "Lam"]), "NXPI": ("NXP Semiconductors N.V.", ["NXP"]),
-    "SWKS": ("Skyworks Solutions, Inc.", ["Skyworks"]), "MTSI": ("MACOM Technology Solutions Holdings, Inc.", ["MACOM"]),
-    "MPWR": ("Monolithic Power Systems Inc", ["Monolithic Power"]), "TXN": ("Texas Instruments Inc", ["Texas Instruments", "TI"]),
-    "ON": ("ON Semiconductor Corp", ["onsemi", "ON Semiconductor"]),
-    "TSMC": ("Taiwan Semiconductor Manufacturing Company Limited", ["TSMC", "TSM"]),
-    "Samsung Electronics": ("Samsung Electronics Co., Ltd.", ["Samsung", "Samsung Semiconductor"]),
-    "GlobalFoundries": ("GLOBALFOUNDRIES Inc.", ["GF", "GFS"]),
-    "UMC": ("United Microelectronics Corporation", ["UMC"]),
-    "USJC": ("United Semiconductor Japan Corporation", ["USJC"]),
-    "Seiko Epson": ("Seiko Epson Corporation", ["Epson"]),
-    "SMIC": ("Semiconductor Manufacturing International Corporation", ["SMIC"]),
-    "SK hynix": ("SK hynix Inc.", ["SK Hynix", "Hynix"]),
-    "Hon Hai": ("Hon Hai Precision Industry Co., Ltd.", ["Foxconn", "Foxconn Technology Group", "Hon Hai"]),
-    "Wistron": ("Wistron Corporation", []), "Fabrinet": ("Fabrinet", []),
-    "ASE": ("Advanced Semiconductor Engineering, Inc.", ["ASE"]),
-    "SPIL": ("Siliconware Precision Industries Co., Ltd.", ["SPIL", "Siliconware"]),
-    "KYEC": ("King Yuan Electronics Company", ["KYEC", "King Yuan"]),
-    "STATS ChipPAC": ("STATS ChipPAC", ["STATS"]), "Sanmina": ("Sanmina Corporation", ["Sanmina"]),
-    "ASML": ("ASML Holding N.V.", ["ASML"]), "Flex": ("Flex Ltd.", []), "Plexus": ("Plexus Corp.", []),
-    "SAM Meerkat": ("SAM Meerkat", []), "Apple": ("Apple Inc.", ["Apple"]), "Xiaomi": ("Xiaomi Corporation", ["Xiaomi"]),
-    "Aptiv": ("Aptiv PLC", ["Aptiv"]),
-    "Aumovio": ("Aumovio", []), "Bosch": ("Robert Bosch GmbH", ["Bosch"]), "Denso": ("Denso Corporation", ["Denso"]),
-    "Harman Auto": ("Harman Auto", ["Harman"]), "Hyundai": ("Hyundai", []), "LGE Automotive": ("LGE Automotive", []),
-    "Visteon": ("Visteon Corporation", ["Visteon"]), "Arrow": ("Arrow Electronics, Inc.", ["Arrow"]),
-    "Avnet": ("Avnet, Inc.", ["Avnet"]), "Nexty": ("Nexty", []), "WT Micro": ("WT Microelectronics", ["WT Micro"]),
-    "World Peace": ("World Peace Industrial", ["World Peace", "WPG"]),
-}
 SHORT = {k: (v[1][0] if v[1] else v[0]) for k, v in ENTITIES.items()}   # how a question names it
 
 

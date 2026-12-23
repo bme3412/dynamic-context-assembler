@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { api, MODES, STATIC, type Comparison, type ModeRow, type QuestionResult } from "@/lib/api";
+import { api, MODES, STATIC, type Comparison, type QuestionResult, type SupplyRow } from "@/lib/api";
 import { EXAMPLES } from "@/lib/examples";
 import { f2 } from "@/lib/text";
 import Chart from "./Chart";
@@ -41,7 +41,8 @@ export default function Home() {
       </div>
     );
 
-  const by = c ? (Object.fromEntries(c.modes.map((m) => [m.mode, m])) as Record<string, ModeRow>) : null;
+  const by = c ? (Object.fromEntries(c.supply.modes.map((m) => [m.mode, m])) as Record<string, SupplyRow>) : null;
+  const nSupply = c ? c.supply.n_dev + c.supply.n_heldout : 0;
   const r = results[ex.id];
 
   return (
@@ -66,14 +67,15 @@ export default function Home() {
         </div>
         <h1 className="herot">Searching the filings answers simple questions. Questions that chain facts together need a graph.</h1>
         <p className="herol">
-          71 questions about the boards, executives, subsidiaries and competitors of 26 semiconductor companies, each checked against the companies’ own structured filings. Each question was answered
-          three ways: by searching the text of the filings, by walking a graph of facts extracted from them, and by querying that graph with SQL.
+          {nSupply || "The"} questions an investor might ask about the supply chains and geography of 26 semiconductor companies: who makes their chips, who else depends on the same suppliers,
+          which competitors have subsidiaries in China or Taiwan. The answers were labelled by hand from the companies’ 10-Ks and subsidiary lists. Each question was answered three ways: by searching
+          the text of the filings, by walking a graph of facts extracted from them, and by querying that graph with SQL.
           {by && (
             <>
               {" "}
               <b className="ink">
-                The result: for a question that needs one fact, searching the text works as well as anything (it scores {f2(by.rag.hop1)} out of 1). For a question that chains three facts, text search
-                scores {f2(by.rag.hop3)}, while querying the graph with SQL scores {f2(by.sql.hop3)}, close to the {f2(by.ceiling.hop3)} a perfect query would get.
+                The result: for a question that needs one fact, text search scores {f2(by.rag.hop1)} out of 1 and SQL {f2(by.sql.hop1)}. For a question that chains two facts, text search drops to{" "}
+                {f2(by.rag.hop2)}, while SQL scores {f2(by.sql.hop2)}, against the {f2(by.ceiling.hop2)} a perfect query would get.
               </b>
             </>
           )}
@@ -85,7 +87,7 @@ export default function Home() {
       <section id="examples" className="storysec">
         <div>
           <h2 className="h2big">See it on real questions</h2>
-          <p className="muted">Five questions from the 71, one for each part of the story.</p>
+          <p className="muted">Five of the {nSupply || ""} questions, one for each part of the story.</p>
         </div>
         <div role="tablist" aria-label="Examples" className="extabs">
           {EXAMPLES.map((e, i) => (
@@ -116,7 +118,7 @@ export default function Home() {
             Full results by question type
           </Link>
         </span>
-        <span>Filings from SEC EDGAR. Answers checked against Form 3/4 and Exhibit 21.</span>
+        <span>Filings from SEC EDGAR. Answers labelled by hand from the 10-Ks and Exhibit 21. An earlier round of questions, on boards and officers, is in the full results.</span>
       </footer>
 
       <Inspector stack={stack} onOpen={open} onBack={() => setStack((s) => s.slice(0, -1))} onClose={() => setStack([])} />
@@ -145,7 +147,7 @@ function TryItLocally() {
         <p>
           Meanwhile, every one of the{" "}
           <Link className="link" href="/explore">
-            71 questions
+            stored questions
           </Link>{" "}
           has each method’s answer, the passages and SQL behind it, and the chain of facts, all clickable down to the sentence in the filing.
         </p>
@@ -181,9 +183,9 @@ function TryItLive({ onOpen }: { onOpen: (v: View) => void }) {
     );
   };
   const samples = [
-    "Which directors of Intel also sit on the board of a company Intel names as a competitor?",
-    "Who is the chief financial officer of Micron?",
-    "Which companies in the corpus share a board member with Qualcomm?",
+    "Which of the companies AMD names as competitors in its 10-K use TSMC?",
+    "Which suppliers does Broadcom name in its 10-K?",
+    "Which of the companies Marvell names as competitors in its 10-K have a subsidiary in Taiwan?",
   ];
 
   return (
@@ -191,7 +193,7 @@ function TryItLive({ onOpen }: { onOpen: (v: View) => void }) {
       <div>
         <h2 className="h2big">Try it yourself</h2>
         <p className="muted">
-          Ask about the boards, executives, subsidiaries or competitors of any of the 26 companies. All three methods answer live, with the same model as in the tests. There is no answer key for
+          Ask about the suppliers, customers, competitors, subsidiaries or boards of any of the 26 companies. All three methods answer live, with the same model as in the tests. There is no answer key for
           your question, so nothing is scored; each answer shows how it was reached.
         </p>
       </div>

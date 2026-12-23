@@ -33,8 +33,8 @@ export interface QuestionRef {
 
 export type QuestionSet = "boards" | "supply";
 export const SETS: { key: QuestionSet; label: string }[] = [
-  { key: "boards", label: "Boards and subsidiaries" },
   { key: "supply", label: "Supply chain and geography" },
+  { key: "boards", label: "Boards and subsidiaries" },
 ];
 
 export interface Meta {
