@@ -7,7 +7,7 @@ Each folder is self-contained: its own README, dependencies and tests, no import
 |---|---------|-------|--------|
 | 01 | [Dynamic Context Assembler](01-context-assembler/) | Budgeting the context window instead of stuffing it | scaffolded |
 | 02 | [Hybrid Reranking Search Stack](02-hybrid-rerank-search/) | Retrieval that finds things in production | built, with front end: evaluated on FiQA (finance) and SciFact |
-| 03 | [GraphRAG Knowledge Pipeline](03-graphrag-pipeline/) | Multi-hop reasoning across connected enterprise data (SEC filings → a graph in Postgres) | built, with front end and [live demo](https://graphrag-sec-filings.vercel.app): text-to-SQL over the graph 0.72 F1 vs hybrid RAG 0.67; at 3 hops 0.76 vs 0.15; see [README](03-graphrag-pipeline/README.md) |
+| 03 | [GraphRAG Knowledge Pipeline](03-graphrag-pipeline/) | Multi-hop reasoning across connected enterprise data (SEC filings → a graph in Postgres) | built, with front end (run locally; no public demo): text-to-SQL over the graph 0.72 F1 vs hybrid RAG 0.67; at 3 hops 0.76 vs 0.15; see [README](03-graphrag-pipeline/README.md) |
 | 08 | [Raw MCP Server & Client](08-raw-mcp-server/) | Tooling at the protocol level, not the wrapper level | scaffolded |
 
 ## Shared infrastructure
