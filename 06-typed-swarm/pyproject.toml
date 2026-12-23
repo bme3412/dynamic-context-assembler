@@ -1,0 +1,31 @@
+[project]
+name = "typed-swarm"
+version = "0.1.0"
+description = "Researcher, Coder and Reviewer agents passing typed state or prose, with drift measured at every handoff."
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "httpx>=0.27",
+    "lxml>=5",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "rank-bm25>=0.2.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swarm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["documents: needs the fetched filings (data/)"]
+
+[tool.ruff]
+line-length = 110
