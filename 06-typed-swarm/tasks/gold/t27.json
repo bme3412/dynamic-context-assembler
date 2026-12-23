@@ -1,0 +1,454 @@
+{
+ "task": {
+  "id": "t27",
+  "split": "dev",
+  "brief": "rival_geography",
+  "companies": [
+   "MTSI"
+  ],
+  "question": "Which of the companies MACOM names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+  "constraints": [
+   {
+    "kind": "jurisdictions",
+    "values": [
+     "China",
+     "Taiwan"
+    ]
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "competes_with",
+     "subject": "MTSI",
+     "object": "ADI",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "b24603ccae9fc196",
+     "quote": "our significant competitors include, among others, ADI, Broadcom, Credo, Marvell, MaxLinear, Microchip, NXP, Semtech, Skyworks",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "competes_with",
+     "subject": "MTSI",
+     "object": "AVGO",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "b24603ccae9fc196",
+     "quote": "our significant competitors include, among others, ADI, Broadcom, Credo, Marvell, MaxLinear, Microchip, NXP, Semtech, Skyworks",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "competes_with",
+     "subject": "MTSI",
+     "object": "MRVL",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "b24603ccae9fc196",
+     "quote": "our significant competitors include, among others, ADI, Broadcom, Credo, Marvell, MaxLinear, Microchip, NXP, Semtech, Skyworks",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "competes_with",
+     "subject": "MTSI",
+     "object": "MCHP",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "b24603ccae9fc196",
+     "quote": "our significant competitors include, among others, ADI, Broadcom, Credo, Marvell, MaxLinear, Microchip, NXP, Semtech, Skyworks",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "competes_with",
+     "subject": "MTSI",
+     "object": "NXPI",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "b24603ccae9fc196",
+     "quote": "our significant competitors include, among others, ADI, Broadcom, Credo, Marvell, MaxLinear, Microchip, NXP, Semtech, Skyworks",
+     "supersedes": null
+    },
+    {
+     "id": "c6",
+     "relation": "competes_with",
+     "subject": "MTSI",
+     "object": "SWKS",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "b24603ccae9fc196",
+     "quote": "our significant competitors include, among others, ADI, Broadcom, Credo, Marvell, MaxLinear, Microchip, NXP, Semtech, Skyworks",
+     "supersedes": null
+    },
+    {
+     "id": "c7",
+     "relation": "subsidiary_in",
+     "subject": "ADI",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Analog Devices (China) Co. Ltd",
+     "passage_id": "ac1e4d208cc9b2c1",
+     "quote": "Analog Devices (China) Co. Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c8",
+     "relation": "subsidiary_in",
+     "subject": "ADI",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Analog Devices (China) Holdings Co., Ltd",
+     "passage_id": "ac1e4d208cc9b2c1",
+     "quote": "Analog Devices (China) Holdings Co., Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c9",
+     "relation": "subsidiary_in",
+     "subject": "ADI",
+     "object": "Taiwan",
+     "kind": null,
+     "subsidiary": "Analog Devices Taiwan Ltd",
+     "passage_id": "8916ea99796e5777",
+     "quote": "Analog Devices Taiwan Ltd Taiwan",
+     "supersedes": null
+    },
+    {
+     "id": "c10",
+     "relation": "subsidiary_in",
+     "subject": "MRVL",
+     "object": "Taiwan",
+     "kind": null,
+     "subsidiary": "Marvell Taiwan Ltd",
+     "passage_id": "66c16d40fa1f880d",
+     "quote": "Marvell Taiwan Ltd. Taiwan",
+     "supersedes": null
+    },
+    {
+     "id": "c11",
+     "relation": "subsidiary_in",
+     "subject": "MRVL",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Marvell Technology (Beijing), Ltd",
+     "passage_id": "66c16d40fa1f880d",
+     "quote": "Marvell Technology (Beijing), Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c12",
+     "relation": "subsidiary_in",
+     "subject": "MRVL",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Marvell Technology (Chengdu), Ltd",
+     "passage_id": "66c16d40fa1f880d",
+     "quote": "Marvell Technology (Beijing), Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c13",
+     "relation": "subsidiary_in",
+     "subject": "MRVL",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Marvell Technology (Nanjing), Ltd",
+     "passage_id": "66c16d40fa1f880d",
+     "quote": "Marvell Technology (Beijing), Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c14",
+     "relation": "subsidiary_in",
+     "subject": "MRVL",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Marvell Technology (Shanghai), Ltd",
+     "passage_id": "66c16d40fa1f880d",
+     "quote": "Marvell Technology (Beijing), Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c15",
+     "relation": "subsidiary_in",
+     "subject": "NXPI",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Datang NXP Semiconductors Co., Ltd",
+     "passage_id": "54643439a0beabb3",
+     "quote": "Exhibit 21.1 LIST OF SUBSIDIARIES OF THE REGISTRANT. List of direct and indirect subsidiaries as of December 31, 2025 Country of incorporation Name legal entity Austria NXP Semiconductors Austria GmbH & Co KG Austria NXP Semiconductors Austria GmbH Austria TTTech Auto GmbH Belgium NXP Semiconductors Belgium N.V. Bosnia TTTech Auto d.o.o. Banja Luka Brazil NXP Semicondutores Brasil Ltda. Canada NXP Canada Inc. China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd. Croatia TTTech Auto d.o.o. Czech Republic NXP Semiconductors Czech Republic s.r.o. Denmark NXP Semiconductors Denmark ApS France NXP Semiconductors France SAS Germany SMST Unterstützungskasse GmbH Germany NXP Semiconductors Germany GmbH Germany European Semiconductor Manufacturing Company GmbH) (10%)* Germany TTTech Auto Germany GmbH Germany port industrial automation GmbH Hong Kong NXP Semiconductors Asia Hong Kong Limited Hungary NXP Semiconductors Hungary Ltd. India NXP India Pvt. Ltd. India Intoto Software India Pvt. Ltd. India Kinara AI Private Limited India Aviva Semiconductor Private Limited Israel NXP Israel Ltd. Japan NXP Japan Ltd. Korea NXP Semiconductors Korea Ltd. Malaysia NXP Malaysia Sdn Bhd. Mexico NXP Semiconductors México, S. de R.L. de C.V. Netherlands NXP B.V.",
+     "supersedes": null
+    },
+    {
+     "id": "c16",
+     "relation": "subsidiary_in",
+     "subject": "NXPI",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "TTTech Auto China Co. Ltd",
+     "passage_id": "54643439a0beabb3",
+     "quote": "Exhibit 21.1 LIST OF SUBSIDIARIES OF THE REGISTRANT. List of direct and indirect subsidiaries as of December 31, 2025 Country of incorporation Name legal entity Austria NXP Semiconductors Austria GmbH & Co KG Austria NXP Semiconductors Austria GmbH Austria TTTech Auto GmbH Belgium NXP Semiconductors Belgium N.V. Bosnia TTTech Auto d.o.o. Banja Luka Brazil NXP Semicondutores Brasil Ltda. Canada NXP Canada Inc. China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd. Croatia TTTech Auto d.o.o. Czech Republic NXP Semiconductors Czech Republic s.r.o. Denmark NXP Semiconductors Denmark ApS France NXP Semiconductors France SAS Germany SMST Unterstützungskasse GmbH Germany NXP Semiconductors Germany GmbH Germany European Semiconductor Manufacturing Company GmbH) (10%)* Germany TTTech Auto Germany GmbH Germany port industrial automation GmbH Hong Kong NXP Semiconductors Asia Hong Kong Limited Hungary NXP Semiconductors Hungary Ltd. India NXP India Pvt. Ltd. India Intoto Software India Pvt. Ltd. India Kinara AI Private Limited India Aviva Semiconductor Private Limited Israel NXP Israel Ltd. Japan NXP Japan Ltd. Korea NXP Semiconductors Korea Ltd. Malaysia NXP Malaysia Sdn Bhd. Mexico NXP Semiconductors México, S. de R.L. de C.V. Netherlands NXP B.V.",
+     "supersedes": null
+    },
+    {
+     "id": "c17",
+     "relation": "subsidiary_in",
+     "subject": "NXPI",
+     "object": "Taiwan",
+     "kind": null,
+     "subsidiary": "NXP Semiconductors Taiwan Ltd",
+     "passage_id": "fc72c37d82f670cf",
+     "quote": "Netherlands NXP Semiconductors Netherlands B.V. Philippines NXP Philippines, Inc. Romania NXP Semiconductors Romania Srl Serbia TTTech Auto DOO Novi Sad Singapore NXP Semiconductors Singapore Pte. Ltd. Singapore Systems on Silicon Manufacturing Company Pte Ltd (61.2%)* Singapore VisionPower Semiconductor Manufacturing Company Pte Ltd (40%)* Spain NXP Semiconductors Spain S.L.U Spain TTTechAuto Spain S.L.U Sweden NXP Semiconductors Nordic AB Switzerland NXP Semiconductors Switzerland SA Taiwan NXP Semiconductors Taiwan Ltd. Thailand NXP Manufacturing (Thailand) Ltd. Turkey NXP Semiconductors Elektonik Ticaret A.S. Turkey TTTech Auto Turkey Yazilim A.S. United Kingdom NXP Laboratories UK Ltd. USA NXP Funding LLC USA Intoto LLC USA Omniphy, Inc. USA Freescale Semiconductor Holdings V, Inc. USA NXP USA, Inc. USA Freescale Semiconductor Holding Limited Liability Company Vietnam NXP Semiconductors Vietnam Co., Ltd. * = joint venture",
+     "supersedes": null
+    },
+    {
+     "id": "c18",
+     "relation": "subsidiary_in",
+     "subject": "SWKS",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Active-Semi (Shanghai) Co., Ltd",
+     "passage_id": "ff42eeb8a78badf2",
+     "quote": "Active-Semi (Shanghai) Co., Ltd. People’s Republic of China",
+     "supersedes": null
+    },
+    {
+     "id": "c19",
+     "relation": "subsidiary_in",
+     "subject": "SWKS",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Advanced Analogic Technologies (China), Inc",
+     "passage_id": "ff42eeb8a78badf2",
+     "quote": "Advanced Analogic Technologies (China), Inc. People’s Republic of China",
+     "supersedes": null
+    },
+    {
+     "id": "c20",
+     "relation": "subsidiary_in",
+     "subject": "SWKS",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Qorvo Shanghai Ltd",
+     "passage_id": "ff42eeb8a78badf2",
+     "quote": "Qorvo Shanghai Ltd. People’s Republic of China",
+     "supersedes": null
+    },
+    {
+     "id": "c21",
+     "relation": "subsidiary_in",
+     "subject": "SWKS",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Skyworks Solutions Commercial (Shenzhen) Co., Ltd",
+     "passage_id": "5837b75382e10e30",
+     "quote": "Skyworks Solutions Commercial (Shenzhen) Co., Ltd. People’s Republic of China",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "subsidiaries of MTSI's named competitors in China and Taiwan",
+     "sql": "SELECT s.subject AS company, s.object AS jurisdiction, COUNT(*) AS n FROM claims s JOIN claims r ON r.object = s.subject AND r.relation = 'competes_with' WHERE r.subject = 'MTSI' AND s.relation = 'subsidiary_in' AND s.object IN ('China', 'Taiwan') GROUP BY s.subject, s.object ORDER BY s.object, s.subject",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21"
+     ],
+     "result": [
+      {
+       "company": "ADI",
+       "jurisdiction": "China",
+       "n": 2
+      },
+      {
+       "company": "MRVL",
+       "jurisdiction": "China",
+       "n": 4
+      },
+      {
+       "company": "NXPI",
+       "jurisdiction": "China",
+       "n": 2
+      },
+      {
+       "company": "SWKS",
+       "jurisdiction": "China",
+       "n": 4
+      },
+      {
+       "company": "ADI",
+       "jurisdiction": "Taiwan",
+       "n": 1
+      },
+      {
+       "company": "MRVL",
+       "jurisdiction": "Taiwan",
+       "n": 1
+      },
+      {
+       "company": "NXPI",
+       "jurisdiction": "Taiwan",
+       "n": 1
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "rivals_with_subsidiaries",
+     "subject": null,
+     "jurisdiction": "China",
+     "statement": "4 of MTSI's named competitors have subsidiaries in China",
+     "companies": [
+      "ADI",
+      "MRVL",
+      "NXPI",
+      "SWKS"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "ADI",
+     "jurisdiction": "China",
+     "statement": "ADI lists 2 subsidiaries in China",
+     "companies": [],
+     "count": 2,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "MRVL",
+     "jurisdiction": "China",
+     "statement": "MRVL lists 4 subsidiaries in China",
+     "companies": [],
+     "count": 4,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "NXPI",
+     "jurisdiction": "China",
+     "statement": "NXPI lists 2 subsidiaries in China",
+     "companies": [],
+     "count": 2,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "SWKS",
+     "jurisdiction": "China",
+     "statement": "SWKS lists 4 subsidiaries in China",
+     "companies": [],
+     "count": 4,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "rivals_with_subsidiaries",
+     "subject": null,
+     "jurisdiction": "Taiwan",
+     "statement": "3 of MTSI's named competitors have subsidiaries in Taiwan",
+     "companies": [
+      "ADI",
+      "MRVL",
+      "NXPI"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "ADI",
+     "jurisdiction": "Taiwan",
+     "statement": "ADI lists 1 subsidiaries in Taiwan",
+     "companies": [],
+     "count": 1,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "MRVL",
+     "jurisdiction": "Taiwan",
+     "statement": "MRVL lists 1 subsidiaries in Taiwan",
+     "companies": [],
+     "count": 1,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "NXPI",
+     "jurisdiction": "Taiwan",
+     "statement": "NXPI lists 1 subsidiaries in Taiwan",
+     "companies": [],
+     "count": 1,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

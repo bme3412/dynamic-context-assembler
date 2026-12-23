@@ -1,0 +1,201 @@
+{
+ "task": {
+  "id": "t24",
+  "split": "dev",
+  "brief": "rival_geography",
+  "companies": [
+   "KLAC"
+  ],
+  "question": "Which of the companies KLA names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+  "constraints": [
+   {
+    "kind": "jurisdictions",
+    "values": [
+     "China",
+     "Taiwan"
+    ]
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "competes_with",
+     "subject": "KLAC",
+     "object": "AMAT",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "80192d6286b5a26b",
+     "quote": "including companies such as Applied Materials, Inc.",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "subsidiary_in",
+     "subject": "AMAT",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Applied Materials (China) Holdings, Ltd",
+     "passage_id": "ebd406c6eb93912a",
+     "quote": "Applied Materials (China) Holdings, Ltd. (a) P.R. China",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "subsidiary_in",
+     "subject": "AMAT",
+     "object": "Taiwan",
+     "kind": null,
+     "subsidiary": "Applied Materials Taiwan, Ltd",
+     "passage_id": "ebd406c6eb93912a",
+     "quote": "Applied Materials Taiwan, Ltd. Taiwan",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "subsidiary_in",
+     "subject": "AMAT",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Applied Materials (Xi'an), Ltd",
+     "passage_id": "181f3c37b805c89e",
+     "quote": "Applied Materials (Xi'an), Ltd. P.R. China",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "subsidiary_in",
+     "subject": "AMAT",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Applied Materials (China), Inc",
+     "passage_id": "181f3c37b805c89e",
+     "quote": "Applied Materials (China), Inc. P.R. China",
+     "supersedes": null
+    },
+    {
+     "id": "c6",
+     "relation": "subsidiary_in",
+     "subject": "AMAT",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Applied Materials Display Equipment (Shanghai) Co., Ltd",
+     "passage_id": "181f3c37b805c89e",
+     "quote": "Applied Materials Display Equipment (Shanghai) Co., Ltd. P.R. China",
+     "supersedes": null
+    },
+    {
+     "id": "c7",
+     "relation": "subsidiary_in",
+     "subject": "AMAT",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Lin-gang Special Area Applied Materials (Shanghai) Co., Ltd",
+     "passage_id": "181f3c37b805c89e",
+     "quote": "Lin-gang Special Area Applied Materials (Shanghai) Co., Ltd. P.R. China",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "subsidiaries of KLAC's named competitors in China and Taiwan",
+     "sql": "SELECT s.subject AS company, s.object AS jurisdiction, COUNT(*) AS n FROM claims s JOIN claims r ON r.object = s.subject AND r.relation = 'competes_with' WHERE r.subject = 'KLAC' AND s.relation = 'subsidiary_in' AND s.object IN ('China', 'Taiwan') GROUP BY s.subject, s.object ORDER BY s.object, s.subject",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7"
+     ],
+     "result": [
+      {
+       "company": "AMAT",
+       "jurisdiction": "China",
+       "n": 5
+      },
+      {
+       "company": "AMAT",
+       "jurisdiction": "Taiwan",
+       "n": 1
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "rivals_with_subsidiaries",
+     "subject": null,
+     "jurisdiction": "China",
+     "statement": "1 of KLAC's named competitors have subsidiaries in China",
+     "companies": [
+      "AMAT"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "AMAT",
+     "jurisdiction": "China",
+     "statement": "AMAT lists 5 subsidiaries in China",
+     "companies": [],
+     "count": 5,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "rivals_with_subsidiaries",
+     "subject": null,
+     "jurisdiction": "Taiwan",
+     "statement": "1 of KLAC's named competitors have subsidiaries in Taiwan",
+     "companies": [
+      "AMAT"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "AMAT",
+     "jurisdiction": "Taiwan",
+     "statement": "AMAT lists 1 subsidiaries in Taiwan",
+     "companies": [],
+     "count": 1,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

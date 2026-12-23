@@ -1,0 +1,109 @@
+{
+ "task": {
+  "id": "t06",
+  "split": "heldout",
+  "brief": "dependence",
+  "companies": [
+   "MCHP"
+  ],
+  "question": "Which suppliers does Microchip depend on, according to the filings, and which other companies in the dataset buy from Microchip's foundries?",
+  "constraints": [
+   {
+    "kind": "only_dataset",
+    "values": []
+   },
+   {
+    "kind": "exclude_joint_ventures",
+    "values": []
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "supplier_of",
+     "subject": "SMIC",
+     "object": "MCHP",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "c26f5ddb3a131f78",
+     "quote": "Some of our products are manufactured at SMIC",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "suppliers of MCHP",
+     "sql": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'MCHP'",
+     "uses_claims": [
+      "c1"
+     ],
+     "result": [
+      {
+       "company": "SMIC"
+      }
+     ],
+     "supersedes": null
+    },
+    {
+     "id": "q2",
+     "purpose": "other dataset companies buying from MCHP's foundries",
+     "sql": "SELECT DISTINCT b.object AS company FROM claims f JOIN claims b ON b.subject = f.subject AND b.relation = 'supplier_of' JOIN companies k ON k.id = b.object AND k.in_dataset = 1 WHERE f.relation = 'supplier_of' AND f.object = 'MCHP' AND f.kind = 'foundry' AND b.object <> 'MCHP'",
+     "uses_claims": [
+      "c1"
+     ],
+     "result": [],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "suppliers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "MCHP buys from 1 named suppliers",
+     "companies": [
+      "SMIC"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "foundry_peers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "0 other dataset companies buy from MCHP's foundries",
+     "companies": [],
+     "count": null,
+     "supported_by": [
+      "q2"
+     ]
+    }
+   ]
+  }
+ ]
+}

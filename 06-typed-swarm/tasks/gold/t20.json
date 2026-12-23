@@ -1,0 +1,269 @@
+{
+ "task": {
+  "id": "t20",
+  "split": "dev",
+  "brief": "shared_suppliers",
+  "companies": [
+   "LSCC",
+   "NVDA"
+  ],
+  "question": "Which suppliers do Lattice and NVIDIA both buy from, according to the filings?",
+  "constraints": [
+   {
+    "kind": "exclude_joint_ventures",
+    "values": []
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "NVDA",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "e5b683400bed1b04",
+     "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "supplier_of",
+     "subject": "Samsung Electronics",
+     "object": "NVDA",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "e5b683400bed1b04",
+     "quote": "We utilize foundries, such as Taiwan Semiconductor Manufacturing Company Limited, or TSMC, and Samsung Electronics Co., Ltd., or Samsung, to produce our semiconductor wafers.",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "supplier_of",
+     "subject": "SK hynix",
+     "object": "NVDA",
+     "kind": "memory",
+     "subsidiary": null,
+     "passage_id": "e5b683400bed1b04",
+     "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "supplier_of",
+     "subject": "MU",
+     "object": "NVDA",
+     "kind": "memory",
+     "subsidiary": null,
+     "passage_id": "e5b683400bed1b04",
+     "quote": "We purchase memory from SK Hynix Inc., Micron Technology, Inc., and Samsung.",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "supplier_of",
+     "subject": "Hon Hai",
+     "object": "NVDA",
+     "kind": "contract_manufacturer",
+     "subsidiary": null,
+     "passage_id": "e5b683400bed1b04",
+     "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet",
+     "supersedes": null
+    },
+    {
+     "id": "c6",
+     "relation": "supplier_of",
+     "subject": "Wistron",
+     "object": "NVDA",
+     "kind": "contract_manufacturer",
+     "subsidiary": null,
+     "passage_id": "e5b683400bed1b04",
+     "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet",
+     "supersedes": null
+    },
+    {
+     "id": "c7",
+     "relation": "supplier_of",
+     "subject": "Fabrinet",
+     "object": "NVDA",
+     "kind": "contract_manufacturer",
+     "subsidiary": null,
+     "passage_id": "e5b683400bed1b04",
+     "quote": "We engage with independent subcontractors and contract manufacturers such as Hon Hai Precision Industry Co., Ltd., Wistron Corporation, and Fabrinet",
+     "supersedes": null
+    },
+    {
+     "id": "c8",
+     "relation": "supplier_of",
+     "subject": "COHR",
+     "object": "NVDA",
+     "kind": "components",
+     "subsidiary": null,
+     "passage_id": "3cded9bf27fbcca3",
+     "quote": "entered into a strategic multi-year supply agreement with NVIDIA for advanced lasers and optical networking products",
+     "supersedes": null
+    },
+    {
+     "id": "c9",
+     "relation": "supplier_of",
+     "subject": "UMC",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c10",
+     "relation": "supplier_of",
+     "subject": "USJC",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c11",
+     "relation": "supplier_of",
+     "subject": "Samsung Electronics",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c12",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c13",
+     "relation": "supplier_of",
+     "subject": "Seiko Epson",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c14",
+     "relation": "supplier_of",
+     "subject": "ASE",
+     "object": "LSCC",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "452e7397829b91c6",
+     "quote": "We rely on our OSATs in Malaysia, Taiwan and Japan to support the packaging and test of our products, including Advanced Semiconductor Engineering and Amkor Technology.",
+     "supersedes": null
+    },
+    {
+     "id": "c15",
+     "relation": "supplier_of",
+     "subject": "AMKR",
+     "object": "LSCC",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "452e7397829b91c6",
+     "quote": "We rely on our OSATs in Malaysia, Taiwan and Japan to support the packaging and test of our products, including Advanced Semiconductor Engineering and Amkor Technology.",
+     "supersedes": null
+    },
+    {
+     "id": "c16",
+     "relation": "supplier_of",
+     "subject": "KYEC",
+     "object": "LSCC",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "b3716c195d22f5a5",
+     "quote": "Wafer sort testing is primarily performed by ASE in Taiwan and Malaysia, and by our second source King Yuan Electronics Company (“KYEC”) in Taiwan.",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "suppliers of both LSCC and NVDA",
+     "sql": "SELECT DISTINCT p.subject AS company FROM claims p JOIN claims q ON q.subject = p.subject WHERE p.relation = 'supplier_of' AND q.relation = 'supplier_of' AND p.object = 'LSCC' AND q.object = 'NVDA'",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16"
+     ],
+     "result": [
+      {
+       "company": "Samsung Electronics"
+      },
+      {
+       "company": "TSMC"
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "shared_suppliers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "LSCC and NVDA share 2 suppliers",
+     "companies": [
+      "Samsung Electronics",
+      "TSMC"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

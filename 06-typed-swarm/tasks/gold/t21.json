@@ -1,0 +1,289 @@
+{
+ "task": {
+  "id": "t21",
+  "split": "heldout",
+  "brief": "shared_suppliers",
+  "companies": [
+   "LSCC",
+   "QCOM"
+  ],
+  "question": "Which suppliers do Lattice and Qualcomm both buy from, according to the filings?",
+  "constraints": [
+   {
+    "kind": "exclude_joint_ventures",
+    "values": []
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "QCOM",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "supplier_of",
+     "subject": "Samsung Electronics",
+     "object": "QCOM",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "supplier_of",
+     "subject": "GlobalFoundries",
+     "object": "QCOM",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "supplier_of",
+     "subject": "MU",
+     "object": "QCOM",
+     "kind": "memory",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "supplier_of",
+     "subject": "AMKR",
+     "object": "QCOM",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+     "supersedes": null
+    },
+    {
+     "id": "c6",
+     "relation": "supplier_of",
+     "subject": "ASE",
+     "object": "QCOM",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+     "supersedes": null
+    },
+    {
+     "id": "c7",
+     "relation": "supplier_of",
+     "subject": "SPIL",
+     "object": "QCOM",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+     "supersedes": null
+    },
+    {
+     "id": "c8",
+     "relation": "supplier_of",
+     "subject": "STATS ChipPAC",
+     "object": "QCOM",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+     "supersedes": null
+    },
+    {
+     "id": "c9",
+     "relation": "supplier_of",
+     "subject": "UMC",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c10",
+     "relation": "supplier_of",
+     "subject": "USJC",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c11",
+     "relation": "supplier_of",
+     "subject": "Samsung Electronics",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c12",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c13",
+     "relation": "supplier_of",
+     "subject": "Seiko Epson",
+     "object": "LSCC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "dbc57238c938fe0e",
+     "quote": "We source silicon wafers from our foundry partners, UMC, USJC, Samsung, TSMC, and Epson",
+     "supersedes": null
+    },
+    {
+     "id": "c14",
+     "relation": "supplier_of",
+     "subject": "ASE",
+     "object": "LSCC",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "452e7397829b91c6",
+     "quote": "We rely on our OSATs in Malaysia, Taiwan and Japan to support the packaging and test of our products, including Advanced Semiconductor Engineering and Amkor Technology.",
+     "supersedes": null
+    },
+    {
+     "id": "c15",
+     "relation": "supplier_of",
+     "subject": "AMKR",
+     "object": "LSCC",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "452e7397829b91c6",
+     "quote": "We rely on our OSATs in Malaysia, Taiwan and Japan to support the packaging and test of our products, including Advanced Semiconductor Engineering and Amkor Technology.",
+     "supersedes": null
+    },
+    {
+     "id": "c16",
+     "relation": "supplier_of",
+     "subject": "AMKR",
+     "object": "QCOM",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "f0ebae44eb11ffd1",
+     "quote": "Direct sales to Apple and Qualcomm accounted for 29.8% and 11.1% of our net sales, respectively, for the year ended December 31, 2025.",
+     "supersedes": null
+    },
+    {
+     "id": "c17",
+     "relation": "supplier_of",
+     "subject": "KYEC",
+     "object": "LSCC",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "b3716c195d22f5a5",
+     "quote": "Wafer sort testing is primarily performed by ASE in Taiwan and Malaysia, and by our second source King Yuan Electronics Company (“KYEC”) in Taiwan.",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "suppliers of both LSCC and QCOM",
+     "sql": "SELECT DISTINCT p.subject AS company FROM claims p JOIN claims q ON q.subject = p.subject WHERE p.relation = 'supplier_of' AND q.relation = 'supplier_of' AND p.object = 'LSCC' AND q.object = 'QCOM'",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17"
+     ],
+     "result": [
+      {
+       "company": "Samsung Electronics"
+      },
+      {
+       "company": "TSMC"
+      },
+      {
+       "company": "ASE"
+      },
+      {
+       "company": "AMKR"
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "shared_suppliers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "LSCC and QCOM share 4 suppliers",
+     "companies": [
+      "Samsung Electronics",
+      "TSMC",
+      "ASE",
+      "AMKR"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

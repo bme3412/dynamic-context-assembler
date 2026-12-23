@@ -1,0 +1,145 @@
+{
+ "task": {
+  "id": "t11",
+  "split": "dev",
+  "brief": "shared_suppliers",
+  "companies": [
+   "ADI",
+   "AVGO"
+  ],
+  "question": "Which suppliers do Analog Devices and Broadcom both buy from, according to the filings?",
+  "constraints": [
+   {
+    "kind": "exclude_joint_ventures",
+    "values": []
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "AVGO",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (“TSMC”).",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "supplier_of",
+     "subject": "ASE",
+     "object": "AVGO",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "supplier_of",
+     "subject": "Hon Hai",
+     "object": "AVGO",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "supplier_of",
+     "subject": "AMKR",
+     "object": "AVGO",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "supplier_of",
+     "subject": "SPIL",
+     "object": "AVGO",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "supersedes": null
+    },
+    {
+     "id": "c6",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "ADI",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "c0a84255ddf60b5c",
+     "quote": "We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, such as Taiwan Semiconductor Manufacturing Company (TSMC) and others",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "suppliers of both ADI and AVGO",
+     "sql": "SELECT DISTINCT p.subject AS company FROM claims p JOIN claims q ON q.subject = p.subject WHERE p.relation = 'supplier_of' AND q.relation = 'supplier_of' AND p.object = 'ADI' AND q.object = 'AVGO'",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6"
+     ],
+     "result": [
+      {
+       "company": "TSMC"
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "shared_suppliers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "ADI and AVGO share 1 suppliers",
+     "companies": [
+      "TSMC"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

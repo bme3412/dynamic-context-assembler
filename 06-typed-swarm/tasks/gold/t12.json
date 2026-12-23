@@ -1,0 +1,109 @@
+{
+ "task": {
+  "id": "t12",
+  "split": "heldout",
+  "brief": "shared_suppliers",
+  "companies": [
+   "ADI",
+   "INTC"
+  ],
+  "question": "Which suppliers do Analog Devices and Intel both buy from, according to the filings?",
+  "constraints": [
+   {
+    "kind": "exclude_joint_ventures",
+    "values": []
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "ADI",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "c0a84255ddf60b5c",
+     "quote": "We currently source more than half of our wafer requirements annually from third-party wafer fabrication foundries, such as Taiwan Semiconductor Manufacturing Company (TSMC) and others",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "INTC",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "a9f5e3b63d381d8f",
+     "quote": "We expect to continue to use TSMC and other third-party foundry suppliers for various key tiles in a number of current and future products.",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "supplier_of",
+     "subject": "ASML",
+     "object": "INTC",
+     "kind": "equipment",
+     "subsidiary": null,
+     "passage_id": "458b420f686ba91c",
+     "quote": "ASML Holding N.V. (ASML) is currently the sole supplier of EUV lithography tools that we are deploying",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "suppliers of both ADI and INTC",
+     "sql": "SELECT DISTINCT p.subject AS company FROM claims p JOIN claims q ON q.subject = p.subject WHERE p.relation = 'supplier_of' AND q.relation = 'supplier_of' AND p.object = 'ADI' AND q.object = 'INTC'",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "result": [
+      {
+       "company": "TSMC"
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "shared_suppliers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "ADI and INTC share 1 suppliers",
+     "companies": [
+      "TSMC"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

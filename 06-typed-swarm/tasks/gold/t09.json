@@ -1,0 +1,132 @@
+{
+ "task": {
+  "id": "t09",
+  "split": "heldout",
+  "brief": "dependence",
+  "companies": [
+   "TER"
+  ],
+  "question": "Which suppliers does Teradyne depend on, according to the filings, and which other companies in the dataset buy from Teradyne's foundries?",
+  "constraints": [
+   {
+    "kind": "only_dataset",
+    "values": []
+   },
+   {
+    "kind": "exclude_joint_ventures",
+    "values": []
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "supplier_of",
+     "subject": "Flex",
+     "object": "TER",
+     "kind": "contract_manufacturer",
+     "subsidiary": null,
+     "passage_id": "91a4a70668ccc66c",
+     "quote": "If we experience a problem with our supply of products from Flex, Plexus, SAM Meerkat, or our other contract manufacturers",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "supplier_of",
+     "subject": "Plexus",
+     "object": "TER",
+     "kind": "contract_manufacturer",
+     "subsidiary": null,
+     "passage_id": "91a4a70668ccc66c",
+     "quote": "If we experience a problem with our supply of products from Flex, Plexus, SAM Meerkat, or our other contract manufacturers",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "supplier_of",
+     "subject": "SAM Meerkat",
+     "object": "TER",
+     "kind": "contract_manufacturer",
+     "subsidiary": null,
+     "passage_id": "91a4a70668ccc66c",
+     "quote": "If we experience a problem with our supply of products from Flex, Plexus, SAM Meerkat, or our other contract manufacturers",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "suppliers of TER",
+     "sql": "SELECT DISTINCT subject AS company FROM claims WHERE relation = 'supplier_of' AND object = 'TER'",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "result": [
+      {
+       "company": "Flex"
+      },
+      {
+       "company": "Plexus"
+      },
+      {
+       "company": "SAM Meerkat"
+      }
+     ],
+     "supersedes": null
+    },
+    {
+     "id": "q2",
+     "purpose": "other dataset companies buying from TER's foundries",
+     "sql": "SELECT DISTINCT b.object AS company FROM claims f JOIN claims b ON b.subject = f.subject AND b.relation = 'supplier_of' JOIN companies k ON k.id = b.object AND k.in_dataset = 1 WHERE f.relation = 'supplier_of' AND f.object = 'TER' AND f.kind = 'foundry' AND b.object <> 'TER'",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "result": [],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "suppliers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "TER buys from 3 named suppliers",
+     "companies": [
+      "Flex",
+      "Plexus",
+      "SAM Meerkat"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

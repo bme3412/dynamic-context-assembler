@@ -1,0 +1,221 @@
+{
+ "task": {
+  "id": "t13",
+  "split": "dev",
+  "brief": "shared_suppliers",
+  "companies": [
+   "AMD",
+   "AVGO"
+  ],
+  "question": "Which suppliers do AMD and Broadcom both buy from, according to the filings?",
+  "constraints": [
+   {
+    "kind": "exclude_joint_ventures",
+    "values": []
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "AMD",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "0189b25e86fb0a32",
+     "quote": "We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "supplier_of",
+     "subject": "GlobalFoundries",
+     "object": "AMD",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "0189b25e86fb0a32",
+     "quote": "we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "supplier_of",
+     "subject": "UMC",
+     "object": "AMD",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "0189b25e86fb0a32",
+     "quote": "We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "supplier_of",
+     "subject": "Samsung Electronics",
+     "object": "AMD",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "0189b25e86fb0a32",
+     "quote": "We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "supplier_of",
+     "subject": "SPIL",
+     "object": "AMD",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "7320c1152efdf6f5",
+     "quote": "The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
+     "supersedes": null
+    },
+    {
+     "id": "c6",
+     "relation": "supplier_of",
+     "subject": "KYEC",
+     "object": "AMD",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "7320c1152efdf6f5",
+     "quote": "The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
+     "supersedes": null
+    },
+    {
+     "id": "c7",
+     "relation": "supplier_of",
+     "subject": "Sanmina",
+     "object": "AMD",
+     "kind": "contract_manufacturer",
+     "subsidiary": null,
+     "passage_id": "33f14c0b6cb9084b",
+     "quote": "Sanmina will also be our preferred partner for manufacturing capabilities in building complex AI solutions.",
+     "supersedes": null
+    },
+    {
+     "id": "c8",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "AVGO",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "The majority of our front-end wafer manufacturing operations is outsourced to external foundries, including Taiwan Semiconductor Manufacturing Company Limited (“TSMC”).",
+     "supersedes": null
+    },
+    {
+     "id": "c9",
+     "relation": "supplier_of",
+     "subject": "ASE",
+     "object": "AVGO",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "supersedes": null
+    },
+    {
+     "id": "c10",
+     "relation": "supplier_of",
+     "subject": "Hon Hai",
+     "object": "AVGO",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "supersedes": null
+    },
+    {
+     "id": "c11",
+     "relation": "supplier_of",
+     "subject": "AMKR",
+     "object": "AVGO",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "supersedes": null
+    },
+    {
+     "id": "c12",
+     "relation": "supplier_of",
+     "subject": "SPIL",
+     "object": "AVGO",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "5749c5902bc424dc",
+     "quote": "assembly and test operations, including TSMC, Advanced Semiconductor Engineering, Inc., Foxconn Technology Group, Amkor Technology, Inc. and Siliconware Precision Industries Co., Ltd.",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "suppliers of both AMD and AVGO",
+     "sql": "SELECT DISTINCT p.subject AS company FROM claims p JOIN claims q ON q.subject = p.subject WHERE p.relation = 'supplier_of' AND q.relation = 'supplier_of' AND p.object = 'AMD' AND q.object = 'AVGO'",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12"
+     ],
+     "result": [
+      {
+       "company": "TSMC"
+      },
+      {
+       "company": "SPIL"
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "shared_suppliers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "AMD and AVGO share 2 suppliers",
+     "companies": [
+      "TSMC",
+      "SPIL"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

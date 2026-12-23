@@ -1,0 +1,277 @@
+{
+ "task": {
+  "id": "t16",
+  "split": "dev",
+  "brief": "shared_suppliers",
+  "companies": [
+   "AMD",
+   "QCOM"
+  ],
+  "question": "Which suppliers do AMD and Qualcomm both buy from, according to the filings?",
+  "constraints": [
+   {
+    "kind": "exclude_joint_ventures",
+    "values": []
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "AMD",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "0189b25e86fb0a32",
+     "quote": "We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "supplier_of",
+     "subject": "GlobalFoundries",
+     "object": "AMD",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "0189b25e86fb0a32",
+     "quote": "we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "supplier_of",
+     "subject": "UMC",
+     "object": "AMD",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "0189b25e86fb0a32",
+     "quote": "We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "supplier_of",
+     "subject": "Samsung Electronics",
+     "object": "AMD",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "0189b25e86fb0a32",
+     "quote": "We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "supplier_of",
+     "subject": "SPIL",
+     "object": "AMD",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "7320c1152efdf6f5",
+     "quote": "The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
+     "supersedes": null
+    },
+    {
+     "id": "c6",
+     "relation": "supplier_of",
+     "subject": "KYEC",
+     "object": "AMD",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "7320c1152efdf6f5",
+     "quote": "The ATMP JVs, Siliconware Precision Industries Ltd. (SPIL) and King Yuan Electronics Company (KYEC) provide ATMP services for our products.",
+     "supersedes": null
+    },
+    {
+     "id": "c7",
+     "relation": "supplier_of",
+     "subject": "Sanmina",
+     "object": "AMD",
+     "kind": "contract_manufacturer",
+     "subsidiary": null,
+     "passage_id": "33f14c0b6cb9084b",
+     "quote": "Sanmina will also be our preferred partner for manufacturing capabilities in building complex AI solutions.",
+     "supersedes": null
+    },
+    {
+     "id": "c8",
+     "relation": "supplier_of",
+     "subject": "TSMC",
+     "object": "QCOM",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+     "supersedes": null
+    },
+    {
+     "id": "c9",
+     "relation": "supplier_of",
+     "subject": "Samsung Electronics",
+     "object": "QCOM",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+     "supersedes": null
+    },
+    {
+     "id": "c10",
+     "relation": "supplier_of",
+     "subject": "GlobalFoundries",
+     "object": "QCOM",
+     "kind": "foundry",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "The primary foundry suppliers for our various digital, analog/mixed-signal, RF and PM integrated circuits include Taiwan Semiconductor Manufacturing Company (TSMC), Samsung Electronics and GlobalFoundries.",
+     "supersedes": null
+    },
+    {
+     "id": "c11",
+     "relation": "supplier_of",
+     "subject": "MU",
+     "object": "QCOM",
+     "kind": "memory",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "We primarily purchase memory components for certain of our products (including automotive) from Micron Technology and Samsung Electronics.",
+     "supersedes": null
+    },
+    {
+     "id": "c12",
+     "relation": "supplier_of",
+     "subject": "AMKR",
+     "object": "QCOM",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+     "supersedes": null
+    },
+    {
+     "id": "c13",
+     "relation": "supplier_of",
+     "subject": "ASE",
+     "object": "QCOM",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+     "supersedes": null
+    },
+    {
+     "id": "c14",
+     "relation": "supplier_of",
+     "subject": "SPIL",
+     "object": "QCOM",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+     "supersedes": null
+    },
+    {
+     "id": "c15",
+     "relation": "supplier_of",
+     "subject": "STATS ChipPAC",
+     "object": "QCOM",
+     "kind": "assembly_test",
+     "subsidiary": null,
+     "passage_id": "8c169834e9b6f8d1",
+     "quote": "Our primary semiconductor assembly and test suppliers are Amkor Technology, Advanced Semiconductor Engineering, Siliconware Precision Industries and STATS ChipPAC.",
+     "supersedes": null
+    },
+    {
+     "id": "c16",
+     "relation": "supplier_of",
+     "subject": "AMKR",
+     "object": "QCOM",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "f0ebae44eb11ffd1",
+     "quote": "Direct sales to Apple and Qualcomm accounted for 29.8% and 11.1% of our net sales, respectively, for the year ended December 31, 2025.",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "suppliers of both AMD and QCOM",
+     "sql": "SELECT DISTINCT p.subject AS company FROM claims p JOIN claims q ON q.subject = p.subject WHERE p.relation = 'supplier_of' AND q.relation = 'supplier_of' AND p.object = 'AMD' AND q.object = 'QCOM'",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16"
+     ],
+     "result": [
+      {
+       "company": "TSMC"
+      },
+      {
+       "company": "GlobalFoundries"
+      },
+      {
+       "company": "Samsung Electronics"
+      },
+      {
+       "company": "SPIL"
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "shared_suppliers",
+     "subject": null,
+     "jurisdiction": null,
+     "statement": "AMD and QCOM share 4 suppliers",
+     "companies": [
+      "TSMC",
+      "GlobalFoundries",
+      "Samsung Electronics",
+      "SPIL"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

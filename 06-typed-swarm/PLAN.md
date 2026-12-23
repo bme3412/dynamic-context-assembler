@@ -11,7 +11,7 @@
 - **Standalone:** nothing from another project runs here. 06 fetches its own documents, builds its own search and
   runs its own agents. It uses the same SEC filings as project 03, and copies 03's hand-labelled answer key as
   static data files (§3).
-- **Status:** planned. No code yet.
+- **Status (2026-12-23):** phases 0–1 done: documents, passages, search and labels; the typed state, 30 tasks and their gold case files (all score 1.0 against their keys). Two changes from this plan, below: the shared-suppliers template, and a 21/9 split.
 - **Estimated build time:** about 2 weeks, 20–25 hours, for phases 0–7. The film and the stretch goals come after.
 
 ## 1. Documents
@@ -134,13 +134,17 @@ the keyword search used to build it. So tasks are drawn only where the key cover
 **Tasks:** 30 briefs from three templates, written before any run:
 - **dependence:** "Which suppliers does X name, by kind, and which other dataset companies name the same
   foundries?"
-- **shared_suppliers:** "Which of X's named competitors share a supplier with X, and which supplier?"
+- **shared_suppliers:** "Which suppliers do X and Y both buy from?" *(Changed in phase 1: the first version,
+  "which of X's competitors share a supplier with X", needs a company whose competitors are labelled and that
+  names its suppliers; only NVIDIA is both. Nine companies name their suppliers, so pairs of them work.)*
 - **rival_geography:** "Which of X's named competitors have subsidiaries in China or Taiwan, and how many each?"
 
 Each carries one or two constraints from a fixed list: only dataset companies; exclude joint ventures (NXP's
 fab with TSMC is a joint venture, not a supply link); one kind of supplier. A script builds each task's gold
 `CaseFile` (claims with their labelled sentences, and the findings) from the label files alone. **20 dev tasks, 10
-held out**, split before the first run and scored once with frozen code.
+held out** as planned; the fixed rule (every third task within each template is held out) gave **21 dev and
+9 held out**, kept as is rather than adjusted after seeing the tasks. Split before the first run and scored once
+with frozen code.
 
 ## 4. Handoff checks
 

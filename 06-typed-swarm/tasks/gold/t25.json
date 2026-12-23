@@ -1,0 +1,454 @@
+{
+ "task": {
+  "id": "t25",
+  "split": "heldout",
+  "brief": "rival_geography",
+  "companies": [
+   "MPWR"
+  ],
+  "question": "Which of the companies Monolithic Power names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+  "constraints": [
+   {
+    "kind": "jurisdictions",
+    "values": [
+     "China",
+     "Taiwan"
+    ]
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "competes_with",
+     "subject": "MPWR",
+     "object": "ADI",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "026e20998e06b487",
+     "quote": "We consider our primary competitors to include Analog Devices, Infineon Technologies, NXP Semiconductors, ON Semiconductor",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "competes_with",
+     "subject": "MPWR",
+     "object": "NXPI",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "026e20998e06b487",
+     "quote": "We consider our primary competitors to include Analog Devices, Infineon Technologies, NXP Semiconductors, ON Semiconductor",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "competes_with",
+     "subject": "MPWR",
+     "object": "ON",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "026e20998e06b487",
+     "quote": "We consider our primary competitors to include Analog Devices, Infineon Technologies, NXP Semiconductors, ON Semiconductor",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "competes_with",
+     "subject": "MPWR",
+     "object": "TXN",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "026e20998e06b487",
+     "quote": "We consider our primary competitors to include Analog Devices, Infineon Technologies, NXP Semiconductors, ON Semiconductor",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "subsidiary_in",
+     "subject": "TXN",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Texas Instruments (Shanghai) Co., Ltd",
+     "passage_id": "ab4ae54d826830a1",
+     "quote": "Texas Instruments (Shanghai) Co., Ltd. PRC",
+     "supersedes": null
+    },
+    {
+     "id": "c6",
+     "relation": "subsidiary_in",
+     "subject": "TXN",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Texas Instruments Semiconductor Manufacturing (Chengdu) Co., Ltd",
+     "passage_id": "5109124dc7a740dc",
+     "quote": "Texas Instruments Semiconductor Manufacturing (Chengdu) Co., Ltd. PRC",
+     "supersedes": null
+    },
+    {
+     "id": "c7",
+     "relation": "subsidiary_in",
+     "subject": "TXN",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Texas Instruments Semiconductor Technologies (Shanghai) Co., Ltd",
+     "passage_id": "5109124dc7a740dc",
+     "quote": "Texas Instruments Semiconductor Technologies (Shanghai) Co., Ltd. PRC",
+     "supersedes": null
+    },
+    {
+     "id": "c8",
+     "relation": "subsidiary_in",
+     "subject": "TXN",
+     "object": "Taiwan",
+     "kind": null,
+     "subsidiary": "Texas Instruments Taiwan Limited",
+     "passage_id": "5109124dc7a740dc",
+     "quote": "Texas Instruments Taiwan Limited Taiwan",
+     "supersedes": null
+    },
+    {
+     "id": "c9",
+     "relation": "subsidiary_in",
+     "subject": "ADI",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Analog Devices (China) Co. Ltd",
+     "passage_id": "ac1e4d208cc9b2c1",
+     "quote": "Analog Devices (China) Co. Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c10",
+     "relation": "subsidiary_in",
+     "subject": "ADI",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Analog Devices (China) Holdings Co., Ltd",
+     "passage_id": "ac1e4d208cc9b2c1",
+     "quote": "Analog Devices (China) Holdings Co., Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c11",
+     "relation": "subsidiary_in",
+     "subject": "ADI",
+     "object": "Taiwan",
+     "kind": null,
+     "subsidiary": "Analog Devices Taiwan Ltd",
+     "passage_id": "8916ea99796e5777",
+     "quote": "Analog Devices Taiwan Ltd Taiwan",
+     "supersedes": null
+    },
+    {
+     "id": "c12",
+     "relation": "subsidiary_in",
+     "subject": "ON",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Fairchild Semiconductor (Suzhou) Co., Ltd",
+     "passage_id": "c5f0288bb3e34fa5",
+     "quote": "Fairchild Semiconductor (Suzhou) Co., Ltd. {China (PRC)}",
+     "supersedes": null
+    },
+    {
+     "id": "c13",
+     "relation": "subsidiary_in",
+     "subject": "ON",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Fairchild Semiconductor Technology (Beijing) Co., Ltd",
+     "passage_id": "c5f0288bb3e34fa5",
+     "quote": "Fairchild Semiconductor Technology (Beijing) Co., Ltd. {China (PRC)}",
+     "supersedes": null
+    },
+    {
+     "id": "c14",
+     "relation": "subsidiary_in",
+     "subject": "ON",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Fairchild Semiconductor Technology (Shanghai) Co., Ltd",
+     "passage_id": "c5f0288bb3e34fa5",
+     "quote": "Fairchild Semiconductor Technology (Beijing) Co., Ltd. {China (PRC)}",
+     "supersedes": null
+    },
+    {
+     "id": "c15",
+     "relation": "subsidiary_in",
+     "subject": "ON",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Leshan-Phoenix Semiconductor Company Limited",
+     "passage_id": "c5f0288bb3e34fa5",
+     "quote": "Leshan-Phoenix Semiconductor Company Limited {China (PRC)}",
+     "supersedes": null
+    },
+    {
+     "id": "c16",
+     "relation": "subsidiary_in",
+     "subject": "ON",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "ON Semiconductor (Shenzhen) Limited",
+     "passage_id": "c5f0288bb3e34fa5",
+     "quote": "ON Semiconductor (Shenzhen) Limited {China (PRC)}",
+     "supersedes": null
+    },
+    {
+     "id": "c17",
+     "relation": "subsidiary_in",
+     "subject": "ON",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "ON Semiconductor Shenzhen China (ONSC) Limited",
+     "passage_id": "f9dbbba565b7db07",
+     "quote": "ON Semiconductor Shenzhen China (ONSC) Limited {China (PRC)}",
+     "supersedes": null
+    },
+    {
+     "id": "c18",
+     "relation": "subsidiary_in",
+     "subject": "ON",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "ON Semiconductor Trading (Shanghai) Limited",
+     "passage_id": "f9dbbba565b7db07",
+     "quote": "ON Semiconductor Trading (Shanghai) Limited {China (PRC)}",
+     "supersedes": null
+    },
+    {
+     "id": "c19",
+     "relation": "subsidiary_in",
+     "subject": "NXPI",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Datang NXP Semiconductors Co., Ltd",
+     "passage_id": "54643439a0beabb3",
+     "quote": "Exhibit 21.1 LIST OF SUBSIDIARIES OF THE REGISTRANT. List of direct and indirect subsidiaries as of December 31, 2025 Country of incorporation Name legal entity Austria NXP Semiconductors Austria GmbH & Co KG Austria NXP Semiconductors Austria GmbH Austria TTTech Auto GmbH Belgium NXP Semiconductors Belgium N.V. Bosnia TTTech Auto d.o.o. Banja Luka Brazil NXP Semicondutores Brasil Ltda. Canada NXP Canada Inc. China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd. Croatia TTTech Auto d.o.o. Czech Republic NXP Semiconductors Czech Republic s.r.o. Denmark NXP Semiconductors Denmark ApS France NXP Semiconductors France SAS Germany SMST Unterstützungskasse GmbH Germany NXP Semiconductors Germany GmbH Germany European Semiconductor Manufacturing Company GmbH) (10%)* Germany TTTech Auto Germany GmbH Germany port industrial automation GmbH Hong Kong NXP Semiconductors Asia Hong Kong Limited Hungary NXP Semiconductors Hungary Ltd. India NXP India Pvt. Ltd. India Intoto Software India Pvt. Ltd. India Kinara AI Private Limited India Aviva Semiconductor Private Limited Israel NXP Israel Ltd. Japan NXP Japan Ltd. Korea NXP Semiconductors Korea Ltd. Malaysia NXP Malaysia Sdn Bhd. Mexico NXP Semiconductors México, S. de R.L. de C.V. Netherlands NXP B.V.",
+     "supersedes": null
+    },
+    {
+     "id": "c20",
+     "relation": "subsidiary_in",
+     "subject": "NXPI",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "TTTech Auto China Co. Ltd",
+     "passage_id": "54643439a0beabb3",
+     "quote": "Exhibit 21.1 LIST OF SUBSIDIARIES OF THE REGISTRANT. List of direct and indirect subsidiaries as of December 31, 2025 Country of incorporation Name legal entity Austria NXP Semiconductors Austria GmbH & Co KG Austria NXP Semiconductors Austria GmbH Austria TTTech Auto GmbH Belgium NXP Semiconductors Belgium N.V. Bosnia TTTech Auto d.o.o. Banja Luka Brazil NXP Semicondutores Brasil Ltda. Canada NXP Canada Inc. China NXP (China) Management Ltd. China NXP (Chongqing) Semiconductors Co. Ltd. China NXP Semiconductors (Shanghai) Co., Ltd. China Datang NXP Semiconductors Co., Ltd (45.41%)* China NXP Qiangxin (Tianjin) IC Design Co. Ltd. (51%)* China NXP Semiconductors (Tianjin) Ltd. China TTTech Auto China Co. Ltd. Croatia TTTech Auto d.o.o. Czech Republic NXP Semiconductors Czech Republic s.r.o. Denmark NXP Semiconductors Denmark ApS France NXP Semiconductors France SAS Germany SMST Unterstützungskasse GmbH Germany NXP Semiconductors Germany GmbH Germany European Semiconductor Manufacturing Company GmbH) (10%)* Germany TTTech Auto Germany GmbH Germany port industrial automation GmbH Hong Kong NXP Semiconductors Asia Hong Kong Limited Hungary NXP Semiconductors Hungary Ltd. India NXP India Pvt. Ltd. India Intoto Software India Pvt. Ltd. India Kinara AI Private Limited India Aviva Semiconductor Private Limited Israel NXP Israel Ltd. Japan NXP Japan Ltd. Korea NXP Semiconductors Korea Ltd. Malaysia NXP Malaysia Sdn Bhd. Mexico NXP Semiconductors México, S. de R.L. de C.V. Netherlands NXP B.V.",
+     "supersedes": null
+    },
+    {
+     "id": "c21",
+     "relation": "subsidiary_in",
+     "subject": "NXPI",
+     "object": "Taiwan",
+     "kind": null,
+     "subsidiary": "NXP Semiconductors Taiwan Ltd",
+     "passage_id": "fc72c37d82f670cf",
+     "quote": "Netherlands NXP Semiconductors Netherlands B.V. Philippines NXP Philippines, Inc. Romania NXP Semiconductors Romania Srl Serbia TTTech Auto DOO Novi Sad Singapore NXP Semiconductors Singapore Pte. Ltd. Singapore Systems on Silicon Manufacturing Company Pte Ltd (61.2%)* Singapore VisionPower Semiconductor Manufacturing Company Pte Ltd (40%)* Spain NXP Semiconductors Spain S.L.U Spain TTTechAuto Spain S.L.U Sweden NXP Semiconductors Nordic AB Switzerland NXP Semiconductors Switzerland SA Taiwan NXP Semiconductors Taiwan Ltd. Thailand NXP Manufacturing (Thailand) Ltd. Turkey NXP Semiconductors Elektonik Ticaret A.S. Turkey TTTech Auto Turkey Yazilim A.S. United Kingdom NXP Laboratories UK Ltd. USA NXP Funding LLC USA Intoto LLC USA Omniphy, Inc. USA Freescale Semiconductor Holdings V, Inc. USA NXP USA, Inc. USA Freescale Semiconductor Holding Limited Liability Company Vietnam NXP Semiconductors Vietnam Co., Ltd. * = joint venture",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "subsidiaries of MPWR's named competitors in China and Taiwan",
+     "sql": "SELECT s.subject AS company, s.object AS jurisdiction, COUNT(*) AS n FROM claims s JOIN claims r ON r.object = s.subject AND r.relation = 'competes_with' WHERE r.subject = 'MPWR' AND s.relation = 'subsidiary_in' AND s.object IN ('China', 'Taiwan') GROUP BY s.subject, s.object ORDER BY s.object, s.subject",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10",
+      "c11",
+      "c12",
+      "c13",
+      "c14",
+      "c15",
+      "c16",
+      "c17",
+      "c18",
+      "c19",
+      "c20",
+      "c21"
+     ],
+     "result": [
+      {
+       "company": "ADI",
+       "jurisdiction": "China",
+       "n": 2
+      },
+      {
+       "company": "NXPI",
+       "jurisdiction": "China",
+       "n": 2
+      },
+      {
+       "company": "ON",
+       "jurisdiction": "China",
+       "n": 7
+      },
+      {
+       "company": "TXN",
+       "jurisdiction": "China",
+       "n": 3
+      },
+      {
+       "company": "ADI",
+       "jurisdiction": "Taiwan",
+       "n": 1
+      },
+      {
+       "company": "NXPI",
+       "jurisdiction": "Taiwan",
+       "n": 1
+      },
+      {
+       "company": "TXN",
+       "jurisdiction": "Taiwan",
+       "n": 1
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "rivals_with_subsidiaries",
+     "subject": null,
+     "jurisdiction": "China",
+     "statement": "4 of MPWR's named competitors have subsidiaries in China",
+     "companies": [
+      "ADI",
+      "NXPI",
+      "ON",
+      "TXN"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "ADI",
+     "jurisdiction": "China",
+     "statement": "ADI lists 2 subsidiaries in China",
+     "companies": [],
+     "count": 2,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "NXPI",
+     "jurisdiction": "China",
+     "statement": "NXPI lists 2 subsidiaries in China",
+     "companies": [],
+     "count": 2,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "ON",
+     "jurisdiction": "China",
+     "statement": "ON lists 7 subsidiaries in China",
+     "companies": [],
+     "count": 7,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "TXN",
+     "jurisdiction": "China",
+     "statement": "TXN lists 3 subsidiaries in China",
+     "companies": [],
+     "count": 3,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "rivals_with_subsidiaries",
+     "subject": null,
+     "jurisdiction": "Taiwan",
+     "statement": "3 of MPWR's named competitors have subsidiaries in Taiwan",
+     "companies": [
+      "ADI",
+      "NXPI",
+      "TXN"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "ADI",
+     "jurisdiction": "Taiwan",
+     "statement": "ADI lists 1 subsidiaries in Taiwan",
+     "companies": [],
+     "count": 1,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "NXPI",
+     "jurisdiction": "Taiwan",
+     "statement": "NXPI lists 1 subsidiaries in Taiwan",
+     "companies": [],
+     "count": 1,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "TXN",
+     "jurisdiction": "Taiwan",
+     "statement": "TXN lists 1 subsidiaries in Taiwan",
+     "companies": [],
+     "count": 1,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}

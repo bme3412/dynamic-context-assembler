@@ -1,0 +1,177 @@
+{
+ "task": {
+  "id": "t23",
+  "split": "dev",
+  "brief": "rival_geography",
+  "companies": [
+   "CDNS"
+  ],
+  "question": "Which of the companies Cadence names as competitors in its 10-K have subsidiaries in China or Taiwan, and how many in each?",
+  "constraints": [
+   {
+    "kind": "jurisdictions",
+    "values": [
+     "China",
+     "Taiwan"
+    ]
+   }
+  ]
+ },
+ "history": [
+  {
+   "agent": "researcher",
+   "round": 1,
+   "claims": [
+    {
+     "id": "c1",
+     "relation": "competes_with",
+     "subject": "CDNS",
+     "object": "SNPS",
+     "kind": null,
+     "subsidiary": null,
+     "passage_id": "16d7a3bf55419f7c",
+     "quote": "Key competitors include Synopsys, Inc.",
+     "supersedes": null
+    },
+    {
+     "id": "c2",
+     "relation": "subsidiary_in",
+     "subject": "SNPS",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Synopsys Semiconductor Technology (Shanghai) Co., Ltd",
+     "passage_id": "bf131eb9c31c7ece",
+     "quote": "Synopsys Semiconductor Technology (Shanghai) Co., Ltd China",
+     "supersedes": null
+    },
+    {
+     "id": "c3",
+     "relation": "subsidiary_in",
+     "subject": "SNPS",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Synopsys Software Science and Technology (Shanghai) Co., Ltd",
+     "passage_id": "bf131eb9c31c7ece",
+     "quote": "Synopsys Software Science and Technology (Shanghai) Co., Ltd. China",
+     "supersedes": null
+    },
+    {
+     "id": "c4",
+     "relation": "subsidiary_in",
+     "subject": "SNPS",
+     "object": "Taiwan",
+     "kind": null,
+     "subsidiary": "Synopsys Taiwan Co., Ltd. (also d/b/a \"Synopsys Taiwan Co., Ltd. – Hsinchu Science Park Branch\" in Taiwan)",
+     "passage_id": "bf131eb9c31c7ece",
+     "quote": "Synopsys Taiwan Co., Ltd.",
+     "supersedes": null
+    },
+    {
+     "id": "c5",
+     "relation": "subsidiary_in",
+     "subject": "SNPS",
+     "object": "China",
+     "kind": null,
+     "subsidiary": "Synopsys Technologies Company Limited",
+     "passage_id": "bf131eb9c31c7ece",
+     "quote": "Synopsys Technologies Company Limited China",
+     "supersedes": null
+    }
+   ],
+   "computations": [],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "coder",
+   "round": 1,
+   "claims": [],
+   "computations": [
+    {
+     "id": "q1",
+     "purpose": "subsidiaries of CDNS's named competitors in China and Taiwan",
+     "sql": "SELECT s.subject AS company, s.object AS jurisdiction, COUNT(*) AS n FROM claims s JOIN claims r ON r.object = s.subject AND r.relation = 'competes_with' WHERE r.subject = 'CDNS' AND s.relation = 'subsidiary_in' AND s.object IN ('China', 'Taiwan') GROUP BY s.subject, s.object ORDER BY s.object, s.subject",
+     "uses_claims": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+     ],
+     "result": [
+      {
+       "company": "SNPS",
+       "jurisdiction": "China",
+       "n": 3
+      },
+      {
+       "company": "SNPS",
+       "jurisdiction": "Taiwan",
+       "n": 1
+      }
+     ],
+     "supersedes": null
+    }
+   ],
+   "verdicts": [],
+   "findings": []
+  },
+  {
+   "agent": "reviewer",
+   "round": 1,
+   "claims": [],
+   "computations": [],
+   "verdicts": [],
+   "findings": [
+    {
+     "measure": "rivals_with_subsidiaries",
+     "subject": null,
+     "jurisdiction": "China",
+     "statement": "1 of CDNS's named competitors have subsidiaries in China",
+     "companies": [
+      "SNPS"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "SNPS",
+     "jurisdiction": "China",
+     "statement": "SNPS lists 3 subsidiaries in China",
+     "companies": [],
+     "count": 3,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "rivals_with_subsidiaries",
+     "subject": null,
+     "jurisdiction": "Taiwan",
+     "statement": "1 of CDNS's named competitors have subsidiaries in Taiwan",
+     "companies": [
+      "SNPS"
+     ],
+     "count": null,
+     "supported_by": [
+      "q1"
+     ]
+    },
+    {
+     "measure": "subsidiary_count",
+     "subject": "SNPS",
+     "jurisdiction": "Taiwan",
+     "statement": "SNPS lists 1 subsidiaries in Taiwan",
+     "companies": [],
+     "count": 1,
+     "supported_by": [
+      "q1"
+     ]
+    }
+   ]
+  }
+ ]
+}
