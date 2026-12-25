@@ -7,6 +7,7 @@ import time
 import openai
 from pydantic import BaseModel, Field
 
+from . import claude
 from .config import SETTINGS
 
 SYSTEM = """You answer questions about the SEC filings (10-K annual reports, proxy statements and \
@@ -70,11 +71,19 @@ def answer_from_facts(question: str, facts: str, corpus: list[str], client=None,
 
 
 def _ask(system: str, context: str, question: str, client, model: str | None) -> dict:
+    model = model or SETTINGS.llm_model
+    t0 = time.perf_counter()
+    if claude.is_claude(model):
+        out, error, tin, tout = claude.parse(client, model, [
+            {"role": "system", "content": system},
+            {"role": "user", "content": f"{context}\n\nQuestion: {question}"}], Answer)
+        return {"answers": [e.model_dump() for e in out.answers] if out else [],
+                "reasoning": out.reasoning if out else "", **({"error": error} if error else {}),
+                "model": model, "input_tokens": tin, "output_tokens": tout,
+                "llm_ms": round((time.perf_counter() - t0) * 1000)}
     from openai import OpenAI
 
     client = client or OpenAI()
-    model = model or SETTINGS.llm_model
-    t0 = time.perf_counter()
     try:
         resp = client.chat.completions.parse(
             model=model,

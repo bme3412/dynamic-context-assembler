@@ -558,3 +558,25 @@ Caveats: the "before" columns are single runs. The held-out questions use the sa
 templates as dev with different companies, so they test new instances, not new kinds of question. I knew which
 links the general pass had missed when I picked held-out parameters, so the held-out ceiling's rise is less
 blind than the method scores.
+
+### The same questions with Claude Opus 5.5
+
+The 53 supply questions rerun with `claude-opus-5-5` answering, three runs per mode, on the same graph, retrieved
+passages, prompts and grader. Nothing was tuned for Claude. Mean F1, gpt-4.1-mini in brackets:
+
+| Mode | 1 hop (36) | 2 hops (17) | Held out (22) |
+|---|---:|---:|---:|
+| Hybrid RAG | 0.62 (0.58) | 0.16 (0.19) | 0.43 (0.40) |
+| Local graph search | 0.53 (0.59) | 0.38 (0.35) | 0.44 (0.44) |
+| Text-to-SQL | **0.96** (0.75) | **0.97** (0.79) | **0.94** (0.68) |
+| *Ceiling: exact traversal, no model* | *0.97* | *0.97* | *0.94* |
+
+Not matched: Claude Opus 5.5 takes no temperature and always thinks first (effort `medium`, set in
+`src/graphrag/claude.py`). gpt-4.1-mini still built the graph. All 477 answers cost about $15 at list prices.
+Files: `results/*_opus55_supply*` (dev) and `results/*_opus55_heldout*`. To reproduce, with `ANTHROPIC_API_KEY` set:
+
+```bash
+OPENAI_MODEL=claude-opus-5-5 uv run python scripts/run_graph.py sql --questions supply_questions.jsonl --tag _opus55_supply
+```
+
+and the same for `graph`, for `scripts/run_baseline.py`, and for `supply_questions_heldout.jsonl`.

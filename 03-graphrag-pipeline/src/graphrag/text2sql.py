@@ -12,6 +12,7 @@ import psycopg
 from openai import LengthFinishReasonError
 from pydantic import BaseModel, Field
 
+from . import claude
 from .config import SETTINGS
 
 SYSTEM = """You write one PostgreSQL query that answers a question about 26 US semiconductor and \
@@ -118,16 +119,28 @@ def _cell(v):
 
 def answer_sql(question: str, conn: psycopg.Connection, corpus: list[str], client=None,
                model: str | None = None, max_rows: int = 50) -> dict:
-    from openai import OpenAI
-
-    client = client or OpenAI()
     model = model or SETTINGS.llm_model
+    if not claude.is_claude(model):
+        from openai import OpenAI
+
+        client = client or OpenAI()
     messages = [{"role": "system", "content": SYSTEM.format(corpus="; ".join(corpus))},
                 {"role": "user", "content": question}]
     t0, tin, tout, attempts, error, rows, columns, sql = time.perf_counter(), 0, 0, [], None, [], [], ""
     for attempt in range(2):
         try:
-            resp = _generate(client, model, messages)
+            if claude.is_claude(model):
+                out, stop, i, o = claude.parse(client, model, messages, Query)
+                tin, tout = tin + i, tout + o
+                if out is None:
+                    error = stop
+                    attempts.append({"sql": "", "error": error})
+                    continue
+                query = out.sql
+            else:
+                resp = _generate(client, model, messages)
+                tin, tout = tin + resp.usage.prompt_tokens, tout + resp.usage.completion_tokens
+                query = resp.choices[0].message.parsed.sql
         except LengthFinishReasonError as exc:
             # The model ran on past the output limit (seen once, writing a query that never ended): a failed
             # attempt like a query error, not a crash of the whole run.
@@ -137,8 +150,7 @@ def answer_sql(question: str, conn: psycopg.Connection, corpus: list[str], clien
             messages += [{"role": "user", "content": "Your last query was cut off at the length limit. Write a "
                                                      "shorter one."}]
             continue
-        tin, tout = tin + resp.usage.prompt_tokens, tout + resp.usage.completion_tokens
-        sql = resp.choices[0].message.parsed.sql.strip().rstrip(";")
+        sql = query.strip().rstrip(";")
         try:
             columns, rows = run_sql(conn, sql)
             error = None
